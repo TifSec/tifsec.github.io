@@ -139,3 +139,136 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Calc n° 1 : quelle cuve a le plus petit bilan carbone ?'
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment comparer l’impact carbone de deux cuves avec un tableur ?'
+        -   type: paragraphe
+            texte: En séance 18, tu as comparé trois cuves.
+        -   type: paragraphe
+            texte: Aujourd’hui, tu compares l’impact carbone des cuves A et B dans Calc.
+    -   titre: Mission 1 — Les totaux
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas calculer dans Calc le bilan carbone total des cuves A et B, à partir des émissions de chaque étape de leur cycle de vie (tableau ci-dessous). On attend les deux totaux.'
+        -   type: tableau
+            titre: Ce que tu dois obtenir dans Calc (valeurs inventées pour l’exercice)
+            colonnes:
+            - ''
+            - A
+            - B
+            - C
+            lignes:
+            -   - '1'
+                - Étape
+                - Cuve A (kg CO₂e)
+                - Cuve B (kg CO₂e)
+            -   - '2'
+                - Fabrication
+                - '120'
+                - '600'
+            -   - '3'
+                - Transport
+                - '20'
+                - '150'
+            -   - '4'
+                - Utilisation (20 ans)
+                - '10'
+                - '10'
+            -   - '5'
+                - Fin de vie
+                - '15'
+                - '40'
+            -   - '6'
+                - Total
+                - ''
+                - ''
+        -   type: etapes
+            elements:
+            - Ouvre Calc et enregistre sous 3e_S19_groupe.ods.
+            - Recopie le tableau ci-dessous (lignes 1 à 6, colonnes A à C).
+            - En B6, écris =SOMME(B2:B5), puis recopie la formule en C6.
+        -   type: paragraphe
+            texte: Pourquoi SOMME ? Si une valeur change, le total se recalcule tout seul.
+        questions:
+        -   enonce: Recopie les totaux calculés par Calc pour le bilan carbone des cuves A et B.
+            colonnes:
+            - Cuve
+            - Total (kg CO₂e)
+            lignes:
+            -   - A
+                - ''
+            -   - B
+                - ''
+        -   texte: Pour t’entraîner — Dans le fichier, écris =SOMME(D2:D5) en D6. Quel est le bilan carbone total de la cuve C ?
+            unite: kg CO₂e
+        -   texte: En B10, écris =MIN(B6:D6). Quel nombre obtiens-tu ?
+        -   texte: En B11, écris =NB.SI(B2:D5;">100"). Combien d’étapes émettent plus de 100 kg CO₂e ?
+    -   titre: Mission 2 — La fonction SI
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Les totaux sont calculés. Fais désigner la meilleure cuve par Calc.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas utiliser la fonction SI de Calc pour que la feuille désigne seule la cuve qui a le plus petit bilan carbone. On attend la formule et son résultat.'
+        -   type: etapes
+            elements:
+            - 'En A8, écris « La meilleure cuve : ».'
+            - En B8, écris =SI(B6<C6;"Cuve A";"Cuve B").
+            - Change une valeur de la cuve B pour la rendre meilleure, observe B8, puis remets la valeur.
+        -   type: paragraphe
+            texte: 'Pourquoi SI ? La feuille décide toute seule : si les données changent, la conclusion change aussi.'
+        questions:
+        - Écris la formule de la cellule B8 de ta feuille de bilan carbone et ce qu’elle affiche.
+        - Pour t’entraîner — Quelle formule affiche « Cuve A » si la cuve A a un plus petit total que la cuve B, et « Cuve B » sinon ?
+    -   titre: Mission 3 — Graphique et analyse
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Calc a choisi. Un graphique aide à comprendre pourquoi.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas tracer le graphique du bilan carbone par étape et l’analyser, puis tenir compte de la durée de vie des cuves. On attend l’étape la plus lourde, expliquée, et un calcul par année.'
+        -   type: etapes
+            elements:
+            - Sélectionne A1:C5, puis Insertion > Diagramme > Colonnes.
+            - Titre « Bilan carbone par étape » ; axe Y « kg CO₂e ».
+            - Repère l’étape la plus haute pour chaque cuve.
+        -   type: paragraphe
+            texte: 'Pourquoi un graphique ? Il montre d’un coup d’œil quelle étape pèse le plus : c’est là qu’il faut agir.'
+        questions:
+        - D’après ton graphique, quelle étape du cycle de vie pèse le plus pour chaque cuve ? Pourquoi ?
+        - La cuve B dure 50 ans au lieu de 20. Faut-il en tenir compte ? Calcule le bilan carbone par année pour chaque cuve.
+        -   texte: Pour t’entraîner — Avec la ligne « Durée de vie » du fichier, calcule le bilan carbone par année de la cuve C.
+            unite: kg CO₂e/an
+        -   enonce: Range les cuves selon leur bilan carbone par année (1 = la plus faible).
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Cuve B (800 kg sur 50 ans)
+                - ''
+            -   - Cuve C (145 kg sur 10 ans)
+                - ''
+            -   - Cuve A (165 kg sur 20 ans)
+                - ''
+    -   titre: Défi (facultatif) — Pour aller plus loin
+        blocs:
+        -   type: paragraphe
+            texte: NB.SI compte les cellules qui respectent une condition.
+        questions:
+        - Écris une formule qui compte combien d’étapes de la cuve B dépassent 100 kg.
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as comparé avec le tableur. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment comparer l’impact carbone de deux cuves avec un tableur ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Bilan carbone : somme des étapes du cycle de vie (kg CO₂e).'
+            - 'Calc : SOMME, SI, NB.SI, graphique comparatif.'

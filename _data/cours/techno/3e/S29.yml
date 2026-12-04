@@ -124,3 +124,96 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Ranger son code dans des fonctions
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : À quoi sert une fonction (sous-programme), et comment en créer une ?'
+        -   type: paragraphe
+            texte: En 5e et en 4e, tu as lu le programme du tracker. En 4e, tu as programmé avec des boucles et des listes.
+        -   type: paragraphe
+            texte: En 3e, tu ranges ton code dans des fonctions, comme les programmeurs.
+    -   titre: Mission 1 — La fonction chercherSoleil du tracker
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas découvrir ce qu’est une fonction à partir d’un extrait du vrai programme du tracker (ci-dessous). On attend le nombre d’appels de la fonction chercherSoleil et l’intérêt d’en avoir fait une fonction.'
+        -   type: code
+            texte: "au démarrage\n    angle = 90\n    appeler chercherSoleil\n\ntoujours\n    …\n    si luminosité < 0,7 × meilleure luminosité alors\n        appeler chercherSoleil\n    …\n\nfonction chercherSoleil\n    balayer de 20° à 160° par pas de 5°\n    retenir l’angle le plus éclairé\n    tourner vers cet angle"
+        -   type: etapes
+            elements:
+            - Lis l’extrait du vrai programme du tracker ci-dessous.
+            - Repère la définition de la fonction (« fonction chercherSoleil »).
+            - Repère chaque ligne « appeler chercherSoleil ».
+        -   type: paragraphe
+            texte: 'Pourquoi une fonction ? Le balayage est écrit une seule fois mais utilisé à deux endroits : si on le corrige, la correction vaut partout.'
+        questions:
+        -   texte: Dans l’extrait du programme du tracker, combien de fois la fonction chercherSoleil est-elle appelée ?
+            unite: appels
+        - Pourquoi le programmeur du tracker a-t-il écrit une fonction plutôt que de recopier le balayage deux fois ?
+        -   texte: Pour t’entraîner — Dans le programme complet, la fonction chercherSoleil teste les angles de 20° à 160° de 5° en 5°. Combien d’angles teste-t-elle à chaque appel ?
+        -   texte: Chaque angle testé est suivi d’une pause de 200 ms. Combien de secondes dure environ un balayage complet ? (arrondi au dixième)
+            unite: s
+        - Dans la boucle « toujours », quand le programme appelle-t-il chercherSoleil ?
+    -   titre: Mission 2 — Créer une fonction dans un jeu
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as vu une vraie fonction. Crée la tienne.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas créer ta propre fonction « nouvelleVague » dans un jeu MakeCode Arcade, puis l’appeler à deux endroits. On attend le contenu de la fonction et ses appels, décrits en français.'
+        -   type: etapes
+            elements:
+            - Ouvre MakeCode Arcade, nouveau projet 3e_S29_tonprenom, avec un joueur qui se déplace.
+            - Avancé > Fonctions > Créer une fonction « nouvelleVague ».
+            - 'Dans la fonction : créer 3 ennemis à des positions au hasard.'
+            - Appelle « nouvelleVague » au démarrage et quand le score atteint un multiple de 10.
+        -   type: paragraphe
+            texte: 'Pourquoi appeler à deux endroits ? C’est tout l’intérêt : un seul bloc de code, utilisé chaque fois qu’on en a besoin.'
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode Arcade (gratuit, dans le navigateur) (https://arcade.makecode.com/)'
+        questions:
+        - Écris en langage naturel le contenu de ta fonction « nouvelleVague » et les endroits où tu l’appelles.
+        -   texte: Pour t’entraîner — Ta fonction nouvelleVague crée 3 ennemis. Elle est appelée au démarrage, puis quand le score vaut 10, 20 et 30. Combien d’ennemis ont été créés en tout quand le score atteint 30 ?
+        - Dans MakeCode Arcade, où trouves-tu le bouton « Créer une fonction » ?
+    -   titre: Mission 3 — Appel et retour
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Ta fonction marche. Que se passe-t-il exactement lors d’un appel ?
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas observer, dans ton jeu, ce qui se passe quand le programme appelle une fonction. On attend l’explication de l’appel et du retour.'
+        -   type: etapes
+            elements:
+            - Ajoute « score + 1 » juste après l’appel de « nouvelleVague » au démarrage.
+            - Lance le jeu et observe dans quel ordre les choses se passent.
+            - Déduis ce que fait le programme après avoir exécuté la fonction.
+        -   type: paragraphe
+            texte: Pourquoi observer l’ordre ? Il montre que le programme « part » dans la fonction, puis revient exactement là où il était.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode Arcade (gratuit, dans le navigateur) (https://arcade.makecode.com/)'
+        questions:
+        - D’après ton test, que se passe-t-il quand le programme appelle une fonction ?
+        - Dans ton jeu, le score vaut-il 1 avant ou après l’apparition des ennemis ? Explique avec l’ordre d’exécution.
+        - 'Pour t’entraîner — Remets dans l’ordre ce qu’exécute le programme : « au démarrage : appeler nouvelleVague ; score + 1 ». Numérote les étapes dans le bon ordre : Il exécute les instructions de nouvelleVague (3 ennemis) ; Il revient juste après l’appel ; Il ajoute 1 au score ; Le programme arrive à l’appel.'
+    -   titre: Défi (facultatif) — Pour aller plus loin
+        blocs:
+        -   type: paragraphe
+            texte: Une fonction peut recevoir un paramètre.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode Arcade (gratuit, dans le navigateur) (https://arcade.makecode.com/)'
+        questions:
+        - Modifie « nouvelleVague » pour qu’elle reçoive le nombre d’ennemis. Quel intérêt ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : à quoi sert une fonction, et comment en créer une ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Fonction : instructions regroupées sous un nom, appelées quand on en a besoin.'
+            - 'Exemple : chercherSoleil du tracker.'

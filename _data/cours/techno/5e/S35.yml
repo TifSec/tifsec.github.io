@@ -158,3 +158,170 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Que fait le programme du monte-charge ?
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Que fait le programme du monte-charge quand on appuie sur le bouton d’appel de l’étage ?'
+        -   type: paragraphe
+            texte: En séance 32, tu as écrit une condition « si … alors » dans ton jeu. En séance 33, tu as vu les constituants d’information du monte-charge.
+        -   type: paragraphe
+            texte: 'Aujourd’hui, tu ouvres le vrai programme du monte-charge et tu retrouves les blocs de ton jeu. Le guidage est un peu plus léger : appuie-toi sur la méthode du réflexe n° 9.'
+    -   titre: Mission 1 — Retrouver les blocs du jeu
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas lire le programme du monte-charge (version simplifiée projetée) et retrouver les blocs de ton jeu Arcade. On attend des associations et ce que fait la carte au repos.'
+        -   type: paragraphe
+            texte: Le professeur projette le programme dans MakeCode micro:bit. Voici une version simplifiée, en français, de ses parties principales (la fonction Descendre ressemble à Monter, vers le bas).
+        -   type: code
+            texte: "au démarrage\n    voyants Étage et RDC en orange\n    Etat = 0\n\ntoujours\n    écran : effacer\n    si (contact bas appuyé) ET (bouton Étage appuyé) alors\n        appeler Monter\n    si (contact haut appuyé) ET (bouton RDC appuyé) alors\n        appeler Descendre\n    écran : écrire « Attente »\n    voyants Étage et RDC en vert\n\nfonction Monter\n    Etat = 1\n    voyant Étage en rouge\n    écran : écrire « Appel Etage »\n    tant que (contact haut pas appuyé)\n        faire tourner le moteur vers l’avant à la vitesse 137\n        écran : écrire la distance mesurée par le capteur à ultrasons (cm)\n    freiner le moteur\n    écran : écrire « Stop Etage »\n    Etat = 0"
+        -   type: paragraphe
+            texte: 'Rappel du réflexe n° 9 : lis bloc par bloc, de haut en bas.'
+        -   type: etapes
+            elements:
+            - Lis le programme bloc par bloc (réflexe n° 9).
+            - Pour chaque élément, cherche un bloc semblable dans ton jeu Arcade.
+            - Repère ce que fait la boucle « toujours » quand rien n’est appuyé.
+        -   type: paragraphe
+            texte: Pourquoi comparer avec Arcade ? Les mêmes idées (événement, condition, boucle) servent dans un jeu et dans un vrai objet.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (gratuit, dans le navigateur) (https://makecode.microbit.org/)'
+        -   type: paragraphe
+            texte: 'Ressource : Éduscol — Édubase : le projet de monte-charge (https://edubase.eduscol.education.fr/fiche/24732)'
+        questions:
+        -   enonce: Associe chaque élément du programme du monte-charge à ce qu’il ressemble dans ton jeu Arcade.
+            colonnes:
+            - Dans le monte-charge
+            - Dans mon jeu Arcade (séances 30 à 32)
+            lignes:
+            -   - Le bloc « toujours »
+                - ''
+            -   - si … alors …
+                - ''
+            -   - La variable Etat
+                - ''
+        - D’après le programme du monte-charge, que fait la carte quand rien n’est appuyé ?
+        -   texte: 'Pour t’entraîner — Preuve de travail : dans le programme importé, quel nombre règle la vitesse du moteur ?'
+        - 'Preuve de travail : comment s’appellent les deux fonctions du programme importé ?'
+        -   enonce: Quel bloc du jeu Arcade ressemble à chaque élément du programme ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - « toujours »
+                - ''
+            -   - Etat (0, 1 ou −1)
+                - ''
+            -   - « si contact bas ET bouton Étage alors »
+                - ''
+    -   titre: Mission 2 — Entrées et sorties du programme
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as reconnu la structure du programme. Repère maintenant les données qu’il lit et celles qu’il produit.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas ranger les éléments du programme du monte-charge en entrées et sorties. On attend le bon classement de chaque élément.'
+        -   type: paragraphe
+            texte: Une entrée est une donnée lue par le programme ; une sortie est une donnée produite pour commander un constituant.
+        -   type: etapes
+            elements:
+            - 'Relis : une entrée est lue, une sortie commande un constituant.'
+            - 'Pour chaque élément, demande-toi : le programme le lit-il ou le commande-t-il ?'
+            - Écris « entrée » ou « sortie ».
+        -   type: paragraphe
+            texte: 'Pourquoi entrées et sorties ? Elles relient le programme aux constituants : les entrées viennent des capteurs, les sorties vont au moteur et à l’écran.'
+        questions:
+        -   enonce: 'Range chaque élément du programme du monte-charge : entrée ou sortie.'
+            colonnes:
+            - Élément
+            - Entrée ou sortie ?
+            lignes:
+            -   - Contact bas
+                - ''
+            -   - Bouton Étage
+                - ''
+            -   - Moteur
+                - ''
+            -   - Écran OLED
+                - ''
+            -   - Capteur à ultrasons
+                - ''
+            -   - Voyants
+                - ''
+        -   enonce: Pour t’entraîner — Entrée ou sortie du programme ? Réponds par « Entrée » ou « Sortie » et justifie.
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - Moteur
+                - ''
+                - ''
+            -   - Contact haut
+                - ''
+                - ''
+            -   - Capteur à ultrasons
+                - ''
+                - ''
+            -   - Voyants
+                - ''
+                - ''
+            -   - Écran
+                - ''
+                - ''
+            -   - Bouton Étage
+                - ''
+                - ''
+    -   titre: Mission 3 — Prévoir le comportement
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu sais ce qui entre et ce qui sort. Tu peux maintenant prévoir ce que fera le monte-charge.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas dérouler le programme du monte-charge dans ta tête pour prévoir ce qu’il fait. On attend le déroulé de la montée et ce qui se passe si la cabine est déjà en haut.'
+        -   type: paragraphe
+            texte: Prévoir, c’est dérouler le programme dans sa tête avant de tester.
+        -   type: etapes
+            elements:
+            - 'Pars de l’état de départ : cabine en bas.'
+            - Suis les blocs dans l’ordre quand on appuie sur Étage.
+            - Recommence avec la cabine déjà en haut.
+        -   type: paragraphe
+            texte: Pourquoi prévoir ? Savoir ce qu’un programme va faire avant de tester, c’est la preuve qu’on le comprend.
+        questions:
+        - La cabine est en bas. Un élève appuie sur le bouton Étage. Raconte ce que fait le programme, dans l’ordre, jusqu’à l’arrêt.
+        - La cabine est déjà en haut. On appuie sur le bouton Étage. Que se passe-t-il ?
+        - 'Pour t’entraîner — Cabine en bas, on appuie sur Étage. Remets dans l’ordre ce que fait le programme. Numérote les étapes dans le bon ordre : La condition est vraie : Monter démarre ; Le moteur s’arrête ; « Stop Etage » ; Le moteur tourne tant que le contact haut n’est pas appuyé ; Voyant rouge et « Appel Etage ».'
+        -   enonce: Que se passe-t-il ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Cabine en bas, on appuie sur Étage
+                - ''
+            -   - Cabine en haut, on appuie sur Étage
+                - ''
+            -   - Cabine en bas, on appuie sur RDC
+                - ''
+            -   - Cabine en haut, on appuie sur RDC
+                - ''
+    -   titre: Défi (facultatif) — Défi
+        blocs:
+        -   type: paragraphe
+            texte: La variable Etat vaut 1 pendant la montée, -1 pendant la descente et 0 à l’arrêt.
+        questions:
+        - À quoi pourrait servir cette variable si on voulait ajouter une nouvelle fonction ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as lu, analysé et prévu. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : que fait le programme quand on appuie sur le bouton d’appel de l’étage ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - Le programme lit des entrées (boutons, contacts, capteur) et commande des sorties (moteur, écran, voyants).
+            - 'Mêmes blocs que dans le jeu : boucle « toujours », condition « si … alors », variable, fonction.'

@@ -159,3 +159,158 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Comment est fait le tracker ?
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Quels constituants permettent au tracker de suivre la lumière, et comment son programme les utilise-t-il ?'
+        -   type: paragraphe
+            texte: En séance 43, ton groupe a choisi une amélioration.
+        -   type: paragraphe
+            texte: 'Pour modifier le tracker, il faut d’abord comprendre comment il est fait et comment son programme fonctionne : c’est le travail du jour.'
+    -   titre: Mission 1 — Les constituants (poste maquette)
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas observer le tracker (au poste maquette ou avec le document 1) et trouver la fonction de chacun de ses constituants. On attend une fonction par constituant.'
+        -   type: paragraphe
+            texte: Chaque groupe passe au poste maquette pour observer le tracker (sans rien débrancher). Les autres travaillent avec le document 1.
+        -   type: tableau
+            titre: Document 1 — Les constituants du tracker
+            colonnes:
+            - Constituant
+            - Rôle
+            lignes:
+            -   - Capteur de lumière gauche (Grove)
+                - Mesure la lumière à gauche.
+            -   - Capteur de lumière droit (Grove)
+                - Mesure la lumière à droite.
+            -   - Carte micro:bit V1 et son shield Grove
+                - Lit les capteurs, exécute le programme et commande le servomoteur.
+            -   - Servomoteur (Grove)
+                - Fait tourner la tête à un angle précis (de 20° à 160°).
+            -   - Petit panneau solaire (de lampe de jardin)
+                - Produit de l’électricité à partir de la lumière.
+            -   - Socle et tête imprimés en 3D
+                - Supportent et protègent les constituants.
+        -   type: etapes
+            elements:
+            - Observe le tracker sans rien débrancher (ou lis le document 1).
+            - 'Pour chaque constituant, demande-toi : capte-t-il, décide-t-il, agit-il, ou convertit-il l’énergie ?'
+            - Écris sa fonction.
+        -   type: paragraphe
+            texte: Pourquoi les fonctions ? Pour modifier le programme, il faut savoir quel constituant fait quoi.
+        questions:
+        -   enonce: 'Pour chaque constituant du tracker (document 1), écris sa fonction : acquérir, traiter, communiquer (agir) ou convertir l’énergie.'
+            colonnes:
+            - Constituant
+            - Fonction
+            lignes:
+            -   - Capteurs de lumière
+                - ''
+            -   - Carte micro:bit
+                - ''
+            -   - Servomoteur
+                - ''
+            -   - Panneau solaire
+                - ''
+        -   enonce: Pour t’entraîner — Quelle fonction pour chaque constituant du tracker ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Carte micro:bit
+                - ''
+            -   - Capteur de lumière gauche
+                - ''
+            -   - Petit panneau solaire
+                - ''
+            -   - Servomoteur
+                - ''
+    -   titre: Mission 2 — Lire le programme
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu connais les constituants. Regarde maintenant comment le programme les utilise.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas lire le programme du tracker (version simplifiée) et prévoir ce qu’il fait dans deux situations. On attend deux prévisions précises.'
+        -   type: paragraphe
+            texte: Voici le programme du tracker, en version simplifiée en français (le vrai programme est en blocs, dans MakeCode).
+        -   type: code
+            texte: "au démarrage\n    angle = 90 ; tourner le servomoteur à 90°\n    appeler chercherSoleil\n\ntoujours\n    gauche = lumière lue par le capteur de gauche\n    droite = lumière lue par le capteur de droite\n    luminosité = gauche + droite\n    si luminosité < 0,7 × meilleure luminosité alors\n        appeler chercherSoleil          (la lumière a beaucoup baissé : on recherche)\n    sinon\n        si gauche > droite + 30 alors angle = angle − 1\n        sinon si droite > gauche + 30 alors angle = angle + 1\n        garder angle entre 20° et 160°\n        tourner le servomoteur à angle\n    pause 100 ms\n\nfonction chercherSoleil\n    balayer de 20° à 160° par pas de 5° et retenir l’angle le plus éclairé\n    tourner le servomoteur vers cet angle"
+        -   type: paragraphe
+            texte: 'Rappel du réflexe n° 9 : bloc par bloc. Rappel de la séance 32 : une condition « si … alors ».'
+        -   type: etapes
+            elements:
+            - Lis le programme bloc par bloc (réflexe n° 9).
+            - Repère la condition sur l’écart de 30.
+            - Applique-la aux valeurs des questions.
+        -   type: paragraphe
+            texte: Pourquoi un écart de 30 ? Sans lui, le tracker bougerait sans arrêt pour de toutes petites différences de lumière.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (gratuit, dans le navigateur) (https://makecode.microbit.org/)'
+        questions:
+        - Que fait le tracker si le capteur de gauche reçoit beaucoup plus de lumière que celui de droite (écart supérieur à 30) ?
+        - Le capteur gauche lit 500 et le capteur droit lit 510. Que fait le tracker ?
+        -   enonce: Pour t’entraîner — Que fait le tracker ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Gauche 400, droite 450
+                - ''
+            -   - Gauche 600, droite 500
+                - ''
+            -   - Gauche 300, droite 320
+                - ''
+        -   texte: 'Preuve de travail : dans le vrai programme, sur quelle broche est branché le capteur de lumière gauche ? (écris seulement le chiffre après P)'
+        -   texte: 'Preuve de travail : quel est le plus petit angle que le tracker peut prendre ?'
+            unite: °
+    -   titre: Mission 3 — Fonction et amélioration
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu sais comment le tracker suit la lumière. Prépare maintenant ton amélioration.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas repérer dans le programme du tracker la fonction chercherSoleil et l’endroit que ton groupe modifiera pour son amélioration. On attend le rôle de la fonction et l’endroit précis à modifier.'
+        -   type: etapes
+            elements:
+            - Repère la ligne « appeler chercherSoleil » et la définition de la fonction.
+            - Relis l’amélioration choisie par ton groupe (séance 43).
+            - Cherche le bloc du programme qui concerne ton amélioration.
+        -   type: paragraphe
+            texte: Pourquoi repérer avant de modifier ? Dans un programme qui marche, on ne touche qu’à l’endroit nécessaire, pour ne rien casser.
+        questions:
+        - À quoi sert la fonction chercherSoleil, et quand est-elle appelée ?
+        - Repère, dans le programme, l’endroit que ton groupe devra modifier pour son amélioration (A, B ou C). Explique.
+        -   texte: Pour t’entraîner — La fonction chercherSoleil teste les angles de 20° à 160°, de 5° en 5°. Combien d’angles teste-t-elle ?
+        -   enonce: Où modifier le programme pour chaque amélioration ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - B — Afficher la direction
+                - ''
+            -   - A — Mode nuit
+                - ''
+            -   - C — Bouger moins souvent
+                - ''
+    -   titre: Défi (facultatif) — Défi
+        blocs:
+        -   type: paragraphe
+            texte: Le capteur de lumière donne une valeur de 0 (noir) à 1023 (très lumineux).
+        questions:
+        - Pour le mode nuit (amélioration A), quelle valeur de luminosité (gauche + droite) choisirais-tu comme seuil « il fait nuit » ? Comment le vérifier ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as compris le tracker. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : quels constituants permettent au tracker de suivre la lumière, et comment son programme les utilise-t-il ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - Capteurs de lumière (acquérir) → carte micro:bit (traiter) → servomoteur (agir).
+            - Le programme compare gauche et droite ; une fonction cherche l’angle le plus lumineux.

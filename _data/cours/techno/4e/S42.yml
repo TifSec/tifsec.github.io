@@ -133,3 +133,139 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Comment deux cartes se parlent-elles ?
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment une carte micro:bit envoie-t-elle une donnée à une autre par radio ?'
+        -   type: paragraphe
+            texte: En séance 41, ton groupe a fixé la nouvelle fonction du tracker.
+        -   type: paragraphe
+            texte: Aujourd’hui, tu découvres la radio dans le simulateur MakeCode, qui affiche deux cartes.
+    -   titre: Mission 1 — Un premier message
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas faire communiquer deux cartes micro:bit par radio dans le simulateur MakeCode : un appui sur A envoie le nombre 7 à l’autre carte. On attend un programme qui fonctionne et le rôle de chaque bloc radio.'
+        -   type: etapes
+            elements:
+            - Ouvre MakeCode micro:bit, nouveau projet 4e_S42_groupe.
+            - 'Au démarrage : « radio définir groupe » avec le numéro de ton groupe.'
+            - '« quand le bouton A est pressé » : « radio envoyer nombre 7 ».'
+            - '« quand une donnée est reçue par radio receivedNumber » : « montrer nombre receivedNumber ».'
+            - 'Le simulateur affiche une deuxième carte : appuie sur A sur la première.'
+        -   type: paragraphe
+            texte: Pourquoi le même programme sur les deux cartes ? Celle où on appuie sur A envoie 7 ; l’autre reçoit 7 et l’affiche. Chaque carte peut émettre et recevoir.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (gratuit, dans le navigateur) (https://makecode.microbit.org/)'
+        questions:
+        - Que se passe-t-il si les deux cartes micro:bit ne sont pas sur le même groupe radio ?
+        -   enonce: Associe chaque bloc radio de MakeCode à son rôle.
+            colonnes:
+            - Bloc
+            - Rôle
+            lignes:
+            -   - radio définir groupe
+                - ''
+            -   - radio envoyer nombre
+                - ''
+            -   - quand une donnée est reçue par radio
+                - ''
+        -   enonce: Pour t’entraîner — Associe chaque bloc radio à son rôle.
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - « quand une donnée est reçue par radio »
+                - ''
+            -   - « radio envoyer nombre »
+                - ''
+            -   - « radio définir groupe »
+                - ''
+        -   texte: Dans ton simulateur, tu appuies 3 fois sur A sur la première carte. Combien de fois la deuxième carte affiche-t-elle un nombre ?
+        - La carte A est dans le groupe 4, la carte B dans le groupe 7. On appuie sur A. Que se passe-t-il ?
+    -   titre: Mission 2 — Envoyer une mesure
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Un nombre fixe passe. Envoie maintenant une vraie mesure.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas remplacer le nombre fixe par une vraie mesure : la lumière captée par la première carte, envoyée toutes les 2 secondes. C’est ce que fera le tracker. On attend la description de ce qu’affiche la carte réceptrice.'
+        -   type: etapes
+            elements:
+            - Remplace 7 par le bloc « niveau d’intensité lumineuse ».
+            - Mets l’envoi dans « toujours », suivi de « pause 2000 ms ».
+            - Dans le simulateur, change la lumière de la première carte (curseur) et observe la seconde.
+        -   type: paragraphe
+            texte: Pourquoi une pause de 2 s ? Envoyer sans arrêt encombre la radio ; toutes les 2 secondes suffit pour suivre la lumière.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (gratuit, dans le navigateur) (https://makecode.microbit.org/)'
+        questions:
+        - Dans le simulateur, décris ce qui s’affiche sur la carte réceptrice quand tu changes la lumière de la carte émettrice.
+        -   enonce: Pour t’entraîner — Dans ton simulateur, quelles valeurs de lumière peut afficher la carte réceptrice ? Réponds par « Possible » ou « Impossible » et justifie.
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - '0'
+                - ''
+                - ''
+            -   - '300'
+                - ''
+                - ''
+            -   - '255'
+                - ''
+                - ''
+            -   - '128'
+                - ''
+                - ''
+        -   texte: Avec « pause 2000 ms » dans « toujours », combien de mesures sont envoyées en une minute ?
+    -   titre: Mission 3 — Envoyer deux mesures
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Une mesure passe. Le tracker en enverra deux.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas envoyer deux mesures différentes (lumière et température) d’une carte à l’autre, avec des valeurs nommées. Le tracker enverra lui aussi deux mesures : la lumière et l’angle. On attend l’explication du rôle du nom et l’algorithme du récepteur.'
+        -   type: etapes
+            elements:
+            - Remplace « radio envoyer nombre » par « radio envoyer valeur « lum » = niveau d’intensité lumineuse ».
+            - Ajoute « radio envoyer valeur « temp » = température ».
+            - Sur le récepteur, utilise « quand une donnée est reçue par radio name, value » et « si name = « lum » alors montrer value ».
+        -   type: paragraphe
+            texte: 'Pourquoi un nom ? Quand deux mesures arrivent, le récepteur doit savoir laquelle il reçoit : le nom sert d’étiquette.'
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (gratuit, dans le navigateur) (https://makecode.microbit.org/)'
+        questions:
+        - Pourquoi faut-il envoyer un nom avec le nombre quand la carte émettrice transmet deux mesures (lumière et température) ?
+        - Écris en langage naturel ce que fait le récepteur quand il reçoit une valeur nommée.
+        -   enonce: Pour t’entraîner — Le récepteur reçoit ces valeurs nommées. Que fait-il ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - name = « temp », value = 21
+                - ''
+            -   - name = « lum », value = 180
+                - ''
+            -   - name = « vent », value = 12
+                - ''
+    -   titre: Défi (facultatif) — Pour aller plus loin
+        blocs:
+        -   type: paragraphe
+            texte: Plusieurs groupes émettent en même temps dans la salle.
+        questions:
+        - Que se passerait-il si deux groupes choisissaient le même numéro de groupe radio ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Les deux cartes se parlent. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment une carte micro:bit envoie-t-elle une donnée à une autre par radio ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Radio micro:bit : même groupe ; envoyer (nombre, valeur nommée) ; « quand une donnée est reçue ».'

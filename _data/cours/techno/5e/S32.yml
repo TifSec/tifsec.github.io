@@ -161,3 +161,148 @@ sources:
     -   type: lien
         titre: MakeCode Arcade (gratuit, dans le navigateur)
         url: https://arcade.makecode.com/
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Arcade : quand a-t-on gagné ?'
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment un programme décide-t-il que la partie est gagnée, et comment vérifier qu’il fonctionne ?'
+        -   type: paragraphe
+            texte: En séance 31, ton jeu compte les objets ramassés.
+        -   type: paragraphe
+            texte: Un jeu doit pouvoir se terminer. Aujourd’hui, tu ajoutes une condition de victoire, puis tu testes ton jeu comme un vrai testeur. Ce sont exactement les blocs que tu retrouveras dans le programme du monte-charge.
+    -   titre: Mission 1 — La condition de victoire
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas programmer la condition de victoire de ton jeu Arcade (score de 10). On attend une prévision et l’explication de la place de la condition.'
+        -   type: etapes
+            elements:
+            - Dans l’événement « lorsque Player chevauche Food », après « modifier le score de 1 », ajoute « Logique » > « si … alors ».
+            - Dans le « si », mets la comparaison « score = 10 » (« Logique » > comparaison, et « Info » > « score »).
+            - Dans le « alors », ajoute « Jeu » > « fin du jeu » et choisis « gagné ».
+        -   type: code
+            texte: "lorsque sprite de type Player chevauche otherSprite de type Food\n    modifier le score de 1\n    définir otherSprite position x (au hasard) y (au hasard)\n    si score = 10 alors\n        fin du jeu (gagné)"
+        -   type: paragraphe
+            texte: 'Exemple expliqué : à chaque objet ramassé, le programme vérifie la condition. Tant que le score vaut moins de 10, la condition est fausse et le jeu continue. Quand il vaut 10, elle devient vraie : la partie est gagnée.'
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode Arcade (gratuit, dans le navigateur) (https://arcade.makecode.com/)'
+        questions:
+        - Le score vaut 6. Le joueur ramasse un objet. La partie est-elle gagnée ?
+        - Pourquoi la condition est-elle placée dans l’événement « lorsque Player chevauche Food » et pas dans « au démarrage » ?
+        -   enonce: Pour t’entraîner — Avec « si score = 10 alors fin du jeu gagné », la partie est-elle gagnée ? Réponds par « Gagnée » ou « Pas encore gagnée » et justifie.
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - Le score vaut 0 au démarrage
+                - ''
+                - ''
+            -   - Le score passe de 9 à 10
+                - ''
+                - ''
+            -   - Le score passe de 7 à 8
+                - ''
+                - ''
+        - On ajoute « modifier le score de 3 » au lieu de 1. Avec « si score = 10 », que se passe-t-il ?
+        - Quelle condition corrige ce problème ?
+    -   titre: Mission 2 — Tester comme un professionnel
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Ton jeu peut être gagné. Mais fonctionne-t-il vraiment ? On le vérifie avec une liste de tests.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas tester ton jeu avec une liste de vérifications, comme un professionnel. On attend le résultat de chaque test et une correction (ou l’intérêt de tester).'
+        -   type: tableau
+            titre: Liste de vérifications
+            colonnes:
+            - Test
+            - Ce que je fais
+            - Ce qui doit se passer
+            - Résultat (OK ou pas OK)
+            lignes:
+            -   - '1'
+                - Je ramasse un objet
+                - Le score passe de 0 à 1 et l’objet change de place
+                - …
+            -   - '2'
+                - Je touche un ennemi
+                - Je perds une vie
+                - …
+            -   - '3'
+                - Je ramasse 10 objets
+                - La partie est gagnée
+                - …
+            -   - '4'
+                - Je perds toutes mes vies
+                - La partie est perdue
+                - …
+        -   type: paragraphe
+            texte: 'Rappel du réflexe n° 8 : on teste une chose à la fois. Si un test échoue, on cherche le bloc responsable avant de tout changer.'
+        -   type: etapes
+            elements:
+            - Lis la liste de vérifications.
+            - Fais les tests un par un.
+            - Note OK ou pas OK, et corrige le bloc en cause si besoin.
+        -   type: paragraphe
+            texte: Pourquoi une liste ? Sans liste, on oublie des cas ; avec elle, on teste tout, dans l’ordre.
+        questions:
+        -   enonce: 'Écris le résultat de chaque test de ton jeu : OK ou pas OK.'
+            colonnes:
+            - Test
+            - Résultat
+            lignes:
+            -   - 1 (objet ramassé)
+                - ''
+            -   - 2 (ennemi)
+                - ''
+            -   - 3 (10 objets)
+                - ''
+            -   - 4 (plus de vies)
+                - ''
+        - Si un test était « pas OK », quel bloc as-tu corrigé et comment ? Si tout était OK, explique à quoi sert de tester quand même.
+        -   enonce: 'Pour t’entraîner — Le test 3 (« je ramasse 10 objets ») échoue : la partie n’est pas gagnée. Quel bloc vérifier ?'
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - En premier
+                - ''
+    -   titre: Mission 3 — Faire tester par un camarade
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as testé ton jeu. Un autre joueur verra peut-être des choses que tu n’as pas vues.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas faire tester ton jeu par un camarade pendant 3 minutes. On attend son avis et l’amélioration que tu vas faire.'
+        -   type: paragraphe
+            texte: Échange ton poste avec un camarade pendant 3 minutes. Il joue à ton jeu et te dit ce qui est facile ou difficile, comme en séance 5.
+        -   type: etapes
+            elements:
+            - Échange ton poste avec un camarade.
+            - Pendant qu’il joue, note ce qu’il dit.
+            - Choisis une amélioration à faire.
+        -   type: paragraphe
+            texte: Pourquoi un testeur ? Comme en séance 5, l’utilisateur voit des difficultés que le concepteur ne voit plus.
+        questions:
+        - Qu’a dit ton camarade de ton jeu ? Quelle amélioration vas-tu faire ?
+    -   titre: 'Défi (facultatif) — Défi : le chrono'
+        blocs:
+        -   type: paragraphe
+            texte: « Info » > « démarrer le compte à rebours » permet de limiter le temps.
+        questions:
+        - Ajoute un compte à rebours de 30 secondes. Que se passe-t-il quand il arrive à 0 ? Le jeu est-il plus intéressant ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Ton jeu est terminé et testé. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment le programme décide-t-il que la partie est gagnée, et comment vérifier qu’il fonctionne ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - Une condition « si … alors … » permet au programme de décider.
+            - On place une condition là où la valeur change (dans l’événement).
+            - 'Tester : une liste de cas, un à la fois, puis faire tester par quelqu’un d’autre.'

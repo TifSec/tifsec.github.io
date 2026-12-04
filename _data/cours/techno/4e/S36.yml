@@ -108,3 +108,135 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Que fait ce programme, en français ?
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment traduire le programme du monte-charge en algorithme ?'
+        -   type: paragraphe
+            texte: En séance 35, tu as identifié la chaîne d’information. En séance 31, tu as écrit un algorithme avant de programmer.
+        -   type: paragraphe
+            texte: 'Aujourd’hui, tu fais l’inverse : du programme vers l’algorithme.'
+    -   titre: Mission 1 — La montée
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas traduire en français la partie du programme réel du monte-charge (affiché ci-dessous) qui fait monter la cabine. On attend un algorithme en langage naturel avec SI … ALORS et TANT QUE.'
+        -   type: code
+            texte: "au démarrage\n    voyants orange ; écrire « Attente » ; voyants verts\n\ntoujours\n    si (P13 = 1) ET (P1 appuyé) alors\n        écrire « Appel Etage » ; voyants rouges\n        tant que P0 = 0\n            moteur M1 en avant, vitesse 137\n        arrêter le moteur\n        écrire « Stop Etage » ; voyants verts\n    si (P0 = 1) ET (P15 appuyé) alors\n        écrire « Appel RDC » ; voyants rouges\n        tant que P13 = 0\n            moteur M1 en arrière, vitesse 137\n        arrêter le moteur\n        écrire « Stop RDC » ; voyants verts"
+        -   type: paragraphe
+            texte: 'Exemple expliqué : « si (P13 = 1) ET (P1 appuyé) » se traduit : SI la cabine est en bas ET qu’on appuie sur Étage ALORS…'
+        -   type: etapes
+            elements:
+            - Lis le programme bloc par bloc.
+            - Remplace chaque broche par ce qu’elle signifie (P13 = 1 → cabine en bas…).
+            - Écris la partie « montée » en français.
+        -   type: paragraphe
+            texte: Pourquoi remplacer les broches ? « P13 = 1 » ne parle qu’au programmeur ; « la cabine est en bas » parle à tout le monde.
+        questions:
+        - Traduis en langage naturel la partie du programme du monte-charge qui fait monter la cabine.
+        -   enonce: Pour t’entraîner — Que signifie chaque élément du programme ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - P15 appuyé
+                - ''
+            -   - P1 appuyé
+                - ''
+            -   - P0 = 1
+                - ''
+            -   - P13 = 1
+                - ''
+        -   enonce: La cabine est en bas (P13 = 1, P0 = 0). On appuie sur un bouton. Que se passe-t-il ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - On appuie sur RDC (P15)
+                - ''
+            -   - On appuie sur Étage (P1)
+                - ''
+    -   titre: Mission 2 — La boucle « tant que »
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as traduit la montée. Concentre-toi sur la boucle.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas comprendre la boucle « tant que P0 = 0 » du programme du monte-charge. On attend ce qu’elle fait et sa différence avec « répéter 4 fois ».'
+        -   type: etapes
+            elements:
+            - Repère la boucle « tant que P0 = 0 ».
+            - Demande-toi quand elle s’arrête.
+            - Compare avec « répéter 4 fois » (séance 30).
+        -   type: paragraphe
+            texte: 'Pourquoi « tant que » ici ? On ne sait pas combien de temps dure la montée : on s’arrête quand la cabine touche le contact haut.'
+        questions:
+        - Que fait la boucle « tant que P0 = 0 » ?
+        - Différence entre « répéter 4 fois » et « tant que » ?
+        -   enonce: Pour t’entraîner — Pendant la montée, la boucle « tant que P0 = 0 » continue-t-elle ? Réponds par « Elle continue » ou « Elle s’arrête » et justifie.
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - 'P0 = 1 : la cabine touche le contact haut'
+                - ''
+                - ''
+            -   - 'P0 = 0 : la cabine n’a pas touché le contact haut'
+                - ''
+                - ''
+        -   enonce: Pour chaque situation, quelle boucle choisir ? Réponds par « RÉPÉTER n FOIS » ou « TANT QUE » et justifie.
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - Dessiner un carré
+                - ''
+                - ''
+            -   - Faire clignoter un voyant 5 fois
+                - ''
+                - ''
+            -   - Attendre qu’une voiture soit partie
+                - ''
+                - ''
+            -   - Faire tourner le moteur jusqu’au contact haut
+                - ''
+                - ''
+    -   titre: Mission 3 — La descente
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? La montée est traduite. À toi pour la descente.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas traduire seul la partie du programme qui fait descendre la cabine, avec la même méthode. On attend l’algorithme de la descente.'
+        -   type: etapes
+            elements:
+            - Lis la deuxième partie du programme.
+            - Utilise la même méthode qu’en mission 1.
+            - Écris en langage naturel l’algorithme de la partie du programme qui fait descendre la cabine.
+        -   type: paragraphe
+            texte: 'Pourquoi refaire seul ? La descente est symétrique de la montée : c’est le bon moment pour vérifier que tu as compris.'
+        questions:
+        - Écris en langage naturel l’algorithme de la partie du programme qui fait descendre la cabine.
+        - Pour t’entraîner — Complète l’algorithme de la descente. SI la cabine est …………………… ET qu’on appuie sur …………………… ALORS écrire « Appel RDC », voyants …………………… ; TANT QUE la cabine n’est pas ……………………, le moteur tourne …………………… ; arrêter le moteur ; écrire « Stop RDC », voyants verts.
+    -   titre: Défi (facultatif) — Pour aller plus loin
+        blocs:
+        -   type: paragraphe
+            texte: On appuie sur Étage pendant la descente.
+        questions:
+        - Que se passe-t-il d’après le programme ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as traduit le programme. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment traduire un programme en algorithme ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Programme → algorithme : bloc par bloc, en langage naturel.'
+            - '« tant que » : répète tant qu’une condition est vraie.'

@@ -135,3 +135,103 @@ sources:
     -   type: lien
         titre: MakeCode Arcade (gratuit, dans le navigateur)
         url: https://arcade.makecode.com/
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Arcade : à quoi sert un score ?'
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment un programme peut-il compter les objets ramassés par le joueur ?'
+        -   type: paragraphe
+            texte: En séance 30, ton personnage se déplace avec les boutons.
+        -   type: paragraphe
+            texte: 'Un jeu devient intéressant quand on compte des points. Aujourd’hui, tu ajoutes un objet à ramasser et un score : c’est une variable qui change à chaque événement.'
+    -   titre: Mission 1 — Ajouter un objet à ramasser
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas ajouter à ton jeu Arcade un objet à ramasser. On attend l’explication de ce qui manque pour que l’objet réagisse.'
+        -   type: etapes
+            elements:
+            - Ouvre ton projet de la séance 30 (Mes projets dans MakeCode Arcade).
+            - Dans « au démarrage », ajoute un nouveau bloc « définir mySprite2 à sprite … de type Food » et dessine un petit objet (une pièce, un fruit).
+            - 'Teste : l’objet apparaît au milieu de l’écran, mais rien ne se passe quand tu le touches.'
+        -   type: paragraphe
+            texte: 'Pourquoi rien ne se passe ? Parce que le programme ne sait pas encore quoi faire quand le joueur touche l’objet : il manque un événement.'
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode Arcade (gratuit, dans le navigateur) (https://arcade.makecode.com/)'
+        questions:
+        - Pourquoi l’objet ne réagit-il pas quand le joueur le touche ?
+    -   titre: Mission 2 — L’événement et le score
+        blocs:
+        -   type: paragraphe
+            texte: 'Pourquoi on change d’exercice ? Pour que le jeu réagisse, il faut un événement : « lorsque le joueur touche l’objet ».'
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas programmer l’événement qui fait monter le score quand le personnage touche l’objet. On attend une lecture du programme bloc par bloc, une valeur du score et un test.'
+        -   type: etapes
+            elements:
+            - Dans « Sprites », fais glisser le bloc « lorsque sprite de type Player chevauche otherSprite de type Food » (il se place tout seul dans la zone de travail).
+            - Dans ce bloc, ajoute « Info » > « modifier le score de 1 ».
+            - Ajoute aussi « Sprites » > « définir otherSprite position x … y … » avec des nombres au hasard (« Maths » > « choisir au hasard de 10 à 150 »).
+            - 'Teste : à chaque fois que ton personnage touche l’objet, le score augmente et l’objet change de place.'
+        -   type: code
+            texte: "lorsque sprite de type Player chevauche otherSprite de type Food\n    modifier le score de 1\n    définir otherSprite position x (au hasard 10 à 150) y (au hasard 10 à 110)"
+        -   type: paragraphe
+            texte: 'Rappel du réflexe n° 9 : lis le programme bloc par bloc. Le score est une variable : il garde le nombre d’objets ramassés.'
+        questions:
+        - 'Lis ce programme bloc par bloc (réflexe n° 9) : écris ce que fait chaque ligne.'
+        -   texte: Ton personnage a touché l’objet 7 fois depuis le début. Quelle est la valeur du score ?
+            unite: points
+        - 'Prévois : que se passe-t-il si on remplace « modifier le score de 1 » par « modifier le score de 5 » ? Teste et compare.'
+        -   texte: Pour t’entraîner — « modifier le score de 5 ». Le joueur ramasse 9 objets. Quel est le score ?
+        -   texte: « modifier le score de 2 ». Le score vaut 14. Combien d’objets le joueur a-t-il ramassés ?
+        - Dans quelle catégorie se trouve « modifier le score de 1 » ?
+    -   titre: Mission 3 — Ajouter un ennemi
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Ton jeu compte les points. Pour le rendre plus intéressant, ajoute un ennemi qui fait perdre des vies.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas ajouter un ennemi qui fait perdre une vie. On attend l’événement utilisé et le nombre de variables qui comptent quelque chose dans ton jeu.'
+        -   type: paragraphe
+            texte: Un ennemi rend le jeu plus difficile. Il se crée comme l’objet, avec le type Enemy, et un événement « lorsque Player chevauche Enemy » peut faire perdre une vie (« Info » > « modifier les vies de -1 »).
+        -   type: etapes
+            elements:
+            - Crée un sprite de type Enemy, comme l’objet.
+            - Ajoute l’événement « lorsque Player chevauche Enemy ».
+            - Dedans, mets « modifier la vie de -1 ».
+        -   type: paragraphe
+            texte: 'Pourquoi un ennemi ? Un jeu sans difficulté devient vite ennuyeux : l’ennemi crée un défi.'
+        questions:
+        - Ajoute un ennemi qui fait perdre une vie. Écris l’événement et l’instruction que tu as utilisés.
+        - Dans ton jeu, combien de variables différentes comptent quelque chose ?
+        -   texte: Pour t’entraîner — Le joueur commence avec 3 vies. Il touche l’ennemi 2 fois. Combien de vies lui reste-t-il ?
+        -   enonce: Quel type de sprite pour chaque élément du jeu ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Le monstre qui fait perdre une vie
+                - ''
+            -   - Le personnage du joueur
+                - ''
+            -   - La pièce à ramasser
+                - ''
+    -   titre: Défi (facultatif) — Défi
+        blocs:
+        -   type: paragraphe
+            texte: Dans « Sprites », le bloc « définir mySprite vitesse vx … vy … » fait bouger un sprite tout seul.
+        questions:
+        - Fais bouger l’ennemi tout seul et explique quels nombres tu as choisis.
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu as utilisé un événement et des variables. Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment un programme peut-il compter les objets ramassés par le joueur ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - Un événement déclenche des instructions quand quelque chose se produit.
+            - Une variable (score, vies) garde une valeur qui change pendant le jeu.

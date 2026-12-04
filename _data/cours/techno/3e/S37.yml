@@ -143,3 +143,149 @@ sources:
     -   type: lien
         titre: Ministère de l’Éducation nationale — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)
         url: https://www.education.gouv.fr/media/160767/download
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: La cuve prévient l’afficheur
+    introduction: Tu réponds directement sur cette feuille. Les questions « Pour t’entraîner » sont à faire si tu as fini.
+    sections:
+    -   titre: Pourquoi cette séance ?
+        blocs:
+        -   type: paragraphe
+            texte: 'Problématique : Comment deux objets communicants échangent-ils plusieurs alertes différentes ?'
+        -   type: paragraphe
+            texte: En 4e, tu as programmé la liaison radio du tracker. En séance 36, tu as programmé ta fonction.
+        -   type: paragraphe
+            texte: Aujourd’hui, la cuve prévient l’afficheur, avec plusieurs alertes.
+    -   titre: Mission 1 — Ce que je sais déjà (4e)
+        blocs:
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas retrouver de mémoire les blocs de la liaison radio programmée en 4e avec le tracker, puis les vérifier avec le rappel. On attend le bloc radio qui correspond à chaque rôle.'
+        -   type: paragraphe
+            texte: 'Rappel de 4e : les deux cartes utilisent le même groupe radio ; l’émetteur envoie une donnée ; le récepteur réagit dans le bloc « quand une donnée est reçue ».'
+        -   type: citation
+            texte: 'Réflexe brevet n° 13 : je cherche le bloc ou la ligne qui manque.'
+        -   type: etapes
+            elements:
+            - Sans regarder ton projet de 4e, écris les trois blocs indispensables d’une liaison radio.
+            - Vérifie ensuite avec le rappel ci-dessous.
+            - Corrige ce qui manquait.
+        -   type: paragraphe
+            texte: Pourquoi commencer de mémoire ? Retrouver seul ce qu’on a appris l’an dernier le fixe bien mieux que le relire.
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (simulateur gratuit) (https://makecode.microbit.org/)'
+        questions:
+        -   enonce: Écris le bloc radio qui correspond à chaque rôle (vu en 4e avec le tracker).
+            colonnes:
+            - Rôle
+            - Bloc radio
+            lignes:
+            -   - Les deux cartes s’écoutent
+                - ''
+            -   - La carte de la cuve parle
+                - ''
+            -   - La carte afficheur réagit
+                - ''
+        -   enonce: Pour t’entraîner — Quel bloc radio pour chaque rôle ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Émettre une alerte
+                - ''
+            -   - Choisir le canal commun
+                - ''
+            -   - Réagir à l’alerte sur l’afficheur
+                - ''
+    -   titre: Mission 2 — Plusieurs alertes, un vocabulaire commun
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Tu sais relier deux cartes. Fais-leur maintenant échanger plusieurs alertes.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas faire envoyer par la cuve trois alertes différentes et programmer l’afficheur pour qu’il réagisse à chacune, dans le simulateur. On attend le tableau des messages et une explication sur l’importance du vocabulaire commun.'
+        -   type: etapes
+            elements:
+            - Dans declencherAlerte, envoie « PLEINE », « VIDE » ou « TROUBLE » selon la situation de la cuve.
+            - 'Sur l’afficheur, dans « quand une chaîne est reçue », ajoute un SI … SINON SI … pour chaque message : texte affiché et son différent.'
+            - 'Teste dans le simulateur : change le niveau et la turbidité simulés, vérifie la réaction de l’afficheur.'
+        -   type: paragraphe
+            texte: 'Pourquoi un vocabulaire commun ? Si la cuve envoie « Pleine » et que l’afficheur attend « PLEINE », rien ne se passe : les deux objets doivent parler exactement la même langue.'
+        -   type: paragraphe
+            texte: 'Ressource : MakeCode micro:bit (simulateur gratuit) (https://makecode.microbit.org/)'
+        questions:
+        -   enonce: Complète le tableau des messages échangés entre la cuve et l’afficheur.
+            colonnes:
+            - Situation de la cuve
+            - Message envoyé
+            - Réaction de l’afficheur
+            lignes:
+            -   - Niveau > 95 %
+                - ''
+                - ''
+            -   - Niveau < 10 %
+                - ''
+                - ''
+        - Explique pourquoi l’afficheur ne réagit pas si la cuve envoie « Pleine » au lieu de « PLEINE ».
+        -   enonce: 'Pour t’entraîner — L’afficheur teste : SI chaîne reçue = « PLEINE »… Réagit-il à ces messages ? Réponds par « Il réagit » ou « Il ne réagit pas » et justifie.'
+            colonnes:
+            - ''
+            - Ta réponse
+            - Pourquoi ?
+            lignes:
+            -   - PLEINE  (avec un espace à la fin)
+                - ''
+                - ''
+            -   - pleine
+                - ''
+                - ''
+            -   - PLEINE
+                - ''
+                - ''
+            -   - Pleine
+                - ''
+                - ''
+        -   enonce: Quel message la cuve envoie-t-elle ?
+            colonnes:
+            - ''
+            - Ta réponse
+            lignes:
+            -   - Niveau 4 %
+                - ''
+            -   - Niveau 50 %, eau très trouble
+                - ''
+            -   - Niveau 96 %, eau claire
+                - ''
+    -   titre: Mission 3 — Test réel (poste maquette)
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? La simulation marche. Testons en vrai.
+        -   type: paragraphe
+            texte: 'Ta mission : Tu vas tester les alertes radio sur de vraies cartes micro:bit, au poste maquette. On attend le résultat du test pour chaque alerte et la distance maximale de réception.'
+        -   type: etapes
+            elements:
+            - Le professeur téléverse l’émetteur sur la carte libre et le récepteur sur la carte du tracker (son programme est sauvegardé).
+            - Envoyez chaque alerte, puis éloignez progressivement les deux cartes.
+            - Notez la plus grande distance où l’alerte est reçue.
+        -   type: paragraphe
+            texte: 'Pourquoi un test réel ? Le simulateur ne connaît ni les murs ni la distance : seul l’essai réel le prouve.'
+        questions:
+        - Le test réel des trois alertes a-t-il fonctionné ? Jusqu’à quelle distance ?
+        - Après le test, que faut-il faire sur la carte du tracker ?
+        - Pour t’entraîner — Le test réel échoue à 20 m alors que le simulateur fonctionnait. Pourquoi ?
+    -   titre: Défi (facultatif) — Pour aller plus loin
+        blocs:
+        -   type: paragraphe
+            texte: Il pourrait y avoir plusieurs cuves dans le collège.
+        questions:
+        - Comment l’afficheur saurait-il quelle cuve alerte ?
+    -   titre: Conclusion de ton travail
+        blocs:
+        -   type: paragraphe
+            texte: Pourquoi on change d’exercice ? Il reste à répondre au problème de départ.
+        questions:
+        - 'Réponds au problème du jour : comment deux objets communicants échangent-ils plusieurs alertes différentes ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Deux objets communicants : même groupe radio et messages définis à l’avance, identiques des deux côtés (protocole).'
+            - On teste en simulation, puis en réel.
