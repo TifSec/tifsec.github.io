@@ -81,7 +81,10 @@ export function addPaperCorrection(preview, content) {
     const actions = preview.querySelector('.teacher-course-paper-actions');
     const source = actions?.querySelector('[data-paper-source]');
     if (!Array.isArray(fiche) || !source) return false;
-    const answers = fiche.flatMap(part => Array.isArray(part?.reponses) ? part.reponses.map(item => String(item?.reponse ?? '')) : []);
+    const answers = fiche.flatMap(part => Array.isArray(part?.reponses) ? part.reponses.map(item => ({
+        texte: String(item?.reponse ?? ''),
+        cellules: Array.isArray(item?.cellules) ? item.cellules.map(String) : null,
+    })) : []);
     if (!answers.length || answers.length !== source.querySelectorAll('.course-paper-questions > li').length) return false;
     const lines = value => (Array.isArray(value) ? value : value == null ? [] : [value]).map(String);
     const examples = (Array.isArray(content.accompagnement) ? content.accompagnement : [])
@@ -96,9 +99,16 @@ export function addPaperCorrection(preview, content) {
         copy.removeAttribute('data-paper-source');
         copy.querySelectorAll('.course-paper-questions > li').forEach((item, index) => {
             item.querySelectorAll('.course-paper-answer-lines, .course-paper-zone-label, .course-paper-resultat').forEach(node => node.remove());
+            // Tableau à compléter : chaque réponse va dans sa case vide, dans l'ordre de lecture.
+            const empty = [...item.querySelectorAll('.cours-table tbody td')].filter(cell => !cell.textContent.trim());
+            const cells = answers[index].cellules;
+            if (cells && empty.length && cells.length === empty.length) {
+                empty.forEach((cell, position) => { cell.textContent = cells[position]; cell.classList.add('course-paper-corrige-case'); });
+                return;
+            }
             const answer = document.createElement('span');
             answer.className = 'course-paper-corrige';
-            answer.textContent = answers[index];
+            answer.textContent = answers[index].texte;
             item.append(answer);
         });
         // « Exemple fait ensemble en classe » : la zone vide reçoit l'exemple corrigé de la partie.
