@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomDeVotreEntreprise - Maquette Vitrine</title>
+    <style>
+        /* --- VARIABLES CSS (Couleurs Hexadécimales) --- */
+        :root {
+            --color-primary: #1A202C;   /* Bleu nuit sombre */
+            --color-secondary: #F7FAFC; /* Gris très clair pour fond */
+            --color-accent: #ED8936;    /* Orange corail pour boutons/liens */
+            --color-text: #4A5568;      /* Gris moyen pour texte */
+            --color-white: #FFFFFF;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- HERO SECTION (Accueil) --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2D3748 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            padding-top: 80px; /* Offset pour le header fixe */
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #DD6B20;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS GÉNÉRALES --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+
+        /* --- À PROPOS --- */
+        #apropos {
+            background-color: var(--color-secondary);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image-placeholder {
+            flex: 1;
+            height: 300px;
+            background-color: #E2E8F0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text);
+        }
+
+        /* --- PRESTATIONS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--color-white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--color-accent);
+        }
+
+        /* --- RÉALISATIONS (Galerie Photo) --- */
+        #realisations {
+            background-color: var(--color-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-color: #CBD5E0; /* Placeholder gris */
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- LOCALISATION --- */
+        .map-container {
+            height: 400px;
+            background-color: #E2E8F0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text);
+        }
+
+        /* --- CONTACT --- */
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E0;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplification pour la maquette : menu burger à ajouter si besoin */
+            }
+            
+            .about-content, .contact-wrapper {
+                flex-direction: column;
+            }
+
+            #hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MonEntreprise</div>
+                <ul class="nav-links">
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#prestations">Prestations</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#localisation">Localisation</a></li>
+                    <li><a href="#contact" class="btn" style="padding: 8px 20px;">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="container">
+            <h1>Bienvenue chez MonEntreprise</h1>
+            <p>Nous transformons vos idées en réalité avec des solutions modernes et efficaces.</p>
+            <a href="#contact" class="btn">Demander un devis</a>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos">
+        <div class="container">
+            <h2 class="section-title">Qui sommes-nous ?</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fondée en 2010, MonEntreprise est spécialisée dans [Votre secteur d'activité]. Notre équipe passionnée met son expertise au service de vos projets pour garantir un résultat à la hauteur de vos attentes.</p>
+                    <br>
+                    <p>Nous croyons en une approche humaine et transparente, où chaque client est unique. Notre mission : vous accompagner avec professionnalisme et créativité.</p>
+                </div>
+                <div class="about-image-placeholder">
+                    [Image de l'équipe ou du bureau]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESTATIONS -->
+    <section id="prestations">
+        <div class="container">
+            <h2 class="section-title">Nos Prestations</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Prestation 1</h3>
+                    <p>Description courte de la première prestation proposée. Détails sur les avantages et le processus.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Prestation 2</h3>
+                    <p>Description courte de la deuxième prestation proposée. Détails sur les avantages et le processus.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Prestation 3</h3>
+                    <p>Description courte de la troisième prestation proposée. Détails sur les avantages et le processus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RÉALISATIONS (Galerie) -->
+    <section id="realisations">
+        <div class="container">
+            <h2 class="section-title">Nos Réalisations</h2>
+            <div class="gallery-grid">
+                <!-- Remplacer les divs par des balises <img src="..."> pour de vraies photos -->
+                <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Projet+1" alt="Projet 1"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Projet+2" alt="Projet 2"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Projet+3" alt="Projet 3"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Projet+4" alt="Projet 4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALISATION -->
+    <section id="localisation">
+        <div class="container">
+            <h2 class="section-title">Où nous trouver</h2>
+            <div class="map-container">
+                [Insérer ici une iframe Google Maps ou une image de carte]
+                <p>Adresse : 123 Rue de l'Exemple, 75000 Paris</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Nous Contacter</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    <p><strong>Téléphone :</strong> 01 23 45 67 89</p>
+                    <p><strong>Email :</strong> contact@monentreprise.fr</p>
+                    <p><strong>Horaires :</strong> Lun-Ven : 9h-18h</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MonEntreprise. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Gestion du formulaire de contact (simulation)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+            
+            // Récupération des valeurs
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Simulation d'envoi (pour la maquette)
+            alert(`Merci ${name} ! Votre message a bien été envoyé.\n\nEmail : ${email}\nMessage : ${message}`);
+            
+            // Réinitialisation du formulaire
+            this.reset();
+        });
+
+        // Effet de scroll fluide pour les liens d'ancrage (déjà géré par CSS scroll-behavior, 
+        // mais on peut ajouter un offset si nécessaire)
+    </script>
+</body>
+</html>
