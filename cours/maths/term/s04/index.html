@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261125-calcul">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261204-tableau2">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="term" data-seance="S04" data-saving-enabled="true" data-acces-libre="true" data-collaboration-enabled="true">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Préparation de la séance…</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="true">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Ma progression</h2><p id="course-progress-label" role="status">Chargement de la copie…</p>
+        <progress id="course-progress" max="1" value="0" aria-labelledby="course-progress-label"></progress>
+        <p class="course-progress-help">Réponses remplies, pas forcément justes.</p>
+        <details class="course-step-list" id="course-step-list" open><summary>Étapes de la séance</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a03">1. Automatismes : retrouver les méthodes utiles</a></li><li><a href="#a04">2. Comprendre les deux organisations</a></li><li><a href="#a05">Exercice 1 : Identifier les différences</a></li><li><a href="#a06">Exercice 2 : Construire les résultats financiers</a></li><li><a href="#a07">3. Comprendre les fonctions affines</a></li><li><a href="#a08">Exercice 1 : Lire les coefficients</a></li><li><a href="#a09">Exercice 2 : Comparer les valeurs</a></li><li><a href="#a10">4. Déterminer le point de bascule</a></li><li><a href="#a11">Exercice 1 : Trouver l&#39;égalité</a></li><li><a href="#a12">Exercice 2 : Interpréter le point de bascule</a></li><li><a href="#a13">5. Conseiller le responsable</a></li><li><a href="#a14">Exercice 1 : Traduire et résoudre une condition</a></li><li><a href="#a15">Exercice 2 : Justifier un choix</a></li><li><a href="#a16">6. Bilan de la séance</a></li><li><a href="#a18">À retenir</a></li><li><a href="#a19">Pour aller plus loin : défi facultatif — facultatif</a></li><li><a href="#a20">Sources et ressources</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Ta mission du jour</span><span class="course-title-context">Mathématiques · Bac Pro 2 · S04</span></div>
+    <h1>Fonctions affines – Comparer deux organisations d&#39;une journée équestre</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>comparaison de deux modèles économiques.</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>Le problème à résoudre</h2>
+        <p>Fonctions affines – Comparer deux organisations d&#39;une journée équestre</p>
+    </section>
+    
+
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Comprendre ce qu&#39;est une fonction affine et à quoi elle sert.</li>
+            
+            <li>Interpréter les coefficients d&#39;une fonction affine dans une situation professionnelle.</li>
+            
+            <li>Comparer deux organisations et rechercher leur point de bascule.</li>
+            
+            <li>Comprendre la différence entre une équation et une inéquation.</li>
+            
+            <li>Reconnaître les limites d&#39;un modèle mathématique.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Construire et simplifier une expression littérale.</li>
+            
+            <li>Calculer les images d&#39;une fonction.</li>
+            
+            <li>Résoudre une équation et une inéquation du premier degré.</li>
+            
+            <li>Interpréter un seuil mathématique en tenant compte de nombres entiers.</li>
+            
+            <li>Rédiger une recommandation professionnelle justifiée.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><p>Objectif de cette séance : Comprendre ce qu&#39;est une fonction affine et à quoi elle sert.</p></section>
+    
+    <section class="course-info-card course-info-everyday"><h2>Dans la vie quotidienne</h2><p>Utilise les situations et les documents de la séance pour mettre les notions en pratique.</p></section>
+    <section class="course-info-card course-info-previous"><h2>Pour commencer</h2><p>Reprends les méthodes des séances précédentes si elles te sont utiles ; les rappels du cours t’accompagnent.</p></section>
+    
+    
+    
+<h4>Ce que vous allez apprendre</h4>
+    
+
+<ul><li>Comprendre ce qu&#39;est une fonction affine et à quoi elle sert.</li><li>Interpréter les coefficients d&#39;une fonction affine dans une situation professionnelle.</li><li>Comparer deux organisations et rechercher leur point de bascule.</li><li>Comprendre la différence entre une équation et une inéquation.</li><li>Reconnaître les limites d&#39;un modèle mathématique.</li></ul>
+    
+
+<h4>Ce que vous allez apprendre à faire</h4>
+    
+
+<ul><li>Construire et simplifier une expression littérale.</li><li>Calculer les images d&#39;une fonction.</li><li>Résoudre une équation et une inéquation du premier degré.</li><li>Interpréter un seuil mathématique en tenant compte de nombres entiers.</li><li>Rédiger une recommandation professionnelle justifiée.</li></ul>
+    
+
+<p>Notre problème professionnel</p>
+    
+
+<p>Un centre équestre souhaite organiser une journée de découverte. Deux organisations sont possibles, avec des tarifs et des dépenses différents.</p>
+    
+
+<p>Le responsable veut choisir celle qui donne le meilleur résultat financier.</p>
+    
+
+<p>Question : faut-il toujours choisir l&#39;organisation qui coûte le moins cher au départ ?</p>
+    
+
+<p>Le lien avec la séance précédente</p>
+    
+
+<p>En séance 3, nous avons appris à calculer le résultat financier d&#39;une journée équestre et à déterminer son seuil de rentabilité.</p>
+    
+
+<p>Nous avions obtenu la formule B(x) = 33x - 396, où x représente le nombre de participants.</p>
+    
+
+<p>Aujourd&#39;hui, nous allons conserver ce premier modèle, en construire un deuxième, puis les comparer.</p>
+    
+
+<p>Ce qui change : nous ne cherchons plus seulement à savoir si une activité est rentable, mais laquelle de deux organisations est la plus avantageuse selon le nombre de participants.</p>
+    
+
+<h4>Ce que je dois savoir faire</h4>
+    
+
+<ul><li>Reconnaître une fonction affine sous la forme f(x) = ax + b.</li><li>Expliquer le rôle de a et de b dans une situation professionnelle.</li><li>Calculer les images d&#39;une fonction.</li><li>Comparer deux modèles à l&#39;aide d&#39;une équation.</li><li>Déterminer quand un modèle est préférable à l&#39;aide d&#39;une inéquation.</li><li>Interpréter un seuil théorique avec des valeurs entières.</li><li>Justifier une recommandation professionnelle.</li></ul>
+    
+
+
+    
+    <details class="cours-ressources"><summary>Les attendus officiels</summary><div>
+<p>Dans cette page du ministère, retrouve le programme ou le référentiel de ta formation. Les objectifs précis étudiés aujourd’hui sont indiqués dans le cours.</p>
+    
+
+<p><a href="https://chlorofil.fr/diplomes/secondaire/bac-pro/1re-tle/tronc-commun" target="_blank" rel="noopener noreferrer">Consulter les programmes et attendus officiels</a></p>
+
+
+</div></details>
+
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a03">J’ai compris l’objectif : commencer la première mission <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 2</p><p class="course-paper-kicker">Cours magistral puis exercices</p><h2 id="course-paper-title"><span class="course-paper-number"></span> — Fiche papier — Comparer deux organisations avec des fonctions affines</h2><p>Une fonction affine décrit un coût qui comporte souvent une part fixe et une part qui augmente avec l’activité.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>1. Lire la formule comme un tarif</h3>
+            
+<p>Dans f(x) = ax + b, x est le nombre d’activités, a est le coût ajouté à chaque activité et b est le coût fixe, même si x vaut zéro.</p>
+    
+
+<pre class="cours-code"><code>Exemple : A(x) = 20x + 100.
+20 € s’ajoutent par activité.
+100 € sont payés au départ.</code></pre>
+    
+
+
+            
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>2. Calculer un coût</h3>
+            
+<p>Pour calculer une image, remplace x par le nombre demandé. Respecte les priorités : multiplication avant addition.</p>
+    
+
+<ol><li>Pour x = 4 : A(4) = 20 × 4 + 100.</li><li>= 80 + 100.</li><li>= 180 €.</li></ol>
+    
+
+
+            
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>3. Trouver le point de bascule</h3>
+            
+<p>Le point de bascule est le nombre d’activités pour lequel les deux organisations coûtent pareil. On écrit donc une égalité.</p>
+    
+
+<ol><li>A(x) = 20x + 100 ; B(x) = 30x + 40.</li><li>20x + 100 = 30x + 40.</li><li>On retire 20x : 100 = 10x + 40.</li><li>On retire 40 : 60 = 10x.</li><li>On divise par 10 : x = 6.</li><li>À 6 activités, les coûts sont égaux. Ensuite, compare les deux prix pour savoir laquelle est la moins chère.</li></ol>
+    
+
+
+            
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>4. Conseiller sans oublier le contexte</h3>
+            
+<p>Une formule peut donner un résultat juste mais impossible dans la réalité. Le nombre d’activités doit respecter le minimum, le maximum et le budget.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Calcule les deux coûts pour le nombre demandé.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Vérifie les contraintes.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écris une phrase qui nomme l’offre choisie et explique pourquoi.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Je m’entraîne — même méthode que dans le cours</h3>
+            
+<p>Reprends les étapes de l’exemple juste au-dessus. Écris une ligne par étape et garde les unités.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Avec A(x) = 20x + 100, calcule A(6) en écrivant les étapes.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Avec B(x) = 30x + 40, cherche quand A(x) = B(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Interprète le nombre obtenu avec une phrase.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Je transfère — une situation nouvelle</h3>
+            
+<p>Cette fois, les nombres ou le contexte changent. Commence par identifier ce que l’on cherche, puis choisis la méthode qui convient.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Deux prestataires proposent P(x) = 18x + 90 et Q(x) = 24x + 42. Trouve le nombre x pour lequel les tarifs sont égaux.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Compare les deux coûts pour x = 3, puis pour x = 10.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle offre recommandes-tu selon le nombre d’activités ? Justifie.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+    </article>
+</section>
+
+    <fieldset id="course-answers" class="course-answer-fields" disabled>
+        <legend>Réponses aux activités</legend>
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 1</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>1. Automatismes : retrouver les méthodes utiles</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Notions : calcul mental, réduction, image d&#39;une fonction, équation et inéquation.</p>
+    
+
+<p>Qu&#39;est-ce que c&#39;est ? Ce sont des outils qui permettent de simplifier des calculs, de trouver une valeur inconnue et de comparer des résultats.</p>
+    
+
+<p>À quoi ça sert ? Nous allons utiliser ces méthodes pour comparer deux organisations professionnelles.</p>
+    
+
+<p>Pourquoi commencer par ces exercices ?</p>
+    
+
+<p>Nous allons vérifier que les méthodes des séances précédentes sont suffisamment maîtrisées avant de les utiliser dans un problème plus complet.</p>
+    
+
+<p>Durée indicative : 6 minutes. Calculatrice interdite.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a03-q01-label">Question 1 — Calculer 25 % de 240 €.</h3>
+            
+
+            
+            
+                <textarea id="a03-q01" data-answer-id="a03_q01" data-required="true" aria-labelledby="a03-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a03-q02-label">Question 2 — Réduire : 8x + 12 - 3x - 7.</h3>
+            
+
+            
+            
+                <textarea id="a03-q02" data-answer-id="a03_q02" data-required="true" aria-labelledby="a03-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a03-q03-label">Question 3 — Calculer l&#39;image de 4 par f(x) = 5x - 3.</h3>
+            
+
+            
+            
+                <textarea id="a03-q03" data-answer-id="a03_q03" data-required="true" aria-labelledby="a03-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a03-q04-label">Question 4 — Résoudre : 4x + 8 = 28.</h3>
+            
+
+            
+            
+                <textarea id="a03-q04" data-answer-id="a03_q04" data-required="true" aria-labelledby="a03-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q05">
+            
+            
+            <h3 id="a03-q05-label">Question 5 — Résoudre : 3x &gt; 18.</h3>
+            
+
+            
+            
+                <textarea id="a03-q05" data-answer-id="a03_q05" data-required="true" aria-labelledby="a03-q05-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Réflexe Bac :</p>
+    
+
+<p>Avant de résoudre un problème, identifiez ce que vous cherchez : une valeur précise correspond souvent à une équation ; un ensemble de valeurs respectant une condition correspond souvent à une inéquation.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a04">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a04" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>2. Comprendre les deux organisations</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Notion : comparaison de deux modèles économiques.</p>
+    
+
+<p>Qu&#39;est-ce que c&#39;est ? Deux organisations peuvent proposer une prestation comparable tout en ayant des prix, des charges fixes et des charges variables différents.</p>
+    
+
+<p>À quoi ça sert ? À comprendre pourquoi la solution la moins coûteuse au départ n&#39;est pas nécessairement la meilleure lorsque l&#39;activité se développe.</p>
+    
+
+<p>Pourquoi cette activité ?</p>
+    
+
+<p>Avant d&#39;effectuer des calculs, nous devons comprendre les données et repérer ce qui change entre les deux organisations.</p>
+    
+
+<p>Ce que cela vous apporte : savoir lire des données professionnelles et identifier les informations importantes.</p>
+    
+
+<p>Un centre équestre prépare une journée de découverte. Le responsable hésite entre deux organisations dont les prestations sont supposées comparables.</p>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Donnée</th><th scope="col">Organisation A</th><th scope="col">Organisation B</th></tr></thead><tbody><tr><td>Prix payé par participant</td><td>45 €</td><td>42 €</td></tr><tr><td>Coût variable par participant</td><td>12 €</td><td>14 €</td></tr><tr><td>Charges fixes</td><td>396 €</td><td>310 €</td></tr><tr><td>Capacité maximale</td><td>20 participants</td><td>20 participants</td></tr></tbody></table></div>
+    
+
+<p>Données fictives. On note x le nombre de participants, entier compris entre 0 et 20.</p>
+    
+
+<p>Durée indicative : 9 minutes. Calculatrice autorisée.</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 3</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 1 : Identifier les différences</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons repérer les avantages et les inconvénients de chaque organisation avant de construire les formules.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a05-q01-label">Question 1 — Expliquer ce qui distingue les deux organisations du point de vue des charges.</h3>
+            
+
+            
+            
+                <textarea id="a05-q01" data-answer-id="a05_q01" data-required="true" aria-labelledby="a05-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a04">← Étape précédente</a>
+            <a class="course-mission-next" href="#a06">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a06" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 4</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 2 : Construire les résultats financiers</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons construire deux formules qui permettront de comparer les organisations pour n&#39;importe quel nombre de participants.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a06-q01-label">Question 1 — Retrouver l&#39;expression du résultat financier de l&#39;organisation A, étudiée à la séance précédente.</h3>
+            
+
+            
+            
+                <textarea id="a06-q01" data-answer-id="a06_q01" data-required="true" aria-labelledby="a06-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a06-q02-label">Question 2 — Construire l&#39;expression du résultat financier de l&#39;organisation B.</h3>
+            
+
+            
+            
+                <textarea id="a06-q02" data-answer-id="a06_q02" data-required="true" aria-labelledby="a06-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a06-q03-label">Question 3 — Calculer le résultat financier de chaque organisation pour 10 participants.</h3>
+            
+
+            
+            
+                <textarea id="a06-q03" data-answer-id="a06_q03" data-required="true" aria-labelledby="a06-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a06-q04-label">Question 4 — Quelle organisation est préférable avec 10 participants ? Justifier.</h3>
+            
+
+            
+            
+                <textarea id="a06-q04" data-answer-id="a06_q04" data-required="true" aria-labelledby="a06-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a05">← Étape précédente</a>
+            <a class="course-mission-next" href="#a07">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a07" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 5</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>3. Comprendre les fonctions affines</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Notion : fonction affine et sens de variation.</p>
+    
+
+<p>Qu&#39;est-ce que c&#39;est ? Une fonction affine est une fonction qui peut s&#39;écrire sous la forme f(x) = ax + b, où a et b sont deux nombres.</p>
+    
+
+<p>À quoi ça sert ? À représenter une quantité qui augmente ou diminue régulièrement lorsque la valeur d&#39;entrée change.</p>
+    
+
+<p>Les deux coefficients</p>
+    
+
+<p>Dans f(x) = ax + b :</p>
+    
+
+<p>a indique de combien le résultat varie lorsque x augmente de 1.</p>
+    
+
+<p>b représente le résultat obtenu lorsque x = 0.</p>
+    
+
+<p>Si a est positif, la fonction est croissante. Si a est négatif, elle est décroissante. Si a est nul, elle est constante.</p>
+    
+
+<p>Nous utilisons les fonctions :</p>
+    
+
+<p>BA(x) = 33x - 396 et BB(x) = 28x - 310.</p>
+    
+
+<p>Durée indicative : 10 minutes. Calculatrice autorisée.</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a06">← Étape précédente</a>
+            <a class="course-mission-next" href="#a08">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a08" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 6</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 1 : Lire les coefficients</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons comprendre ce que chaque nombre représente pour pouvoir prévoir l&#39;évolution des résultats financiers.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a08-q01-label">Question 1 — Identifier les coefficients a et b de chaque fonction.</h3>
+            
+
+            
+            
+                <textarea id="a08-q01" data-answer-id="a08_q01" data-required="true" aria-labelledby="a08-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a08-q02-label">Question 2 — Interpréter les coefficients 33 et 28 dans le contexte professionnel.</h3>
+            
+
+            
+            
+                <textarea id="a08-q02" data-answer-id="a08_q02" data-required="true" aria-labelledby="a08-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a08-q03-label">Question 3 — Interpréter les coefficients -396 et -310.</h3>
+            
+
+            
+            
+                <textarea id="a08-q03" data-answer-id="a08_q03" data-required="true" aria-labelledby="a08-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a08-q04-label">Question 4 — Les deux fonctions sont-elles croissantes ou décroissantes ? Justifier.</h3>
+            
+
+            
+            
+                <textarea id="a08-q04" data-answer-id="a08_q04" data-required="true" aria-labelledby="a08-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a07">← Étape précédente</a>
+            <a class="course-mission-next" href="#a09">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a09" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 7</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 2 : Comparer les valeurs</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons observer les résultats à plusieurs niveaux de fréquentation pour repérer si le classement des organisations change.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a09-q01-label">Question 1 — Compléter le tableau en calculant les résultats financiers des deux organisations.</h3>
+            
+
+            
+            
+                <textarea id="a09-q01" data-answer-id="a09_q01" data-required="true" aria-labelledby="a09-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a09-q02-label">Question 2 — Complète le tableau ci-dessous.</h3>
+            
+
+            
+            
+                <div class="cours-table-wrapper">
+                    <table class="cours-table">
+                        <thead>
+                            <tr>
+                                
+                                <th>Participants</th>
+                                
+                                <th>10</th>
+                                
+                                <th>15</th>
+                                
+                                <th>18</th>
+                                
+                                <th>20</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            
+                            <tr>
+                                
+                                <td>
+                                    
+                                    BA(x)
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r0_c1" data-required="true" data-row="0" data-col="1" aria-label="Exercice 2 : Comparer les valeurs — 10 — BA(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r0_c2" data-required="true" data-row="0" data-col="2" aria-label="Exercice 2 : Comparer les valeurs — 15 — BA(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r0_c3" data-required="true" data-row="0" data-col="3" aria-label="Exercice 2 : Comparer les valeurs — 18 — BA(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r0_c4" data-required="true" data-row="0" data-col="4" aria-label="Exercice 2 : Comparer les valeurs — 20 — BA(x)">
+                                    
+                                </td>
+                                
+                            </tr>
+                            
+                            
+                            <tr>
+                                
+                                <td>
+                                    
+                                    BB(x)
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r1_c1" data-required="true" data-row="1" data-col="1" aria-label="Exercice 2 : Comparer les valeurs — 10 — BB(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r1_c2" data-required="true" data-row="1" data-col="2" aria-label="Exercice 2 : Comparer les valeurs — 15 — BB(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r1_c3" data-required="true" data-row="1" data-col="3" aria-label="Exercice 2 : Comparer les valeurs — 18 — BB(x)">
+                                    
+                                </td>
+                                
+                                <td>
+                                    
+                                    <input type="text" data-answer-id="a09_q02_r1_c4" data-required="true" data-row="1" data-col="4" aria-label="Exercice 2 : Comparer les valeurs — 20 — BB(x)">
+                                    
+                                </td>
+                                
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+            
+            
+            
+            
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a09-q03-label">Question 3 — Pour quelles valeurs du tableau l&#39;organisation A donne-t-elle le meilleur résultat ?</h3>
+            
+
+            
+            
+                <textarea id="a09-q03" data-answer-id="a09_q03" data-required="true" aria-labelledby="a09-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a09-q04-label">Question 4 — Expliquer pourquoi A devient plus intéressante lorsque le nombre de participants augmente.</h3>
+            
+
+            
+            
+                <textarea id="a09-q04" data-answer-id="a09_q04" data-required="true" aria-labelledby="a09-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a08">← Étape précédente</a>
+            <a class="course-mission-next" href="#a10">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a10" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 8</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>4. Déterminer le point de bascule</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Notion : égalité de deux fonctions affines.</p>
+    
+
+<p>Qu&#39;est-ce que c&#39;est ? Le point de bascule est le moment où deux modèles donnent le même résultat. Avant ce point, l&#39;un peut être préférable ; après, l&#39;autre peut devenir plus avantageux.</p>
+    
+
+<p>À quoi ça sert ? À déterminer précisément quand une décision doit changer selon la fréquentation.</p>
+    
+
+<p>Pourquoi résoudre une équation ?</p>
+    
+
+<p>Nous cherchons le nombre de participants pour lequel les deux résultats financiers sont égaux.</p>
+    
+
+<p>Ce que cela vous apporte : savoir comparer deux situations sans effectuer une longue série d&#39;essais.</p>
+    
+
+<p>Durée indicative : 10 minutes. Calculatrice autorisée.</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a09">← Étape précédente</a>
+            <a class="course-mission-next" href="#a11">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a11" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 9</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 1 : Trouver l&#39;égalité</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons déterminer le nombre théorique de participants pour lequel les deux organisations donnent exactement le même résultat.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a11-q01-label">Question 1 — Écrire l&#39;équation correspondant à des résultats financiers identiques.</h3>
+            
+
+            
+            
+                <textarea id="a11-q01" data-answer-id="a11_q01" data-required="true" aria-labelledby="a11-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a11-q02-label">Question 2 — Résoudre cette équation en détaillant toutes les étapes.</h3>
+            
+
+            
+            
+                <textarea id="a11-q02" data-answer-id="a11_q02" data-required="true" aria-labelledby="a11-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a11-q03-label">Question 3 — Pourquoi ne peut-on pas retenir directement 17,2 participants ?</h3>
+            
+
+            
+            
+                <textarea id="a11-q03" data-answer-id="a11_q03" data-required="true" aria-labelledby="a11-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a10">← Étape précédente</a>
+            <a class="course-mission-next" href="#a12">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a12" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 10</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 2 : Interpréter le point de bascule</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons vérifier de quel côté du seuil chaque organisation est préférable.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a12-q01-label">Question 1 — Calculer les résultats financiers pour 17 et 18 participants.</h3>
+            
+
+            
+            
+                <textarea id="a12-q01" data-answer-id="a12_q01" data-required="true" aria-labelledby="a12-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a12-q02-label">Question 2 — Conclure : à partir de combien de participants faut-il choisir A ?</h3>
+            
+
+            
+            
+                <textarea id="a12-q02" data-answer-id="a12_q02" data-required="true" aria-labelledby="a12-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Réflexe Bac :</p>
+    
+
+<p>Une équation donne un résultat mathématique. Il faut ensuite vérifier que cette valeur est possible dans la situation professionnelle et, si nécessaire, tester les entiers voisins.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a11">← Étape précédente</a>
+            <a class="course-mission-next" href="#a13">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a13" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 11</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>5. Conseiller le responsable</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Notion : inéquation du premier degré.</p>
+    
+
+<p>Qu&#39;est-ce que c&#39;est ? Une inéquation ressemble à une équation, mais utilise un signe de comparaison : &lt;, &gt;, ≤ ou ≥.</p>
+    
+
+<p>À quoi ça sert ? À déterminer toutes les valeurs qui respectent une condition, par exemple les nombres de participants pour lesquels une organisation rapporte davantage qu&#39;une autre.</p>
+    
+
+<p>Pourquoi utiliser une inéquation ?</p>
+    
+
+<p>Nous ne cherchons plus uniquement le point d&#39;égalité. Nous voulons identifier toute la plage de fréquentation pour laquelle A donne un meilleur résultat.</p>
+    
+
+<p>Ce que cela vous apporte : savoir prendre une décision à partir d&#39;une condition et non d&#39;un seul calcul.</p>
+    
+
+<p>Le responsable prévoit entre 12 et 20 participants.</p>
+    
+
+<p>Durée indicative : 7 minutes. Calculatrice autorisée.</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a12">← Étape précédente</a>
+            <a class="course-mission-next" href="#a14">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a14" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 12</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 1 : Traduire et résoudre une condition</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Nous allons transformer une phrase professionnelle en inéquation, puis trouver les valeurs qui la respectent.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a14-q01-label">Question 1 — Écrire l&#39;inéquation traduisant « l&#39;organisation A rapporte davantage que l&#39;organisation B ».</h3>
+            
+
+            
+            
+                <textarea id="a14-q01" data-answer-id="a14_q01" data-required="true" aria-labelledby="a14-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a14-q02-label">Question 2 — Résoudre cette inéquation.</h3>
+            
+
+            
+            
+                <textarea id="a14-q02" data-answer-id="a14_q02" data-required="true" aria-labelledby="a14-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a14-q03-label">Question 3 — Indiquer les valeurs entières pour lesquelles A est préférable, compte tenu de la capacité maximale.</h3>
+            
+
+            
+            
+                <textarea id="a14-q03" data-answer-id="a14_q03" data-required="true" aria-labelledby="a14-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a13">← Étape précédente</a>
+            <a class="course-mission-next" href="#a15">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a15" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 13</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Exercice 2 : Justifier un choix</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Un responsable doit pouvoir comprendre les calculs et la raison du choix proposé.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a15-q01-label">Question 1 — Quelle organisation conseiller pour 15 participants ? Justifier par un calcul.</h3>
+            
+
+            
+            
+                <textarea id="a15-q01" data-answer-id="a15_q01" data-required="true" aria-labelledby="a15-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a15-q02-label">Question 2 — Quelle organisation conseiller pour 19 participants ? Justifier par un calcul.</h3>
+            
+
+            
+            
+                <textarea id="a15-q02" data-answer-id="a15_q02" data-required="true" aria-labelledby="a15-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a15-q03-label">Question 3 — Rédiger une recommandation de quelques lignes pour le responsable.</h3>
+            
+
+            
+            
+                <textarea id="a15-q03" data-answer-id="a15_q03" data-required="true" aria-labelledby="a15-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a14">← Étape précédente</a>
+            <a class="course-mission-next" href="#a16">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a16" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 14</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>6. Bilan de la séance</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi ce bilan ? Il permet de vérifier que vous avez compris les méthodes, mais surtout pourquoi et quand les utiliser.</p>
+    
+
+<p>Durée indicative : 3 minutes. Calculatrice interdite.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a16-q01-label">Question 1 — Que représentent les coefficients a et b dans une fonction affine f(x) = ax + b ?</h3>
+            
+
+            
+            
+                <textarea id="a16-q01" data-answer-id="a16_q01" data-required="true" aria-labelledby="a16-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a16-q02-label">Question 2 — Quelle est la différence entre une équation et une inéquation ?</h3>
+            
+
+            
+            
+                <textarea id="a16-q02" data-answer-id="a16_q02" data-required="true" aria-labelledby="a16-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a16-q03-label">Question 3 — Pourquoi faut-il tenir compte du nombre maximal de participants ?</h3>
+            
+
+            
+            
+                <textarea id="a16-q03" data-answer-id="a16_q03" data-required="true" aria-labelledby="a16-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a15">← Étape précédente</a>
+            <a class="course-mission-next" href="#a18">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a18" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 15</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>À retenir</h2>
+        
+        
+        
+        
+        
+
+        
+<ul><li>Une fonction affine s&#39;écrit f(x) = ax + b.</li><li>Le coefficient a indique la variation du résultat lorsque x augmente de 1.</li><li>Le coefficient b représente la valeur de la fonction pour x = 0.</li><li>Si a est positif, la fonction est croissante ; s&#39;il est négatif, elle est décroissante.</li><li>Une équation permet de rechercher quand deux modèles sont égaux.</li><li>Une inéquation permet de rechercher quand un modèle est plus avantageux.</li><li>Une solution doit respecter les contraintes de la situation professionnelle.</li></ul>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a16">← Étape précédente</a>
+            <a class="course-mission-next" href="#a19">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a19" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 16</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>Pour aller plus loin : défi facultatif</h2>
+        <p class="course-optional">Pour aller plus loin — activité facultative.</p>
+        
+        
+        
+        
+
+        
+<p>Pourquoi ce défi ? Jusqu&#39;ici, nous avons supposé que les deux organisations attiraient le même nombre de participants. Nous allons maintenant tester ce qui se passe si cette hypothèse change.</p>
+    
+
+<p>À réaliser uniquement si le travail principal est terminé, ou en prolongement.</p>
+    
+
+<p>Calculatrice autorisée.</p>
+    
+
+<p>Une enquête interne estime que l&#39;organisation B, moins chère pour les clients, pourrait attirer trois participants de plus que A, dans la limite de 20 places.</p>
+    
+
+<p>On note x le nombre de participants de A. L&#39;organisation B accueille donc x + 3 participants.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a19-q01-label">Question 1 — Expliquer pourquoi x ne peut pas dépasser 17 dans cette situation.</h3>
+            
+
+            
+            
+                <textarea id="a19-q01" data-answer-id="a19_q01" data-required="false" aria-labelledby="a19-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Exprimer le résultat financier des deux organisations en fonction de x.</p>
+    
+
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a19-q02-label">Question 2 — Déterminer à partir de combien de participants dans A cette organisation devient plus avantageuse que B.</h3>
+            
+
+            
+            
+                <textarea id="a19-q02" data-answer-id="a19_q02" data-required="false" aria-labelledby="a19-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a19-q03-label">Question 3 — Si le centre augmente sa capacité, combien de places faudrait-il prévoir au minimum pour que A puisse devenir plus avantageuse, tout en conservant trois participants supplémentaires pour B ?</h3>
+            
+
+            
+            
+                <textarea id="a19-q03" data-answer-id="a19_q03" data-required="false" aria-labelledby="a19-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a19-q04-label">Question 4 — Expliquer pourquoi ce résultat mathématique ne suffit pas pour décider d&#39;agrandir le centre.</h3>
+            
+
+            
+            
+                <textarea id="a19-q04" data-answer-id="a19_q04" data-required="false" aria-labelledby="a19-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a18">← Étape précédente</a>
+            <a class="course-mission-next" href="#a20">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a20" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 17</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Sources et ressources</h2>
+        
+        
+        
+        
+        
+
+        
+<ul><li>Chlorofil – Référentiel Bac Pro, tronc commun.</li><li>Chlorofil – Document d&#39;accompagnement MG1.</li></ul>
+    
+
+<p><a href="https://chlorofil.fr/diplomes/secondaire/bac-pro/1re-tle/tronc-commun" target="_blank" rel="noopener noreferrer">Chlorofil – Référentiel Bac Pro, tronc commun</a></p>
+
+
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">Chlorofil – Document d&#39;accompagnement MG1</a></p>
+
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a19">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </fieldset>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">Faire le point</h2>
+    <p>Relis tes réponses et vérifie les points demandés dans le bilan du cours. Tu peux revenir sur ton travail tant que le professeur ne l’a pas clôturé.</p>
+</section>
+
+
+
+    <div class="course-submit-panel">
+        <button type="button" id="course-submit" data-enabled="true" hidden disabled>J’ai terminé — remettre ma copie</button>
+        <p id="course-submit-status" role="status" aria-live="polite"></p>
+        <p><a href="/tifsec-test-eleves/eleve/">Retour à mon espace et à la séance suivante</a></p>
+    </div>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a20">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+<noscript><p>Active JavaScript pour charger ta copie et enregistrer tes réponses.</p></noscript>
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/nombre-seulement.js?v=20261125-calcul"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-work.js"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-progress.js"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

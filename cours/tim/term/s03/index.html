@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261125-calcul">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="tim" data-classe="term" data-seance="S03" data-saving-enabled="true" data-acces-libre="true" data-collaboration-enabled="true">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Préparation de la séance…</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="true">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Ma progression</h2><p id="course-progress-label" role="status">Chargement de la copie…</p>
+        <progress id="course-progress" max="1" value="0" aria-labelledby="course-progress-label"></progress>
+        <p class="course-progress-help">Réponses remplies, pas forcément justes.</p>
+        <details class="course-step-list" id="course-step-list" open><summary>Étapes de la séance</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a02">À quoi cela va-t-il servir ?</a></li><li><a href="#a04">1. Mission professionnelle : où passe l&#39;argent de l&#39;écurie ?</a></li><li><a href="#a05">2. Construire le registre des dépenses</a></li><li><a href="#a06">3. Trier les dépenses : lesquelles coûtent le plus cher ?</a></li><li><a href="#a07">4. Filtrer : retrouver seulement les dépenses d&#39;entretien</a></li><li><a href="#a08">5. Rechercher avec plusieurs critères</a></li><li><a href="#a09">6. Mission finale : conseiller le responsable</a></li><li><a href="#a10">7. À retenir</a></li><li><a href="#a11">8. Fin de séance — Travail à rendre</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Ta mission du jour</span><span class="course-title-context">TIM · Bac Pro 2 · S03</span></div>
+    <h1>Retrouver les informations utiles dans les dépenses d&#39;une écurie</h1>
+    
+    <aside class="course-learning-sequence" aria-label="Comment avancer dans le cours">
+        <strong>Pour avancer</strong>
+        <ol>
+            <li>Lis les repères et les étapes.</li>
+            <li>Observe l’exemple s’il y en a un.</li>
+            <li>Essaie à ton tour avec les questions.</li>
+            <li>Réutilise une méthode déjà rencontrée.</li>
+        </ol>
+        <p>Tu peux garder le cours ouvert et utiliser les aides si tu bloques.</p>
+    </aside>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>TIM — Retrouver les informations utiles dans les dépenses d&#39;une écurie</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>Le problème à résoudre</h2>
+        <p>Retrouver les informations utiles dans les dépenses d&#39;une écurie</p>
+    </section>
+    
+
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>créer un registre d&#39;achats structuré ;</li>
+            
+            <li>trier les dépenses par montant ;</li>
+            
+            <li>filtrer les achats par catégorie ;</li>
+            
+            <li>combiner plusieurs critères ;</li>
+            
+            <li>extraire les informations nécessaires à une décision.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><p>Objectif de cette séance : créer un registre d&#39;achats structuré ;</p></section>
+    
+    <section class="course-info-card course-info-everyday"><h2>Dans la vie quotidienne</h2><p>Utilise les situations et les documents de la séance pour mettre les notions en pratique.</p></section>
+    <section class="course-info-card course-info-previous"><h2>Pour commencer</h2><p>Reprends les méthodes des séances précédentes si elles te sont utiles ; les rappels du cours t’accompagnent.</p></section>
+    
+    
+    
+<h4>Ce que vous allez apprendre</h4>
+    
+
+<p>Aujourd&#39;hui, nous allons apprendre à trier et filtrer des données dans un tableur.</p>
+    
+
+<p>Trier consiste à ranger des informations dans un ordre précis : du plus petit au plus grand, du plus récent au plus ancien, ou par ordre alphabétique.</p>
+    
+
+<p>Filtrer consiste à afficher uniquement les lignes correspondant à un ou plusieurs critères, sans supprimer les autres données.</p>
+    
+
+<h4>Ce que vous allez apprendre à faire</h4>
+    
+
+<ul><li>créer un registre d&#39;achats structuré ;</li><li>trier les dépenses par montant ;</li><li>filtrer les achats par catégorie ;</li><li>combiner plusieurs critères ;</li><li>extraire les informations nécessaires à une décision.</li></ul>
+    
+
+
+    <section><h2>Ressources du cours</h2>
+<p>Réalise les manipulations dans le logiciel demandé. Conserve tes fichiers sur ton espace habituel. Le site enregistre seulement tes réponses écrites, tes résultats, tes formules et tes démarches ; aucun fichier n’est téléversé.</p>
+    
+
+</section>
+    <details class="cours-ressources"><summary>Les attendus officiels</summary><div>
+<p>Dans cette page du ministère, retrouve le programme ou le référentiel de ta formation. Les objectifs précis étudiés aujourd’hui sont indiqués dans le cours.</p>
+    
+
+<p><a href="https://chlorofil.fr/diplomes/secondaire/bac-pro/1re-tle/tronc-commun" target="_blank" rel="noopener noreferrer">Consulter les programmes et attendus officiels</a></p>
+
+
+</div></details>
+
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a02">J’ai compris l’objectif : commencer la première mission <span aria-hidden="true">→</span></a></nav>
+</header>
+
+
+    <fieldset id="course-answers" class="course-answer-fields" disabled>
+        <legend>Réponses aux activités</legend>
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>À quoi cela va-t-il servir ?</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Dans une entreprise hippique, cela permet notamment de :</p>
+    
+
+<ul><li>identifier rapidement les dépenses les plus importantes ;</li><li>retrouver les achats liés à une activité ;</li><li>comparer plusieurs catégories de dépenses ;</li><li>préparer un bilan ou un budget ;</li><li>justifier une décision à partir de données précises.</li></ul>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a04">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a04" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 2</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>1. Mission professionnelle : où passe l&#39;argent de l&#39;écurie ?</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Vous travaillez dans une écurie de 20 chevaux.</p>
+    
+
+<p>Le responsable souhaite mieux comprendre les dépenses réalisées pendant le mois de septembre.</p>
+    
+
+<p>Il vous transmet un registre regroupant les achats de l&#39;entreprise.</p>
+    
+
+<p>Votre mission : identifier les dépenses les plus importantes, retrouver celles concernant l&#39;entretien et préparer une recommandation au responsable.</p>
+    
+
+<p>Avant de commencer, réfléchissez à la question suivante :</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a04-q01-label">Question 1 — Si une entreprise possède plusieurs centaines de factures, pourquoi serait-il difficile de retrouver une dépense en les lisant une par une ?</h3>
+            
+
+            
+            
+                <textarea id="a04-q01" data-answer-id="a04_q01" data-required="true" aria-labelledby="a04-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 3</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>2. Construire le registre des dépenses</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cet exercice ? Pour rechercher efficacement des informations, elles doivent être correctement organisées dans un tableau.</p>
+    
+
+<p>Comme lors des séances précédentes, nous commençons par créer un fichier professionnel.</p>
+    
+
+<ol><li>Ouvrez LibreOffice Calc.</li><li>Enregistrez immédiatement votre fichier sous le nom Term_TIM_S03_NOM_Prenom.ods.</li><li>Renommez la première feuille Depenses.</li><li>Créez les colonnes suivantes : Date, Catégorie, Désignation, Quantité, Prix unitaire (€), Montant total (€).</li><li>Recopiez les données du tableau ci-dessous dans les cinq premières colonnes.</li></ol>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Date</th><th scope="col">Catégorie</th><th scope="col">Désignation</th><th scope="col">Quantité</th><th scope="col">Prix unitaire (€)</th></tr></thead><tbody><tr><td>02/09/2026</td><td>Alimentation</td><td>Granulés</td><td>20</td><td>18</td></tr><tr><td>03/09/2026</td><td>Litière</td><td>Copeaux</td><td>30</td><td>12</td></tr><tr><td>04/09/2026</td><td>Entretien</td><td>Fourche</td><td>3</td><td>25</td></tr><tr><td>05/09/2026</td><td>Foin</td><td>Bottes de foin</td><td>40</td><td>8</td></tr><tr><td>08/09/2026</td><td>Entretien</td><td>Balai</td><td>4</td><td>14</td></tr><tr><td>10/09/2026</td><td>Alimentation</td><td>Complément minéral</td><td>10</td><td>32</td></tr><tr><td>12/09/2026</td><td>Litière</td><td>Paille</td><td>25</td><td>9</td></tr><tr><td>15/09/2026</td><td>Entretien</td><td>Réparation abreuvoir</td><td>1</td><td>185</td></tr><tr><td>17/09/2026</td><td>Foin</td><td>Bottes de foin</td><td>50</td><td>8</td></tr><tr><td>20/09/2026</td><td>Entretien</td><td>Produit désinfectant</td><td>6</td><td>22</td></tr><tr><td>23/09/2026</td><td>Alimentation</td><td>Granulés</td><td>25</td><td>18</td></tr><tr><td>25/09/2026</td><td>Litière</td><td>Copeaux</td><td>35</td><td>12</td></tr></tbody></table></div>
+    
+
+<h4>2.1. Calculer les montants des achats</h4>
+    
+
+<p>Pourquoi ? Le prix unitaire ne correspond pas toujours à la dépense réelle. Il faut tenir compte de la quantité achetée.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a05-q01-label">Question 1 — Dans la cellule F2, écrivez la formule permettant de calculer le montant total du premier achat.</h3>
+            
+
+            
+            
+                <textarea id="a05-q01" data-answer-id="a05_q01" data-required="true" aria-labelledby="a05-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            <details><summary>Un coup de pouce</summary><p>Effectue cette manipulation dans Calc ou Excel, puis indique ici la formule, le résultat ou la démarche utilisée.</p></details>
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a05-q02-label">Question 2 — Recopiez cette formule jusqu&#39;à la dernière ligne.</h3>
+            
+
+            
+            
+                <textarea id="a05-q02" data-answer-id="a05_q02" data-required="true" aria-labelledby="a05-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            <details><summary>Un coup de pouce</summary><p>Effectue cette manipulation dans Calc ou Excel, puis indique ici la formule, le résultat ou la démarche utilisée.</p></details>
+            
+            
+<p>Affichez les montants au format monétaire, en euros.</p>
+    
+
+<p>Élargissez les colonnes si certains textes ou montants ne sont pas entièrement visibles.</p>
+    
+
+<p>ATTENDU</p>
+    
+
+<p>Votre tableau contient 12 achats, six colonnes et une formule calculant automatiquement chaque montant.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a04">← Étape précédente</a>
+            <a class="course-mission-next" href="#a06">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a06" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 4</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>3. Trier les dépenses : lesquelles coûtent le plus cher ?</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Le responsable vous demande maintenant d&#39;identifier les achats les plus coûteux.</p>
+    
+
+<p>Pourquoi changeons-nous de méthode ? Les dépenses sont actuellement rangées dans l&#39;ordre des dates. Cet ordre ne permet pas de voir immédiatement les montants les plus importants.</p>
+    
+
+<p>Nous allons donc utiliser un tri décroissant, qui classe les valeurs de la plus grande à la plus petite.</p>
+    
+
+<p>Cliquez sur une cellule du tableau, puis sélectionnez la plage A1:F13.</p>
+    
+
+<p>Ouvrez le menu Données &gt; Trier.</p>
+    
+
+<p>Choisissez la colonne Montant total (€).</p>
+    
+
+<p>Choisissez l&#39;ordre décroissant, puis validez.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a06-q01-label">Question 1 — Vérifiez que chaque montant est toujours associé au bon achat.</h3>
+            
+
+            
+            
+                <textarea id="a06-q01" data-answer-id="a06_q01" data-required="true" aria-labelledby="a06-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Répondez aux questions suivantes dans votre fichier, sous votre tableau, en laissant au moins une ligne vide.</p>
+    
+
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a06-q02-label">Question 2 — Quel est l&#39;achat le plus coûteux ? Indiquez sa désignation et son montant.</h3>
+            
+
+            
+            
+                <textarea id="a06-q02" data-answer-id="a06_q02" data-required="true" aria-labelledby="a06-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a06-q03-label">Question 3 — Quels sont les trois achats les plus coûteux ?</h3>
+            
+
+            
+            
+                <textarea id="a06-q03" data-answer-id="a06_q03" data-required="true" aria-labelledby="a06-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a06-q04-label">Question 4 — Pourquoi un tri décroissant est-il plus adapté qu&#39;un tri alphabétique pour cette question ?</h3>
+            
+
+            
+            
+                <textarea id="a06-q04" data-answer-id="a06_q04" data-required="true" aria-labelledby="a06-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>AIDE SI BESOIN — Niveau 1</p>
+    
+
+<p>Le tri décroissant place les valeurs les plus grandes en premier.</p>
+    
+
+<p>AIDE SI BESOIN — Niveau 2</p>
+    
+
+<p>Sélectionnez tout le tableau, puis choisissez le montant comme critère de tri.</p>
+    
+
+<p>AIDE SI BESOIN — Niveau 3</p>
+    
+
+<p>Sélectionnez A1:F13, ouvrez Données &gt; Trier, choisissez Montant total (€), puis Décroissant.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a05">← Étape précédente</a>
+            <a class="course-mission-next" href="#a07">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a07" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 5</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>4. Filtrer : retrouver seulement les dépenses d&#39;entretien</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Le responsable doit maintenant préparer un bilan des achats et interventions concernant l&#39;entretien des installations.</p>
+    
+
+<p>Pourquoi changeons-nous d&#39;outil ? Le tri classe toutes les dépenses, mais nous avons maintenant besoin de voir uniquement celles d&#39;une catégorie.</p>
+    
+
+<p>Nous allons utiliser un filtre : les lignes qui ne correspondent pas à notre recherche seront temporairement masquées, sans être supprimées.</p>
+    
+
+<p>Sélectionnez à nouveau la plage A1:F13.</p>
+    
+
+<p>Ouvrez Données &gt; AutoFiltre.</p>
+    
+
+<p>Cliquez sur la flèche située dans l&#39;en-tête Catégorie.</p>
+    
+
+<p>Conservez uniquement la catégorie Entretien, puis validez.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a07-q01-label">Question 1 — Observez le tableau. Les autres achats ont-ils été supprimés ?</h3>
+            
+
+            
+            
+                <textarea id="a07-q01" data-answer-id="a07_q01" data-required="true" aria-labelledby="a07-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Répondez maintenant aux questions suivantes :</p>
+    
+
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a07-q02-label">Question 2 — Combien de dépenses concernent l&#39;entretien ?</h3>
+            
+
+            
+            
+                <textarea id="a07-q02" data-answer-id="a07_q02" data-required="true" aria-labelledby="a07-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a07-q03-label">Question 3 — Quelle est la dépense d&#39;entretien la plus importante ?</h3>
+            
+
+            
+            
+                <textarea id="a07-q03" data-answer-id="a07_q03" data-required="true" aria-labelledby="a07-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q04">
+            
+            
+            <h3 id="a07-q04-label">Question 4 — Pourquoi serait-il dangereux de supprimer définitivement les autres lignes pour ne conserver que l&#39;entretien ?</h3>
+            
+
+            
+            
+                <textarea id="a07-q04" data-answer-id="a07_q04" data-required="true" aria-labelledby="a07-q04-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<h4>4.1. Retrouver toutes les données</h4>
+    
+
+<p>Ouvrez à nouveau le filtre de la colonne Catégorie.</p>
+    
+
+<p>Réactivez l&#39;affichage de toutes les catégories.</p>
+    
+
+
+        </div>
+        
+        <div class="cours-question" data-question="q05">
+            
+            
+            <h3 id="a07-q05-label">Question 5 — Vérifiez qu&#39;aucune ligne n&#39;a été perdue.</h3>
+            
+
+            
+            
+                <textarea id="a07-q05" data-answer-id="a07_q05" data-required="true" aria-labelledby="a07-q05-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>Le tri change l&#39;ordre d&#39;affichage des données.</p>
+    
+
+<p>Le filtre sélectionne temporairement les données affichées selon un critère.</p>
+    
+
+<p>Les deux outils sont complémentaires, mais ne répondent pas au même besoin.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a06">← Étape précédente</a>
+            <a class="course-mission-next" href="#a08">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a08" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 6</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>5. Rechercher avec plusieurs critères</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Le responsable souhaite maintenant connaître les dépenses d&#39;alimentation dont le montant dépasse 300 €.</p>
+    
+
+<p>Pourquoi cet exercice ? Dans une entreprise, une recherche porte rarement sur un seul critère. Il faut parfois sélectionner à la fois une catégorie et un montant.</p>
+    
+
+<p>Nous allons donc combiner deux filtres pour obtenir uniquement les achats qui respectent les deux conditions.</p>
+    
+
+<p>Dans le filtre de la colonne Catégorie, sélectionnez uniquement Alimentation.</p>
+    
+
+<p>Dans le filtre de la colonne Montant total (€), sélectionnez uniquement les montants strictement supérieurs à 300 €.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a08-q01-label">Question 1 — Combien d&#39;achats correspondent aux deux conditions ?</h3>
+            
+
+            
+            
+                <textarea id="a08-q01" data-answer-id="a08_q01" data-required="true" aria-labelledby="a08-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q02">
+            
+            
+            <h3 id="a08-q02-label">Question 2 — Quel est le montant le plus élevé parmi ces achats ?</h3>
+            
+
+            
+            
+                <textarea id="a08-q02" data-answer-id="a08_q02" data-required="true" aria-labelledby="a08-q02-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+
+        </div>
+        
+        <div class="cours-question" data-question="q03">
+            
+            
+            <h3 id="a08-q03-label">Question 3 — Si le responsable demande maintenant les achats de foin, quelle modification faut-il faire ?</h3>
+            
+
+            
+            
+                <textarea id="a08-q03" data-answer-id="a08_q03" data-required="true" aria-labelledby="a08-q03-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            
+            
+            
+<p>AIDE SI BESOIN — Niveau 1</p>
+    
+
+<p>Les deux critères doivent être respectés en même temps : la bonne catégorie ET le bon montant.</p>
+    
+
+<p>AIDE SI BESOIN — Niveau 2</p>
+    
+
+<p>Commencez par filtrer Alimentation, puis examinez les montants restants.</p>
+    
+
+<p>AIDE SI BESOIN — Niveau 3</p>
+    
+
+<p>Dans Catégorie, conservez Alimentation. Dans Montant total, sélectionnez les valeurs supérieures à 300 : 320, 360 et 450.</p>
+    
+
+<p>VIGILANCE</p>
+    
+
+<p>Plusieurs filtres peuvent rester actifs simultanément. Avant une nouvelle recherche, vérifiez toujours quels critères sont encore appliqués.</p>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a07">← Étape précédente</a>
+            <a class="course-mission-next" href="#a09">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a09" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 7</span><span class="course-step-counter" data-course-step-counter></span><span class="course-mission-status" data-course-mission-status data-state="todo" aria-live="polite">À commencer</span></div>
+        <h2>6. Mission finale : conseiller le responsable</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Pourquoi cette dernière activité ? Maintenant que vous savez retrouver et classer les données, il faut utiliser ces informations pour répondre à une question professionnelle.</p>
+    
+
+<p>Le responsable de l&#39;écurie vous demande :</p>
+    
+
+<p>« Je souhaite surveiller nos dépenses. Quelles sont les trois dépenses individuelles les plus importantes du mois, et combien avons-nous dépensé pour l&#39;entretien ? »</p>
+    
+
+<h4>6.1. Rechercher les informations</h4>
+    
+
+<p>Retirez les filtres actifs afin de retrouver les 12 achats.</p>
+    
+
+<p>Retrouvez les trois dépenses individuelles les plus importantes.</p>
+    
+
+<p>Filtrez les achats pour afficher uniquement les dépenses d&#39;entretien.</p>
+    
+
+
+        
+        
+        <div class="cours-question" data-question="q01">
+            <p class="course-learning-label">À toi d’essayer avec les questions</p>
+            
+            <h3 id="a09-q01-label">Question 1 — Calculez le total de ces quatre dépenses dans une cellule située hors du tableau, par exemple H2.</h3>
+            
+
+            
+            
+                <textarea id="a09-q01" data-answer-id="a09_q01" data-required="true" aria-labelledby="a09-q01-label" rows="4" placeholder="Écris ta réponse ici..."></textarea>
+
+                
+            <details><summary>Un coup de pouce</summary><p>Effectue cette manipulation dans Calc ou Excel, puis indique ici la formule, le résultat ou la démarche utilisée.</p></details>
+            
+            
+<h4>6.2. Rédiger une recommandation</h4>
+    
+
+<p>Dans une zone libre de votre fichier, rédigez un court message professionnel de 3 à 5 phrases.</p>
+    
+
+<p>Votre message doit indiquer :</p>
+    
+
+<ul><li>les trois achats les plus coûteux ;</li><li>le total des dépenses d&#39;entretien ;</li><li>une proposition de vérification ou de suivi des dépenses ;</li><li>l&#39;intérêt du tri ou du filtrage pour cette analyse.</li></ul>
+    
+
+
+        </div>
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a08">← Étape précédente</a>
+            <a class="course-mission-next" href="#a10">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a10" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 8</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>7. À retenir</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Trier permet de ranger les données dans un ordre précis.</p>
+    
+
+<p>Filtrer permet de n&#39;afficher que les données correspondant à un ou plusieurs critères.</p>
+    
+
+<p>Ces outils permettent de retrouver rapidement les informations utiles dans un tableau contenant de nombreux enregistrements.</p>
+    
+
+<p>Une recherche pertinente commence toujours par une question précise.</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a09">← Étape précédente</a>
+            <a class="course-mission-next" href="#a11">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a11" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Mission 9</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>8. Fin de séance — Travail à rendre</h2>
+        
+        
+        
+        
+        
+
+        
+<p>Votre fichier doit contenir :</p>
+    
+
+<ul><li>le tableau de 12 achats correctement structuré ;</li><li>les montants calculés avec des formules ;</li><li>les réponses aux questions ;</li><li>le total des dépenses d&#39;entretien ;</li><li>votre recommandation professionnelle.</li></ul>
+    
+
+<p>Avant de terminer, retirez les filtres actifs et vérifiez que tous les achats sont visibles.</p>
+    
+
+<p>Enregistrez votre fichier sous :</p>
+    
+
+<p>Term_TIM_S03_NOM_Prenom.ods</p>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a10">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </fieldset>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">Faire le point</h2>
+    <p>Relis tes réponses et vérifie les points demandés dans le bilan du cours. Tu peux revenir sur ton travail tant que le professeur ne l’a pas clôturé.</p>
+</section>
+
+
+
+    <div class="course-submit-panel">
+        <button type="button" id="course-submit" data-enabled="true" hidden disabled>J’ai terminé — remettre ma copie</button>
+        <p id="course-submit-status" role="status" aria-live="polite"></p>
+        <p><a href="/tifsec-test-eleves/eleve/">Retour à mon espace et à la séance suivante</a></p>
+    </div>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a11">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+<noscript><p>Active JavaScript pour charger ta copie et enregistrer tes réponses.</p></noscript>
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/nombre-seulement.js?v=20261125-calcul"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-work.js"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-progress.js"></script>
+
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>
