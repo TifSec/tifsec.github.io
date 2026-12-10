@@ -100,6 +100,13 @@ jobs:
           ! grep -rq 'evbfflwfyiitrkgzjhwt' _site_eleves
           ! grep -rq 'aqbjykgppbyrzqxlzxuf' _site_bac_a_sable
 
+      - name: Accès libre seulement sur le bac à sable
+        run: |
+          grep -q 'Accès libre : tous les cours' _site_bac_a_sable/libre/index.html
+          grep -q 'data-acces-libre="true"' _site_bac_a_sable/cours/techno/5e/s01/index.html
+          ! grep -q 'libre-seances' _site_eleves/libre/index.html
+          ! grep -rq 'data-acces-libre="true"' _site_eleves/cours
+
       - name: Ranger les sites compilés (refonte-jekyll uniquement)
         if: github.event_name == 'push' && github.ref == 'refs/heads/refonte-jekyll'
         run: |

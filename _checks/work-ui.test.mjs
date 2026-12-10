@@ -21,13 +21,13 @@ function node() {
         fire(event, payload = {}) { return events.get(event)?.(payload); }
     };
 }
-async function ui({ enabled = true, session = pupil, copy, collaborative = false, copyId = null, save, submission = false, confirm = false, submitCopy } = {}) {
+async function ui({ enabled = true, session = pupil, copy, collaborative = false, copyId = null, save, submission = false, confirm = false, submitCopy, free = false } = {}) {
     const elements = new Map(["course-work", "course-answers", "course-save-status", "course-identity", "course-retry", "course-reload", "course-submit", "course-submit-status"].map(id => [id, node()]));
     elements.get('course-submit').dataset.enabled = String(submission);
     const field = node();
     field.dataset.answerId = "q1";
     elements.get("course-answers").querySelectorAll = () => [field];
-    elements.get("course-work").dataset = { savingEnabled: String(enabled), collaborationEnabled: String(collaborative), etablissement: "college", classe: "3e", matiere: "techno", seance: "S02" };
+    elements.get("course-work").dataset = { savingEnabled: String(enabled), collaborationEnabled: String(collaborative), etablissement: "college", classe: "3e", matiere: "techno", seance: "S02", accesLibre: String(free) };
     const controls = { session, reads: 0, writes: 0, checks: 0, authCallback: null, submits: 0 };
     const events = new Map();
     const context = createContext({
@@ -235,4 +235,21 @@ test('déconnexion pendant l’actualisation collective : aucune réponse privé
     const poll=h.controls.poll(); h.dispose();
     pending.resolve({id:42,locked:false,answers:[{key:'q1',value:'privée',revision:2}]});
     await poll; assert.equal(h.field.value,''); assert.equal(h.controls.poll,null);
+});
+
+test("accès libre (bac à sable) : sans compte, saisie ouverte mais aucune lecture ni écriture de copie", async () => {
+    const h = await ui({ session: { status: "not_authenticated" }, free: true });
+    assert.equal(h.controls.reads, 0);
+    assert.equal(h.elements.get("course-answers").disabled, false);
+    assert.match(h.elements.get("course-save-status").textContent, /Accès libre/);
+    h.field.value = "essai";
+    h.field.fire("input");
+    await turn();
+    assert.equal(h.controls.writes, 0);
+});
+
+test("sans accès libre : sans compte, la saisie reste fermée", async () => {
+    const h = await ui({ session: { status: "not_authenticated" } });
+    assert.equal(h.elements.get("course-answers").disabled, true);
+    assert.doesNotMatch(h.elements.get("course-save-status").textContent, /Accès libre/);
 });

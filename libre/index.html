@@ -1,0 +1,47 @@
+---
+layout: default
+title: Accès libre — tous les cours
+permalink: /libre/
+---
+{% comment %}
+Accès libre sans connexion : uniquement si site.acces_libre (bac à sable).
+Sur le site des élèves, la page ne liste aucun cours.
+{% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/libre.css' | relative_url }}">
+{% if site.acces_libre %}
+<section class="libre" aria-labelledby="libre-titre">
+    <h1 id="libre-titre">Accès libre : tous les cours</h1>
+    <p class="libre-intro">Tous les cours sont ouverts, sans connexion. Tu peux lire chaque séance et essayer de répondre, mais <strong>tes réponses ne sont pas enregistrées</strong>. Pour les garder et être évalué, <a href="{{ '/connexion/' | relative_url }}">connecte-toi</a>.</p>
+    {% assign noms_matieres = 'techno:Technologie,tim:TIM,maths:Mathématiques' | split: ',' %}
+    <nav class="libre-sommaire" aria-label="Aller à une classe">
+    {% for etab in site.data.classes %}{% for classe in etab[1].classes %}{% for matiere in classe.matieres %}{% if site.data.seances[matiere][classe.id] %}<a href="#{{ etab[0] }}-{{ classe.id }}-{{ matiere }}">{{ classe.nom }}{% if etab[0] == 'college' %} collège{% endif %} · {% for n in noms_matieres %}{% assign paire = n | split: ':' %}{% if paire[0] == matiere %}{{ paire[1] }}{% endif %}{% endfor %}</a>{% endif %}{% endfor %}{% endfor %}{% endfor %}
+    </nav>
+    {% for etab in site.data.classes %}
+    <h2 class="libre-etablissement">{{ etab[1].nom }}</h2>
+    {% for classe in etab[1].classes %}{% for matiere in classe.matieres %}
+    {% assign seances = site.data.seances[matiere][classe.id] %}
+    {% if seances %}
+    {% capture liste %}{% for lesson in seances %}{% assign masquee = false %}{% if lesson.etablissement and lesson.etablissement != etab[0] %}{% assign masquee = true %}{% endif %}{% if site.seances_2026_seulement and matiere == 'techno' and lesson.programme != 2026 %}{% assign masquee = true %}{% endif %}{% if lesson.statut == 'brouillon' and site.afficher_brouillons != true %}{% assign masquee = true %}{% endif %}{% unless masquee %}{% assign contenu = site.data.cours[matiere][classe.id][lesson.id] %}<li><a href="{{ lesson.url | relative_url }}">{{ contenu.titre | default: lesson.id | escape }}</a>{% if lesson.statut == 'brouillon' %} <span class="libre-brouillon">brouillon</span>{% endif %}</li>{% endunless %}{% endfor %}{% endcapture %}
+    {% assign liste_nette = liste | strip %}
+    {% if liste_nette != '' %}
+    <details class="libre-classe" id="{{ etab[0] }}-{{ classe.id }}-{{ matiere }}">
+        <summary>{{ classe.nom }} — {% for n in noms_matieres %}{% assign paire = n | split: ':' %}{% if paire[0] == matiere %}{{ paire[1] }}{% endif %}{% endfor %}</summary>
+        <ol class="libre-seances">{{ liste }}</ol>
+    </details>
+    {% endif %}
+    {% endif %}
+    {% endfor %}{% endfor %}
+    {% endfor %}
+</section>
+<script>
+// Ouvre automatiquement la classe visée par un lien du sommaire.
+function ouvrirCible() { const cible = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (cible && cible.tagName === 'DETAILS') cible.open = true; }
+window.addEventListener('hashchange', ouvrirCible); ouvrirCible();
+</script>
+{% else %}
+<section class="libre">
+    <h1>Accès réservé</h1>
+    <p>Les cours sont accessibles depuis ton espace élève.</p>
+    <p><a href="{{ '/connexion/' | relative_url }}">Se connecter</a></p>
+</section>
+{% endif %}

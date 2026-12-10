@@ -42,6 +42,7 @@ export function initCourseWork() {
     let polling = null;
     let activeCopy = null, submitting = false;
     const collaborative = root.dataset.collaborationEnabled === "true";
+    const freeAccess = root.dataset.accesLibre === "true";
     const selectedCopy = collaborative ? new URL(window.location.href).searchParams.get("copie") : null;
     const history = collaborative && new URL(window.location.href).searchParams.get("historique") === "1";
     const loadOptions = { collaborative, history, submission: canSubmit };
@@ -81,6 +82,12 @@ export function initCourseWork() {
             const session = await checkSession();
             if (current !== generation) return;
             if (session.status !== "authenticated") {
+                if (session.status === "not_authenticated" && freeAccess) {
+                    // Accès libre (bac à sable) : saisie possible, mais rien n’est envoyé à la base.
+                    fieldset.disabled = false;
+                    message("Accès libre : tu peux lire le cours et essayer de répondre, mais tes réponses ne sont pas enregistrées. Connecte-toi pour les garder.", "free");
+                    return;
+                }
                 message(getSessionMessage(session.status), session.status === "not_authenticated" ? "locked" : "load_error");
                 return;
             }
