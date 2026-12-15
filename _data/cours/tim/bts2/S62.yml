@@ -1,0 +1,284 @@
+titre: 'CCF blanc : piloter l’Élevage du Val d’Aurance avec ses données'
+themes:
+    - C4.3 — Ajuster, dans un contexte de transitions, la conduite d’un système d’élevage
+    - C4.1 — Évaluer la performance globale d’un système biotechnique
+problematique: La saison de monte 2025 a été décevante. L’éleveuse vous demande de vérifier ses données, de faire le point avec des outils d’aide à la décision, puis de lui proposer un ajustement de la conduite d’élevage avant la monte 2027.
+competences_bo:
+    - C4.3 — Ajuster, dans un contexte de transitions, la conduite d’un système d’élevage
+    - C4.1 — Évaluer la performance globale d’un système biotechnique
+objectifs:
+    connaissances:
+        - 'Toute l’année de BTSA 2 : traçabilité, classeur relié, OAD, scénarios, analyse de saisons, graphiques, objets connectés, droit des données, IA et tableau de bord.'
+    competences:
+        - Fiabiliser et interroger un classeur relié (RECHERCHEV, Validité, filtre, NB.SI.ENS, table de pilote).
+        - Construire un OAD et des scénarios avec des cellules paramètres.
+        - Choisir et construire le bon graphique.
+        - Porter un regard critique sur un capteur, un contrat et une IA.
+        - Proposer un ajustement argumenté avec des indicateurs chiffrés.
+pourquoi:
+    - 'Entraînement au CCF dans les conditions de l’épreuve : 2 heures sur poste, travail individuel, note sur 20.'
+    - 'Toutes les réponses chiffrées doivent venir de formules dans votre classeur : votre formateur vérifie aussi le fichier.'
+activites:
+    -   id: a01
+        titre: Présentation de l’épreuve et dossier documentaire
+        consigne: Lisez entièrement cette partie avant de commencer. Téléchargez le classeur, puis enregistrez-le immédiatement sous NOM_Prenom_CCF.ods.
+        contenu:
+            -   type: fichier
+                titre: classeur de l’Élevage du Val d’Aurance (LibreOffice Calc)
+                url: /assets/fichiers/tim/bts2/ccf_blanc_val_aurance.ods
+            -   type: tableau
+                titre: Déroulement conseillé
+                colonnes:
+                    - Partie
+                    - Contenu
+                    - Durée conseillée
+                    - Points
+                lignes:
+                    -   - '1'
+                        - Traçabilité et données reliées
+                        - 40 min
+                        - '6'
+                    -   - '2'
+                        - OAD, scénarios, saisons et graphique
+                        - 40 min
+                        - '6'
+                    -   - '3'
+                        - Capteurs, données et IA
+                        - 15 min
+                        - '3'
+                    -   - '4'
+                        - Tableau de bord et proposition d’ajustement
+                        - 25 min
+                        - '5'
+            -   type: titre
+                texte: Consignes
+            -   type: etapes
+                elements:
+                    - 'Les calculs doivent être faits par des formules : une valeur tapée à la main ne rapporte pas tous les points.'
+                    - Écrivez vos réponses sur le site, dans les questions de chaque partie.
+                    - Enregistrez souvent votre classeur (Ctrl + S). À la fin, déposez-le à l’endroit indiqué par votre formateur.
+                    - Internet n’est pas autorisé, sauf pour ce site. L’aide-mémoire Calc (document 7) est autorisé.
+            -   type: titre
+                texte: Document 1 — L’élevage (fictif)
+            -   type: liste
+                elements:
+                    - 14 juments Selle Français et Anglo-Arabe, et 4 étalons utilisés en monte (feuilles Juments et Etalons).
+                    - Chaque saillie est saisie dans la feuille Saillies_2025, avec le résultat de l’échographie à 14 jours.
+                    - Les poulains nés en 2026 sont issus des saillies de 2025 (feuille Poulains_2026). Ils seront tous vendus.
+                    - Tous les soins de 2026 sont notés dans la feuille Soins_2026.
+                    - L’éleveuse, Mme Lebrun, veut qu’une jument ait un rappel de vaccin grippe au plus tard 365 jours après le précédent.
+            -   type: tableau
+                titre: Document 2 — Extrait du carnet de saillies papier (étalonnier)
+                colonnes:
+                    - Date
+                    - Jument
+                    - Étalon
+                    - Remarque de l’étalonnier
+                lignes:
+                    -   - 02/05/2025
+                        - Faïence
+                        - Saphir des Prés
+                        - —
+                    -   - 26/05/2025
+                        - Opale (jument extérieure, propriétaire M. Carré)
+                        - Quartz du Val
+                        - 'Saillie vendue à un client : la jument n’appartient pas à l’élevage'
+            -   type: titre
+                texte: Document 3 — Règles de rationnement de l’hiver
+            -   type: liste
+                elements:
+                    - 'Foin : une quantité en kg pour 100 kg de poids vif et par jour, selon le statut de la jument.'
+                    - 'Granulés : une quantité fixe en kg par jour, selon le statut.'
+                    - Les valeurs et les prix sont dans la feuille Rationnement (cellules jaunes = paramètres).
+            -   type: citation
+                texte: 'Document 4 — Fiche commerciale « VeilleBox » (produit fictif) : sangle connectée portée par la jument les 15 derniers jours de gestation. Elle détecte le début du poulinage et envoie un SMS et une alerte sur l’application. Prix : 690 € la sangle et 9 € par mois d’abonnement. Il faut une couverture réseau mobile dans l’écurie. Le fabricant annonce « 95 % des poulinages détectés ».'
+            -   type: citation
+                texte: 'Document 5 — Conditions générales d’utilisation de la VeilleBox, article 7 (fictif) : « Les données collectées par la sangle (activité, position, température, dates de poulinage) deviennent la propriété de la société VeilleBox SAS. Elles peuvent être cédées à des partenaires commerciaux. L’utilisateur ne peut pas exporter l’historique de ses données. En cas de résiliation, les données sont conservées par la société. »'
+            -   type: paragraphe
+                texte: Document 6 — PoulIA (application fictive) est une IA qui prédit la date de poulinage. Selon son éditeur, elle a été entraînée sur 40 000 poulinages de juments Pur-sang anglais en Irlande et aux États-Unis. L’éleveuse l’a testée en 2026.
+            -   type: tableau
+                titre: Document 6 — Prédictions de PoulIA en 2026
+                colonnes:
+                    - Jument
+                    - Race
+                    - Date prédite
+                    - Date réelle
+                    - Écart (jours)
+                lignes:
+                    -   - Altesse
+                        - Selle Français
+                        - 02/03/2026
+                        - 09/03/2026
+                        - '7'
+                    -   - Brume
+                        - Selle Français
+                        - 15/03/2026
+                        - 17/03/2026
+                        - '2'
+                    -   - Cannelle
+                        - Anglo-Arabe
+                        - 10/03/2026
+                        - 21/03/2026
+                        - '11'
+                    -   - Faïence
+                        - Anglo-Arabe
+                        - 25/03/2026
+                        - 06/04/2026
+                        - '12'
+                    -   - Mistral
+                        - Anglo-Arabe
+                        - 03/05/2026
+                        - 14/05/2026
+                        - '11'
+            -   type: tableau
+                titre: Document 7 — Aide-mémoire Calc (autorisé)
+                colonnes:
+                    - Besoin
+                    - Formule ou menu
+                lignes:
+                    -   - Chercher une valeur dans une autre feuille
+                        - =RECHERCHEV(valeur;Feuille.$A$2:$D$20;n° de colonne;0)
+                    -   - Compter avec plusieurs conditions
+                        - =NB.SI.ENS(plage1;critère1;plage2;critère2)
+                    -   - Compter avec une condition
+                        - =NB.SI(plage;critère)
+                    -   - Bloquer une cellule paramètre
+                        - $B$3 (touche F4)
+                    -   - Nombre de jours entre deux dates
+                        - =date_récente - date_ancienne
+                    -   - Liste de choix dans une cellule
+                        - 'Données > Validité > Autoriser : Liste'
+                    -   - Filtrer
+                        - Données > Plus de filtres > Filtre standard
+                    -   - Totaliser par catégorie
+                        - Insertion > Table dynamique (table de pilote)
+                    -   - Sélectionner des colonnes éloignées
+                        - Touche Ctrl maintenue
+                    -   - Valeur cible
+                        - Outils > Recherche de valeur cible
+    -   id: a02
+        titre: Partie 1 — Traçabilité et données reliées (6 points)
+        transition: Avant d’utiliser les données de l’élevage, vous vérifiez qu’elles sont fiables.
+        consigne: Feuilles Juments, Etalons, Saillies_2025 et Soins_2026. On attend des formules dans le classeur et les réponses ci-dessous.
+        contenu:
+            -   type: etapes
+                elements:
+                    - '1.3 — Dans Saillies_2025, ajoutez en F une colonne « Nom jument » et en G une colonne « Prix de la saillie (€) », remplies par RECHERCHEV. Avec le document 2, corrigez la ligne qui contient une erreur de saisie. Pour l’autre ligne en erreur, ne la supprimez pas : ajoutez en H une colonne « Remarque » et écrivez-y Hors élevage.'
+                    - 1.4 — Dans Saillies_2025, faites en sorte qu’on ne puisse saisir que Pleine ou Vide dans la colonne « Résultat écho J14 ».
+                    - 1.5 — Dans Juments, écrivez la date de référence 15/12/2026 en M1 (cellule paramètre). En K, créez une colonne « Jours depuis le vaccin » calculée à partir de M1. Avec un filtre standard, affichez les juments qui ne sont plus en règle (document 1).
+                    - 1.6 — Pour la saison 2025 et pour les juments de l’élevage seulement, calculez avec NB.SI.ENS ou NB.SI le nombre de juments saillies, le nombre de juments pleines et le taux de gestation. Reportez-les à la ligne 2025 de la feuille Saisons (colonnes B, C et E).
+                    - '1.7 — Construisez une table de pilote sur Soins_2026 : coût total des soins de chaque jument et total de l’élevage. Exportez-la en PDF sous le nom NOM_soins_veto.pdf, comme une fiche pour le vétérinaire.'
+        questions:
+            -   id: q01
+                type: texte
+                enonce: 1.1 et 1.2 — Citez trois colonnes de la feuille Juments qui servent à la traçabilité obligatoire des équidés, et expliquez à quoi sert l’une d’elles. Quelle colonne relie Saillies_2025 à Juments, et pourquoi utilise-t-on un identifiant plutôt que le nom ?
+                aide: Pensez aux informations du document d’identification d’un équidé.
+            -   id: q02
+                type: texte
+                enonce: '1.3 — Quelles lignes de Saillies_2025 affichent #N/D ? Expliquez pourquoi, et dites comment vous avez corrigé chacune avec le document 2.'
+                aide: 'Une RECHERCHEV renvoie #N/D quand la valeur cherchée n’existe pas dans la première colonne de la plage.'
+            -   id: q03
+                type: texte
+                enonce: 1.4 et 1.5 — Quel menu avez-vous utilisé pour la question 1.4 ? Quelles juments ne sont plus en règle pour le vaccin grippe, et depuis combien de jours ?
+                aide: Votre formule en K doit utiliser $M$1 pour pouvoir être recopiée.
+            -   id: q04
+                type: nombre
+                enonce: 1.6 — Quel est le taux de gestation 2025 des juments de l’élevage ? Arrondissez à 0,1 %.
+                unite: '%'
+                calcul: true
+                aide: Quel calcul allez-vous poser ? N’oubliez pas la ligne marquée « Hors élevage ».
+            -   id: q05
+                type: texte
+                enonce: 1.7 — Quel est le coût total des soins 2026 de l’élevage ? Quelles sont les deux juments qui ont coûté le plus cher en soins ? Que remarquez-vous en comparant avec leur résultat d’échographie de 2025 ?
+                aide: Comparez la table de pilote et la colonne « Résultat écho J14 » de Saillies_2025.
+    -   id: a03
+        titre: Partie 2 — OAD, scénarios, saisons et graphique (6 points)
+        transition: Vos données sont fiables. Vous pouvez maintenant construire des outils qui aident l’éleveuse à décider.
+        consigne: Feuilles Rationnement, Scenarios et Saisons. On attend des formules avec des cellules paramètres, un graphique et les réponses ci-dessous.
+        contenu:
+            -   type: etapes
+                elements:
+                    - 2.1 — Dans le tableau « Calcul par jument » de la feuille Rationnement (lignes 15 à 28), remplissez Nom, Poids et Statut avec RECHERCHEV vers Juments. Calculez les quantités de foin et de granulés (document 3), puis les coûts par jour, avec les paramètres B3 et B4 bloqués par $. En I29, calculez le coût total par jour ; en I30, le coût total par mois (B5).
+                    - 2.2 — Dans Scenarios, calculez en B3 le nombre de poulains à vendre par une formule qui compte les lignes de Poulains_2026. Complétez les colonnes C et D. En B11, calculez le prix moyen minimum pour couvrir les charges (formule ou valeur cible).
+                    - '2.3 — Dans Saisons, complétez la ligne 2025 (poulains nés vivants : Poulains_2026). Calculez les taux de gestation et de poulinage des quatre saisons (format %, une décimale). Créez le graphique le plus adapté pour montrer l’évolution des deux taux de 2022 à 2025, avec un titre, des titres d’axes et une légende.'
+        questions:
+            -   id: q01
+                type: nombre
+                enonce: 2.1 — Quel est le coût alimentaire total de l’élevage par mois ? Arrondissez au centime.
+                unite: €
+                calcul: true
+                aide: Lisez la cellule I30. Si elle ne change pas quand vous modifiez B3, vos formules ne sont pas reliées aux paramètres.
+            -   id: q02
+                type: nombre
+                enonce: 2.1 — Le fournisseur annonce un foin à 220 € la tonne. Modifiez seulement B3. De combien de % le coût mensuel augmente-t-il ? Arrondissez à 0,1 %. Remettez ensuite 160 dans B3.
+                unite: '%'
+                calcul: true
+                aide: Quel calcul allez-vous poser ? Comparez l’augmentation en euros au coût de départ.
+            -   id: q03
+                type: texte
+                enonce: 2.2 — Donnez le résultat de l’atelier pour chacun des trois scénarios.
+                aide: Résultat = produit des ventes − charges.
+            -   id: q04
+                type: nombre
+                enonce: 2.2 — Quel prix moyen minimum faut-il obtenir par poulain pour couvrir les charges ? Arrondissez au centime. Lequel des trois scénarios couvre les charges ?
+                unite: €
+                calcul: true
+                aide: Écrivez dans l’explication quel scénario couvre les charges.
+            -   id: q05
+                type: texte
+                enonce: 2.3 — Quel type de graphique avez-vous choisi, et pourquoi ? Comparez la saison 2025 aux précédentes. Expliquez pourquoi le taux de poulinage 2025 est plus bas que le taux de gestation 2025, en citant la jument concernée.
+                aide: 'Une jument pleine à l’échographie n’a pas forcément de poulain : cherchez quelle mère manque dans Poulains_2026.'
+    -   id: a04
+        titre: 'Partie 3 — Capteurs, données et IA : regard critique (3 points)'
+        transition: Les outils du tableur sont prêts. L’éleveuse hésite maintenant à acheter de nouveaux outils numériques.
+        consigne: Documents 2, 4, 5 et 6. On attend des réponses courtes et argumentées.
+        questions:
+            -   id: q01
+                type: texte
+                enonce: '3.1 — Donnez un avantage et une limite de la VeilleBox pour cet élevage (document 4). Calculez le coût de la première année pour une sangle avec 12 mois d’abonnement : quel calcul posez-vous ?'
+                aide: Le chiffre de 95 % est annoncé par qui ?
+            -   id: q02
+                type: texte
+                enonce: 3.2 — Relevez deux points de l’article 7 (document 5) qui posent problème à l’éleveuse, et ce qu’elle devrait demander avant de signer. Le nom de M. Carré (document 2) est-il une donnée personnelle ? Donnez une règle à respecter pour cette donnée.
+                aide: À qui appartiennent les données de l’élevage ? Pensez au RGPD pour les personnes.
+            -   id: q03
+                type: texte
+                enonce: 3.3 — Calculez l’écart moyen de PoulIA pour les Selle Français, puis pour les Anglo-Arabes (document 6). Proposez une explication liée aux données d’entraînement de l’IA. L’éleveuse peut-elle utiliser PoulIA pour organiser la surveillance des poulinages ?
+                aide: Sur quelles juments l’IA a-t-elle appris ?
+    -   id: a05
+        titre: Partie 4 — Tableau de bord et proposition d’ajustement (5 points)
+        transition: Vous réunissez vos résultats et vous proposez une décision à l’éleveuse pour la monte 2027.
+        consigne: Feuille Tableau_de_bord, puis rédaction sur le site. On attend un tableau de bord relié par formules et une proposition argumentée.
+        contenu:
+            -   type: etapes
+                elements:
+                    - 'Dans Tableau_de_bord, remplissez les lignes 4 à 9 : taux de gestation 2025 ; taux de poulinage 2025 ; coût alimentaire mensuel de l’hiver ; coût moyen des soins par jument en 2026 ; résultat de l’atelier dans le scénario moyen ; nombre de juments dont le vaccin n’est plus en règle.'
+                    - Chaque valeur doit être une formule qui renvoie vers la cellule d’origine, par exemple =Saisons.E5, et pas un nombre recopié. Complétez aussi les colonnes « Unité » et « Repère / commentaire ».
+                    - Pourquoi des formules de liaison ? Si une donnée change, le tableau de bord change tout seul.
+        questions:
+            -   id: q01
+                type: texte
+                enonce: 4.1 — Recopiez vos six indicateurs avec leur valeur et leur unité.
+                aide: Votre formateur vérifie aussi, dans le fichier, que ce sont des formules.
+            -   id: q02
+                type: texte
+                enonce: '4.2 — Rédigez en 10 à 15 lignes une proposition pour Mme Lebrun : un constat chiffré (au moins deux indicateurs), une cause probable appuyée sur les données des juments restées vides en 2025, au moins un ajustement concret pour la monte 2027 avec son effet ou son coût, et une limite de votre analyse.'
+                aide: Regardez l’âge, la NEC, le vaccin et les soins des juments vides.
+retenir:
+    - 'Des données fiables d’abord : identifiants, RECHERCHEV, Validité, contrôle des erreurs.'
+    - 'Un OAD repose sur des cellules paramètres : on change un prix, tout se recalcule.'
+    - Un indicateur se compare (années, référence) et se lit avec ses limites.
+    - 'Un capteur, un contrat ou une IA se jugent sur des faits : coût, propriété des données, données d’entraînement.'
+    - 'Une proposition d’ajustement : constat chiffré, cause, action, limite.'
+sources:
+    -   type: lien
+        titre: ChloroFil — BTSA ACS’AGRI, document d’accompagnement TIM (décembre 2024)
+        url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/btsa/acsagri-2025/btsa-acsagri-da-tim.pdf
+    -   type: lien
+        titre: IFCE — Équipédia, l’encyclopédie du cheval
+        url: https://equipedia.ifce.fr
+    -   type: lien
+        titre: CNIL — Les principes du RGPD
+        url: https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on
+    -   type: paragraphe
+        texte: 'Élevage du Val d’Aurance, VeilleBox et PoulIA : données et produits fictifs, chiffres inventés à partir d’ordres de grandeur réalistes.'
