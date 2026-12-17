@@ -84,6 +84,7 @@ export function addPaperCorrection(preview, content) {
     const answers = fiche.flatMap(part => Array.isArray(part?.reponses) ? part.reponses.map(item => ({
         texte: String(item?.reponse ?? ''),
         cellules: Array.isArray(item?.cellules) ? item.cellules.map(String) : null,
+        figure: typeof item?.figure === 'string' && item.figure.startsWith('<svg ') ? item.figure : null,
     })) : []);
     if (!answers.length || answers.length !== source.querySelectorAll('.course-paper-questions > li').length) return false;
     const lines = value => (Array.isArray(value) ? value : value == null ? [] : [value]).map(String);
@@ -99,6 +100,12 @@ export function addPaperCorrection(preview, content) {
         copy.removeAttribute('data-paper-source');
         copy.querySelectorAll('.course-paper-questions > li').forEach((item, index) => {
             item.querySelectorAll('.course-paper-answer-lines, .course-paper-zone-label, .course-paper-resultat').forEach(node => node.remove());
+            // Tracé : la figure complétée remplace le repère vierge (image inerte : aucun script ne peut s'y exécuter).
+            const drawing = item.querySelector('.course-paper-figure');
+            if (drawing && answers[index].figure) {
+                drawing.setAttribute('src', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(answers[index].figure));
+                drawing.setAttribute('alt', 'Tracé corrigé');
+            }
             // Tableau à compléter : chaque réponse va dans sa case vide, dans l'ordre de lecture.
             const empty = [...item.querySelectorAll('.cours-table tbody td')].filter(cell => !cell.textContent.trim());
             const cells = answers[index].cellules;
