@@ -1,0 +1,373 @@
+titre: 'Séance 48 : Suivre un stock jour après jour : la boucle'
+cours_seul: true
+themes:
+- EG4, 1-3 — S’approprier des notions de base sur les fonctions
+problematique: Comment faire répéter un calcul par l’ordinateur ?
+competences_bo:
+- EG4, 1-3 — S’approprier des notions de base sur les fonctions
+objectifs:
+    connaissances:
+    - Une boucle répète des instructions.
+    - for répète un nombre de fois connu ; while répète tant qu’une condition est vraie.
+    competences:
+    - Suivre une boucle avec un tableau.
+    - Écrire une boucle for.
+    - Trouver un seuil avec while.
+pourquoi:
+- 'Aujourd’hui, trois notions : suivre une boucle for, écrire une boucle, la boucle while.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Suivre une boucle for
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Le stock de foin baisse de la même quantité chaque jour : on refait toujours le même calcul.'
+    -   type: paragraphe
+        texte: La boucle for le répète à notre place.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'for i in range(n): les lignes décalées sont faites n fois.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Note les valeurs de départ.
+        - Fais une colonne par tour de boucle.
+        - Exécute les lignes décalées et note les nouvelles valeurs.
+        - Après le dernier tour, continue avec la ligne non décalée.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi un tableau
+    -   type: liste
+        elements:
+        - 'On voit la valeur de chaque variable à chaque tour : une erreur se repère vite.'
+    -   type: paragraphe
+        texte: 2. print dans ou après la boucle
+    -   type: liste
+        elements:
+        - Décalé, il affiche à chaque tour. Non décalé, il affiche seulement à la fin.
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "c = 40\nfor i in range(4):\n    c = c + 25\nprint(c)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Ce programme suit une cagnotte. Que vaut-elle à la fin ?
+        elements:
+        - 'Départ : 40.'
+        - 'Tour 1 : 65. Tour 2 : 90. Tour 3 : 115. Tour 4 : 140.'
+        - 'Il affiche 140 : 40 + 4 × 25 = 140.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Contrôle avec la formule : départ + nombre de tours × variation.'
+        - 'range(4) : 4 tours, numérotés de 0 à 3.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Faire un tour de plus parce que i commence à 0.
+-   id: a02
+    titre: Partie 2 — Écrire une boucle
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Pour écrire une boucle, on cherche ce qui se répète et combien de fois.
+    -   type: paragraphe
+        texte: 'Avant la boucle : les valeurs de départ. Dedans : le calcul répété. Après : l’affichage.'
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Départ → for … : → calcul décalé → print.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Écris la valeur de départ.
+        - 'Écris for i in range(nombre de tours):'
+        - Décale la ligne et écris le calcul répété.
+        - Reviens à gauche pour print.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi +5 % s’écrit * 1.05
+    -   type: liste
+        elements:
+        - Augmenter de 5 %, c’est multiplier par 1,05 (séance 5).
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "p = 55\nfor i in range(30):\n    p = p + 1.2\nprint(p)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 'Écris un programme : un poulain de 55 kg prend 1,2 kg par jour. Quel est son poids après 30 jours ?'
+        elements:
+        - 'Départ : p = 55.'
+        - 'Répété 30 fois : p = p + 1.2.'
+        - 'Résultat : 55 + 30 × 1,2 = 91 kg.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Teste d’abord avec 1 ou 2 tours : le résultat est facile à vérifier.'
+        - 'Python peut afficher 91.00000000000003 : c’est un arrondi de l’ordinateur.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Mettre la valeur de départ dans la boucle : elle serait remise à 55 à chaque tour.'
+-   id: a03
+    titre: Partie 3 — Chercher un seuil avec while
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Parfois, on ne sait pas combien de tours il faut : « jusqu’à ce que le stock passe sous 200 kg ».'
+    -   type: paragraphe
+        texte: On utilise while, qui veut dire « tant que ».
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'while condition: on recommence tant que la condition est vraie. Un compteur compte les tours.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Écris la valeur de départ et un compteur j = 0.
+        - Écris while avec la condition pour continuer.
+        - 'Dans la boucle : le calcul, puis j = j + 1.'
+        - 'Après la boucle : print(j).'
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi un compteur
+    -   type: liste
+        elements:
+        - 'La réponse cherchée est un nombre de jours : c’est le nombre de tours.'
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "s = 250\nj = 0\nwhile s >= 100:\n    s = s - 40\n    j = j + 1\nprint(j)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Suis ce programme.
+        elements:
+        - 'Départ : s = 250, j = 0.'
+        - 'j = 1 : 210. j = 2 : 170. j = 3 : 130. j = 4 : 90.'
+        - '90 n’est plus supérieur ou égal à 100 : la boucle s’arrête et affiche 4.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - La condition est testée avant chaque tour.
+        - Vérifie que la variable de la condition change dans la boucle.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Écrire la condition d’arrêt à la place de la condition pour continuer.
+retenir:
+- 'for i in range(5): répète 5 fois les lignes décalées ; i vaut 0, 1, 2, 3, 4.'
+- 'while condition: répète tant que la condition est vraie.'
+- 'On suit une boucle avec un tableau : une colonne par tour.'
+- Dans un while, quelque chose doit changer à chaque tour, sinon la boucle ne s’arrête jamais.
+sources:
+-   type: lien
+    titre: ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Suivre un stock jour après jour : la boucle'
+    introduction: 'Trois notions : suivre une boucle for, écrire une boucle, la boucle while. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Suivre une boucle for
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Le stock de foin baisse de la même quantité chaque jour : on refait toujours le même calcul.'
+        -   type: paragraphe
+            texte: La boucle for le répète à notre place.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'for i in range(n): les lignes décalées sont faites n fois.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Note les valeurs de départ.
+            - Fais une colonne par tour de boucle.
+            - Exécute les lignes décalées et note les nouvelles valeurs.
+            - Après le dernier tour, continue avec la ligne non décalée.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi un tableau
+        -   type: liste
+            elements:
+            - 'On voit la valeur de chaque variable à chaque tour : une erreur se repère vite.'
+        -   type: paragraphe
+            texte: 2. print dans ou après la boucle
+        -   type: liste
+            elements:
+            - Décalé, il affiche à chaque tour. Non décalé, il affiche seulement à la fin.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: 'Programme 1 :'
+        -   type: code
+            texte: "stock = 900\nfor i in range(5):\n    stock = stock - 45\nprint(stock)"
+        questions:
+        -   enonce: 'Suis le programme 1 : note le stock après chaque tour.'
+            colonnes:
+            - Tour
+            - départ
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            - '5'
+            lignes:
+            -   - stock
+                - '900'
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        - Qu’affiche le programme 1 ?
+        - Que faut-il changer pour avoir le stock après 12 jours ?
+        - Quel serait alors le résultat ?
+        -   enonce: Place les stocks des jours 0, 2, 4… jusqu’à 20 (baisse de 45 kg par jour), puis trace la droite.
+            figure: /assets/images/graphiques/maths-2de-s48-stock.svg
+            alternative: 'Repère vierge : jours de 0 à 20, stock de 0 à 900 kg.'
+    -   titre: II. Écrire une boucle
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Pour écrire une boucle, on cherche ce qui se répète et combien de fois.
+        -   type: paragraphe
+            texte: 'Avant la boucle : les valeurs de départ. Dedans : le calcul répété. Après : l’affichage.'
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Départ → for … : → calcul décalé → print.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Écris la valeur de départ.
+            - 'Écris for i in range(nombre de tours):'
+            - Décale la ligne et écris le calcul répété.
+            - Reviens à gauche pour print.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi +5 % s’écrit * 1.05
+        -   type: liste
+            elements:
+            - Augmenter de 5 %, c’est multiplier par 1,05 (séance 5).
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - 'Complète pour calculer un stock de 1 500 kg qui baisse de 80 kg par jour pendant 9 jours : s = … ; for i in range(…): s = … ; print(s).'
+        - Quel résultat doit-il afficher ?
+        - Un élevage de 20 chevaux achète 3 chevaux par an. Écris le programme qui donne le nombre de chevaux après 6 ans.
+        - Une valeur de 8 000 € baisse de 15 % par an. Écris la ligne répétée dans la boucle.
+    -   titre: III. Chercher un seuil avec while
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Parfois, on ne sait pas combien de tours il faut : « jusqu’à ce que le stock passe sous 200 kg ».'
+        -   type: paragraphe
+            texte: On utilise while, qui veut dire « tant que ».
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'while condition: on recommence tant que la condition est vraie. Un compteur compte les tours.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Écris la valeur de départ et un compteur j = 0.
+            - Écris while avec la condition pour continuer.
+            - 'Dans la boucle : le calcul, puis j = j + 1.'
+            - 'Après la boucle : print(j).'
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi un compteur
+        -   type: liste
+            elements:
+            - 'La réponse cherchée est un nombre de jours : c’est le nombre de tours.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: 'Programme 2 :'
+        -   type: code
+            texte: "s = 620\nj = 0\nwhile s >= 150:\n    s = s - 120\n    j = j + 1\nprint(j)"
+        questions:
+        -   enonce: Suis le programme 2.
+            colonnes:
+            - Tour
+            - départ
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            lignes:
+            -   - s
+                - '620'
+                - ''
+                - ''
+                - ''
+                - ''
+            -   - j
+                - '0'
+                - ''
+                - ''
+                - ''
+                - ''
+        - Qu’affiche-t-il ?
+        - Que veut dire ce résultat pour un stock en kg et des jours ?
+        - 'Si on oublie la ligne s = s - 120, que se passe-t-il ? Choix : Il affiche 0 / La boucle ne s’arrête jamais / Il affiche 620.'
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - 'p = 200, j = 0, while p < 260: p = p * 1.1, j = j + 1. Qu’affiche print(j) ?'
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'for i in range(5): répète 5 fois les lignes décalées ; i vaut 0, 1, 2, 3, 4.'
+            - 'while condition: répète tant que la condition est vraie.'
+            - 'On suit une boucle avec un tableau : une colonne par tour.'
+            - Dans un while, quelque chose doit changer à chaque tour, sinon la boucle ne s’arrête jamais.

@@ -1,0 +1,357 @@
+titre: 'Séance 49 : Le budget d’une écurie dans un tableur'
+cours_seul: true
+themes:
+- EG4, 1-3 — S’approprier des notions de base sur les fonctions
+- EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés
+problematique: Comment construire un budget qui se recalcule tout seul ?
+competences_bo:
+- EG4, 1-3 — S’approprier des notions de base sur les fonctions
+- EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés
+objectifs:
+    connaissances:
+    - Une formule utilise l’adresse des cellules, pas les nombres.
+    - Quand une donnée change, tous les résultats changent.
+    competences:
+    - Écrire des formules avec des adresses.
+    - Recopier une formule et utiliser $.
+    - Modifier une hypothèse et conclure.
+pourquoi:
+- 'Aujourd’hui, trois notions : les formules avec adresses, la recopie, les hypothèses.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Des formules avec des adresses
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Une cellule porte le nom de sa colonne et de sa ligne : B3.'
+    -   type: paragraphe
+        texte: La formule =B3*C3 prend ce qu’il y a dans B3 et dans C3.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Une formule commence par = et utilise des adresses. Signes : + pour ajouter, - pour enlever, * pour multiplier, / pour diviser.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Repère les cellules qui contiennent les données.
+        - Écris le calcul avec leurs adresses.
+        - Valide avec Entrée.
+        - Contrôle avec la calculatrice.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi des adresses
+    -   type: liste
+        elements:
+        - Si le prix change dans la cellule, la formule donne tout de suite le nouveau résultat.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: B2:B4 contient 450, 120 et 80 (dépenses). Écris le total en B5 et le contrôle.
+        elements:
+        - =SOMME(B2:B4).
+        - 450 + 120 + 80 = 650 €.
+        - 'Autre écriture : =B2+B3+B4.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Clique sur les cellules au lieu de taper leur nom : moins d’erreurs.'
+        - Le signe × s’écrit *, le signe ÷ s’écrit /.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Taper 650 à la main : le total ne changera plus.'
+-   id: a02
+    titre: Partie 2 — Recopier une formule, fixer une cellule
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'On n’écrit la formule qu’une fois : on la recopie vers le bas avec la poignée.'
+    -   type: paragraphe
+        texte: Les adresses s’adaptent à chaque ligne, sauf si on les fixe avec $.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - =B2*C2 recopiée une ligne plus bas devient =B3*C3. =B2*$F$1 devient =B3*$F$1.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Écris la formule de la première ligne.
+        - Demande-toi quelle cellule doit rester la même partout.
+        - Mets des $ sur celle-là.
+        - Recopie et contrôle la dernière ligne.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi $
+    -   type: liste
+        elements:
+        - Le taux de TVA est dans une seule cellule. Toutes les lignes doivent la lire.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Les prix de l’an dernier sont en B2:B9, la hausse (4 %) est en E1. Écris le nouveau prix en C2.
+        elements:
+        - Nouveau prix = ancien × (1 + hausse).
+        - =B2*(1+$E$1).
+        - 'Pour B2 = 75 : 75 × 1,04 = 78 €.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Touche F4 : elle ajoute les $ automatiquement.'
+        - 'Une mauvaise recopie se voit : les dernières lignes donnent 0 ou une erreur.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Fixer toutes les cellules : toutes les lignes donneraient le même résultat.'
+-   id: a03
+    titre: Partie 3 — Changer une hypothèse
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Un budget sert à décider : que se passe-t-il si le foin augmente, ou si on loue un box de plus ?'
+    -   type: paragraphe
+        texte: On change une donnée, on regarde le bénéfice.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Bénéfice = recettes − dépenses. Négatif : l’écurie perd de l’argent.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Calcule le bénéfice de départ.
+        - Change une seule donnée.
+        - Recalcule.
+        - Compare et conclus par une phrase.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi une seule donnée à la fois
+    -   type: liste
+        elements:
+        - Sinon, on ne sait pas laquelle a provoqué le changement.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Recettes 5 200 €, dépenses 4 600 € dont 1 500 € d’aliments. Les aliments augmentent de 12 %. Que devient le bénéfice ?
+        elements:
+        - 'Bénéfice de départ : 5 200 − 4 600 = 600 €.'
+        - 'Hausse : 1 500 × 0,12 = 180 €.'
+        - 'Nouveau bénéfice : 600 − 180 = 420 €.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Seule la ligne qui change a besoin d’être recalculée.
+        - 'Cherche aussi « le prix à partir duquel on ne perd plus » : c’est une équation.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Appliquer la hausse à toutes les dépenses.
+retenir:
+- =B2*C2 multiplie le contenu de deux cellules.
+- En recopiant vers le bas, les numéros de ligne augmentent.
+- $B$1 reste fixe quand on recopie.
+- Bénéfice = recettes − dépenses.
+sources:
+-   type: lien
+    titre: ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Le budget d’une écurie dans un tableur
+    introduction: 'Trois notions : les formules avec adresses, la recopie, les hypothèses. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Des formules avec des adresses
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Une cellule porte le nom de sa colonne et de sa ligne : B3.'
+        -   type: paragraphe
+            texte: La formule =B3*C3 prend ce qu’il y a dans B3 et dans C3.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Une formule commence par = et utilise des adresses. Signes : + pour ajouter, - pour enlever, * pour multiplier, / pour diviser.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Repère les cellules qui contiennent les données.
+            - Écris le calcul avec leurs adresses.
+            - Valide avec Entrée.
+            - Contrôle avec la calculatrice.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi des adresses
+        -   type: liste
+            elements:
+            - Si le prix change dans la cellule, la formule donne tout de suite le nouveau résultat.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: Dépenses du mois. Les colonnes sont A, B, C et D ; la ligne 1 porte les titres.
+        -   type: tableau
+            colonnes:
+            - Ligne
+            - 'A : Poste'
+            - 'B : Quantité'
+            - 'C : Prix (€)'
+            - 'D : Total (€)'
+            lignes:
+            -   - '2'
+                - Foin (t)
+                - '6'
+                - '180'
+                - ''
+            -   - '3'
+                - Granulés (sacs)
+                - '30'
+                - '23'
+                - ''
+            -   - '4'
+                - Litière (balles)
+                - '12'
+                - '35'
+                - ''
+            -   - '5'
+                - Maréchal (chevaux)
+                - '10'
+                - '45'
+                - ''
+            -   - '6'
+                - Total
+                - ''
+                - ''
+                - ''
+        questions:
+        - Écris la formule de D2 (total du foin).
+        -   enonce: Calcule les totaux de la colonne D.
+            colonnes:
+            - Poste
+            - Total (€)
+            lignes:
+            -   - Foin
+                - ''
+            -   - Granulés
+                - ''
+            -   - Litière
+                - ''
+            -   - Maréchal
+                - ''
+        - Écris la formule de D6, le total des dépenses.
+        - Quel résultat affiche D6 ? (en €)
+        - Quelle formule donne la part du foin dans les dépenses ?
+        - Calcule cette part en %. Arrondis à l’unité. (en %)
+    -   titre: II. Recopier une formule, fixer une cellule
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'On n’écrit la formule qu’une fois : on la recopie vers le bas avec la poignée.'
+        -   type: paragraphe
+            texte: Les adresses s’adaptent à chaque ligne, sauf si on les fixe avec $.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: =B2*C2 recopiée une ligne plus bas devient =B3*C3. =B2*$F$1 devient =B3*$F$1.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Écris la formule de la première ligne.
+            - Demande-toi quelle cellule doit rester la même partout.
+            - Mets des $ sur celle-là.
+            - Recopie et contrôle la dernière ligne.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi $
+        -   type: liste
+            elements:
+            - Le taux de TVA est dans une seule cellule. Toutes les lignes doivent la lire.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - La formule =B2+C2 est en D2. Que devient-elle en D7 ?
+        - La formule =B2*$G$1 est en C2. Que devient-elle en C5 ?
+        - Prix HT en B2:B20, taux de TVA en H1. Écris la formule du prix TTC en C2, à recopier.
+        - 'On écrit =B2*H1 (sans $) et on recopie en ligne 3. Quelle cellule de taux est lue ? Choix : H1 / H2 / H3.'
+        - Pourquoi mettre le taux dans une cellule plutôt que dans la formule ?
+    -   titre: III. Changer une hypothèse
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Un budget sert à décider : que se passe-t-il si le foin augmente, ou si on loue un box de plus ?'
+        -   type: paragraphe
+            texte: On change une donnée, on regarde le bénéfice.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Bénéfice = recettes − dépenses. Négatif : l’écurie perd de l’argent.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Calcule le bénéfice de départ.
+            - Change une seule donnée.
+            - Recalcule.
+            - Compare et conclus par une phrase.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi une seule donnée à la fois
+        -   type: liste
+            elements:
+            - Sinon, on ne sait pas laquelle a provoqué le changement.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - L’écurie du tableau loue 10 pensions à 290 €. Calcule les recettes. (en €)
+        - Calcule le bénéfice avec les dépenses de 2 640 €. (en €)
+        - Le foin passe de 180 € à 207 € la tonne. Calcule le nouveau total des dépenses. (en €)
+        - De combien de % le foin a-t-il augmenté ? (en %)
+        - Avec ces nouvelles dépenses, à quel prix entier minimum faut-il louer chacune des 10 pensions pour garder au moins 260 € de bénéfice ?
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - Écris la formule d’une cellule qui affiche le bénéfice, avec les recettes en B12 et les dépenses en D6.
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - =B2*C2 multiplie le contenu de deux cellules.
+            - En recopiant vers le bas, les numéros de ligne augmentent.
+            - $B$1 reste fixe quand on recopie.
+            - Bénéfice = recettes − dépenses.
