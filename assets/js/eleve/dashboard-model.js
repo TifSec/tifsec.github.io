@@ -28,7 +28,7 @@ export function dashboardModel({ catalogue, profile, copies, answers, feedback, 
                 userId && row.recipient_ids?.includes(userId)) : null;
             if (grade && (grade.total === null || !Number.isFinite(Number(grade.total)) || Number(grade.total) < 0 || Number(grade.total) > 20)) throw new Error('invalid_grade');
             return { ...lesson, copy, count, comments, grade: grade || null, previousClass: lesson.etablissement !== profile.etablissement || lesson.classe !== profile.classe,
-                state: copy?.terminee || copy?.submitted_at ? 'finished' : count > 0 ? 'started' : 'new' };
+                state: copy?.terminee || copy?.submitted_at ? 'finished' : lesson.cours_seul ? 'reading' : count > 0 ? 'started' : 'new' };
         });
     return { lessons, started: lessons.filter(row => row.state === 'started').length,
         finished: lessons.filter(row => row.state === 'finished').length,

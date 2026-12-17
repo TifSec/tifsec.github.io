@@ -7,7 +7,7 @@
     {% unless first %},{% endunless %}{% assign first = false %}
     {% assign subject_key = subject[0] %}{% assign class_key = school_class[0] %}
     {% assign lesson_content = site.data.cours[subject_key][class_key][lesson.id] %}
-    {"etablissement":{{ lesson.etablissement | jsonify }},"matiere":{{ subject_key | jsonify }},"classe":{{ class_key | jsonify }},"seance":{{ lesson.id | jsonify }},"version":{{ lesson.version | default: 'v1' | jsonify }},"titre":{{ lesson_content.titre | default: lesson.id | jsonify | replace: '<', '\u003c' }},"url":{{ lesson.url | relative_url | jsonify }}}
+    {"etablissement":{{ lesson.etablissement | jsonify }},"matiere":{{ subject_key | jsonify }},"classe":{{ class_key | jsonify }},"seance":{{ lesson.id | jsonify }},"version":{{ lesson.version | default: 'v1' | jsonify }},"titre":{{ lesson_content.titre | default: lesson.id | jsonify | replace: '<', '\u003c' }},"url":{{ lesson.url | relative_url | jsonify }}{% if lesson_content.cours_seul %},"cours_seul":true{% endif %}}
     {% endunless %}
     {% endfor %}{% endfor %}{% endfor %}
 ]

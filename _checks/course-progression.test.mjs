@@ -34,3 +34,10 @@ test('parcours remis : aucun faux cours suivant ; doublons refusés', () => {
     assert.equal(nextLessons(progression,profile,[{...lesson,state:'finished'},{...lesson,seance:'S11',state:'finished'}])[0].next,null);
     assert.throws(()=>nextLessons([...progression,...progression],profile,[lesson]),/invalid_progression/);
 });
+test('cours à lire (exercices sur papier) : ne bloque pas le parcours et n’est jamais proposé comme séance à rendre', () => {
+    const reading = { ...lesson, state: 'reading' };
+    const row = nextLessons(progression, profile, [reading, { ...lesson, seance: 'S11', state: 'new' }])[0];
+    assert.equal(row.next.id, 'S11'); assert.equal(row.reading, true); assert.equal(row.completed, 0);
+    const all = nextLessons(progression, profile, [reading, { ...reading, seance: 'S11' }])[0];
+    assert.equal(all.next, null); assert.equal(all.reading, true);
+});

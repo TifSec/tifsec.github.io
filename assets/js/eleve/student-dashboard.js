@@ -50,9 +50,9 @@ export function initDashboard() {
         const subject = { techno: 'Technologie', tim: 'TIM', maths: 'Mathématiques' }[lesson.matiere] || lesson.matiere;
         card.append(text('p', subject + ' · ' + lesson.displayNumber + (lesson.previousClass ? ' · Ancienne classe' : ''), 'student-lesson-meta'), text('h3', lesson.titre));
         const state = lesson.grade ? 'Corrigée' : lesson.copy?.submitted_at && !lesson.copy.terminee ? 'Terminée · encore modifiable' :
-            { new: 'À commencer', started: 'En cours', finished: 'Clôturée par le professeur' }[lesson.state];
+            { new: 'À commencer', started: 'En cours', finished: 'Clôturée par le professeur', reading: 'Cours à lire · exercices sur la fiche papier' }[lesson.state];
         card.append(text('p', state, 'student-lesson-state'));
-        if (lesson.copy) card.append(text('p', (lesson.copy.max_members > 1 ? 'Travail en groupe' : 'Travail individuel') + (lesson.count ? ' · ' + lesson.count + ' réponse(s) enregistrée(s)' : ''), 'student-lesson-context'));
+        if (lesson.copy && lesson.state !== 'reading') card.append(text('p', (lesson.copy.max_members > 1 ? 'Travail en groupe' : 'Travail individuel') + (lesson.count ? ' · ' + lesson.count + ' réponse(s) enregistrée(s)' : ''), 'student-lesson-context'));
         if (lesson.comments.length) {
             const details = text('details', '', 'student-feedback');
             details.append(text('summary', 'Lire le retour du professeur'));
@@ -63,7 +63,7 @@ export function initDashboard() {
             card.append(text('p', 'Note validée : ' + Number(lesson.grade.total).toLocaleString('fr-FR', { maximumFractionDigits: 6 }) + ' / 20', 'student-grade'));
             if (lesson.copy.max_members > 1) card.append(text('p', 'Cette note est commune au groupe. Les points et appréciations sont dans ta copie.'));
         }
-        const link = text('a', lesson.grade ? 'Voir ma copie corrigée' : lesson.copy?.submitted_at && !lesson.copy.terminee ? 'Relire ou compléter mon travail' : lesson.state === 'finished' ? 'Consulter mon travail' : lesson.state === 'started' ? 'Reprendre ma séance' : 'Ouvrir la séance');
+        const link = text('a', lesson.grade ? 'Voir ma copie corrigée' : lesson.copy?.submitted_at && !lesson.copy.terminee ? 'Relire ou compléter mon travail' : lesson.state === 'finished' ? 'Consulter mon travail' : lesson.state === 'started' ? 'Reprendre ma séance' : lesson.state === 'reading' ? 'Lire le cours' : 'Ouvrir la séance');
         link.href = lesson.url + (lesson.copy?.max_members > 1 ? '?copie=' + encodeURIComponent(lesson.copy.id) : '');
         card.append(link);
         return card;
@@ -153,7 +153,8 @@ export function initDashboard() {
                     const subject = { techno: 'Technologie', tim: 'TIM', maths: 'Mathématiques' }[row.matiere] || row.matiere;
                     const card = text('article', '', 'student-next-lesson');
                     card.append(text('p', subject, 'student-lesson-meta'));
-                    if (!row.next) card.append(text('h3', 'Tu as terminé les séances prévues dans ce parcours.'), text('p', 'Ton professeur t’indiquera la suite.'));
+                    if (!row.next && row.reading) card.append(text('h3', 'Tes cours sont à lire dans la liste des séances.'), text('p', 'Les exercices se font sur la fiche papier. Ton professeur t’indique la séance du jour.'));
+                    else if (!row.next) card.append(text('h3', 'Tu as terminé les séances prévues dans ce parcours.'), text('p', 'Ton professeur t’indiquera la suite.'));
                     else {
                         card.append(text('h3', (row.next.numero || row.next.id) + ' — ' + (row.next.lesson?.titre || row.next.titre)));
                         if (!row.next.lesson) card.append(text('p', 'Cette séance est la suivante dans le parcours. Elle n’est pas encore disponible sur le site.'));

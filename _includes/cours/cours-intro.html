@@ -5,9 +5,9 @@
     {% case page.matiere %}{% when 'techno' %}{% assign matiere_label = 'Technologie' %}{% when 'tim' %}{% assign matiere_label = 'TIM' %}{% when 'maths' %}{% assign matiere_label = 'Mathématiques' %}{% endcase %}
     {% assign classe_label = page.classe %}{% assign classes_etablissement = site.data.classes[page.etablissement].classes %}{% for classe_item in classes_etablissement %}{% if classe_item.id == page.classe %}{% assign classe_label = classe_item.nom %}{% endif %}{% endfor %}
     {% assign mission_propre = false %}{% for bloc in include.cours.introduction %}{% if bloc.texte and bloc.texte contains 'Ta mission' %}{% assign mission_propre = true %}{% endif %}{% endfor %}
-    {% unless mission_propre %}<div class="course-title-strip"><span class="course-title-kicker">Ta mission du jour</span><span class="course-title-context">{{ matiere_label | escape }} · {{ classe_label | escape }} · {{ page.seance | upcase | escape }}</span></div>{% endunless %}
+    {% unless mission_propre %}<div class="course-title-strip"><span class="course-title-kicker">{% if include.cours.cours_seul %}Le cours{% else %}Ta mission du jour{% endif %}</span><span class="course-title-context">{{ matiere_label | escape }} · {{ classe_label | escape }} · {{ page.seance | upcase | escape }}</span></div>{% endunless %}
     <h1>{{ include.cours.titre | escape }}</h1>
-    {% if page.seance == 'S01' or page.seance == 'S02' or page.seance == 'S03' %}
+    {% if page.seance == 'S01' or page.seance == 'S02' or page.seance == 'S03' %}{% unless include.cours.cours_seul %}
     <aside class="course-learning-sequence" aria-label="Comment avancer dans le cours">
         <strong>Pour avancer</strong>
         <ol>
@@ -18,7 +18,7 @@
         </ol>
         <p>Tu peux garder le cours ouvert et utiliser les aides si tu bloques.</p>
     </aside>
-    {% endif %}
+    {% endunless %}{% endif %}
 
     {% assign themes_bo = include.cours.themes %}{% if themes_bo == nil and include.cours.theme %}{% assign themes_bo = include.cours.theme | split: '|||' %}{% endif %}
     {% if themes_bo.size > 0 %}
@@ -30,7 +30,7 @@
 
     {% if include.cours.problematique %}
     <section class="course-info-card cours-problematique">
-        <h2>Le problème à résoudre</h2>
+        <h2>{% if include.cours.cours_seul %}La question du cours{% else %}Le problème à résoudre{% endif %}</h2>
         <p>{{ include.cours.problematique | escape }}</p>
     </section>
     {% endif %}
@@ -74,5 +74,5 @@
     {% if include.cours.ressources %}<section><h2>Ressources du cours</h2>{% include cours/cours-blocs.html blocs=include.cours.ressources %}</section>{% endif %}
     {% if include.cours.reperes_officiels %}{% include cours/cours-ressources.html titre="Les attendus officiels" blocs=include.cours.reperes_officiels %}{% endif %}
     {% assign premiere_activite = include.cours.activites | first %}
-    {% if premiere_activite %}<nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#{{ premiere_activite.id | escape }}">J’ai compris l’objectif : commencer la première mission <span aria-hidden="true">→</span></a></nav>{% endif %}
+    {% if premiere_activite %}<nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#{{ premiere_activite.id | escape }}">{% if include.cours.cours_seul %}Commencer le cours{% else %}J’ai compris l’objectif : commencer la première mission{% endif %} <span aria-hidden="true">→</span></a></nav>{% endif %}
 </header>

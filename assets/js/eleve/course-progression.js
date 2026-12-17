@@ -6,7 +6,9 @@ export function nextLessons(progressions, profile, lessons) {
         const sequence = row.seances.map(item => ({ ...item, lesson: lessons.find(lesson => lesson.etablissement === row.etablissement &&
             lesson.matiere === row.matiere && lesson.classe === row.classe && lesson.seance === item.id) }));
         const classroomIndex = sequence.findIndex(item => item.id === row.derniere_seance_en_classe);
-        const next = sequence.slice(classroomIndex + 1).find(item => item.lesson?.state !== 'finished');
-        return { matiere: row.matiere, next: next || null, completed: sequence.filter(item => item.lesson?.state === 'finished').length, total: sequence.length };
+        // Séances « cours à lire » : rien à remettre sur le site, elles ne bloquent donc pas le parcours.
+        const next = sequence.slice(classroomIndex + 1).find(item => !['finished', 'reading'].includes(item.lesson?.state));
+        const reading = sequence.some(item => item.lesson?.state === 'reading');
+        return { matiere: row.matiere, next: next || null, reading, completed: sequence.filter(item => item.lesson?.state === 'finished').length, total: sequence.length };
     });
 }
