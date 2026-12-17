@@ -87,7 +87,7 @@ export function renderTeacherNotes(preview, summary, content, lesson) {
         const activity = activityOf(note.activite);
         const body = Object.fromEntries(Object.entries(note).filter(([key]) => key !== 'activite'));
         const guide = 'exemple_au_tableau' in body || 'corrige_mission' in body || 'calculs_de_tete' in body || 'exercices_entrainement' in body;
-        staged.push([activity, panel(guide ? ('exemple_au_tableau' in body ? 'Guide professeur — exemple au tableau, corrigé de la mission, exercices corrigés' : 'Guide professeur — corrigé détaillé') : 'Accompagnement — professeur', body, guide), 'heading']);
+        staged.push([activity, panel(guide ? ('exemple_au_tableau' in body && !('corrige_mission' in body) ? 'Guide professeur — exemple à faire au tableau' : 'exemple_au_tableau' in body ? 'Guide professeur — exemple au tableau, corrigé de la mission, exercices corrigés' : 'Guide professeur — corrigé détaillé') : 'Accompagnement — professeur', body, guide), 'heading']);
     }
     for (const note of content.correction || []) {
         if (!id(note.question)) throw new Error('invalid_question');

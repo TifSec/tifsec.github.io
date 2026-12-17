@@ -3,7 +3,7 @@ import { checkSession } from '../auth/auth-session.js';
 
 import { addPaperCorrection, loadCoursePreview } from './course-preview.js?v=20261217-traces';
 import { initCourseSteps } from '../cours/course-steps.js?v=20261029-prof-2';
-import { clearTeacherNotes, renderTeacherNotes } from './teacher-notes.js?v=20261029-prof-2';
+import { clearTeacherNotes, renderTeacherNotes } from './teacher-notes.js?v=20261217-cours';
 import { catalogueScopes, classLabel, initialCourseScope, lessonsInScope } from './course-selection.js?v=20261104-classes-1';
 
 export function initPrivateCourse() {
