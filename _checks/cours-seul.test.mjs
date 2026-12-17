@@ -22,3 +22,10 @@ test('maths Bac Pro 1 : page rendue sans zone de réponse ni copie à remettre',
         assert.match(html, /Sommaire du cours/, id); if (load(lire('_data/cours/maths/1re/' + id + '.yml')).sujet_reserve) assert.doesNotMatch(html, /course-paper-toggle|course-paper-sheet|Calculatrice interdite/, id); else assert.match(html, /id="course-paper-toggle"/, id); assert.match(html, /cours-encadre-exemple/, id);
     }
 });
+test('vue professeur : le sujet privé est ajouté avant son corrigé, et jamais en version élève', () => {
+    const vue = lire('assets/js/prof/private-course.js');
+    assert.equal((vue.match(/addPrivatePaper\(/g) || []).length, 1);
+    assert.ok(vue.indexOf('addPrivatePaper(preview') > vue.indexOf("if (privateMode)"));
+    assert.ok(vue.indexOf('addPrivatePaper(preview') < vue.indexOf('addPaperCorrection(preview'));
+    assert.match(lire('assets/js/prof/course-preview.js'), /actions\.setAttribute\('data-teacher-private', ''\)/);
+});
