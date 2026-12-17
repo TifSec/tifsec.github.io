@@ -1,0 +1,341 @@
+titre: 'Séance 44 : Simuler mille lancers avec le tableur'
+cours_seul: true
+themes:
+- EG4, 1-2 — Aborder la notion de probabilité à partir d’expérimentations
+problematique: Comment faire mille lancers sans lancer un seul dé ?
+competences_bo:
+- EG4, 1-2 — Aborder la notion de probabilité à partir d’expérimentations
+objectifs:
+    connaissances:
+    - Une simulation remplace l’expérience par des nombres tirés au hasard par l’ordinateur.
+    - ALEA() et ALEA.ENTRE.BORNES sont les fonctions de hasard du tableur.
+    competences:
+    - Écrire une formule qui simule un dé ou une pièce.
+    - Compter les succès avec NB.SI.
+    - Lire et interpréter une simulation.
+pourquoi:
+- 'Aujourd’hui, trois notions : simuler un tirage, compter les succès, interpréter les résultats.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Simuler un tirage
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Le tableur peut tirer un nombre au hasard.
+    -   type: paragraphe
+        texte: 'On choisit les bornes pour imiter l’expérience : 1 à 6 pour un dé.'
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - =ALEA.ENTRE.BORNES(a;b) donne un entier au hasard entre a et b, compris.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Choisis un nombre pour chaque issue.
+        - Écris la formule dans la première cellule.
+        - Recopie-la vers le bas autant de fois que nécessaire.
+        - Pour un nouveau tirage, appuie sur F9.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi les bornes sont importantes
+    -   type: liste
+        elements:
+        - 'ALEA.ENTRE.BORNES(0;6) donne 7 résultats possibles, dont 0 : ce n’est plus un dé.'
+    -   type: paragraphe
+        texte: 2. Pour un événement à 30 %
+    -   type: liste
+        elements:
+        - On tire un entier de 1 à 100. S’il est inférieur ou égal à 30, c’est un succès.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Comment simuler le tirage d’un cheval parmi 24 numéros ?
+        elements:
+        - Les numéros vont de 1 à 24.
+        - 'Formule : =ALEA.ENTRE.BORNES(1;24).'
+        - Chaque cheval a 1 chance sur 24.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Le point-virgule sépare les deux bornes.
+        - 'La cellule change à chaque modification de la feuille : c’est normal.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Oublier le signe = : le tableur affiche le texte de la formule.'
+-   id: a02
+    titre: Partie 2 — Compter les succès
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Après 1 000 tirages, on ne compte pas à la main.
+    -   type: paragraphe
+        texte: La fonction NB.SI compte les cellules qui vérifient une condition.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - '=NB.SI(plage;valeur) compte. Fréquence : =NB.SI(plage;valeur)/nombre d’essais.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Repère la plage des résultats, par exemple A1:A1000.
+        - Écris =NB.SI(A1:A1000;6) pour compter les 6.
+        - Divise par 1 000 pour avoir la fréquence.
+        - Compare avec la probabilité.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi ajouter une condition entre guillemets
+    -   type: liste
+        elements:
+        - Pour compter « inférieur ou égal à 15 », on écrit =NB.SI(A1:A1000;"<=15").
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: En B1:B500, on a simulé 500 pièces (1 = pile). =NB.SI(B1:B500;1) affiche 241. Calcule la fréquence.
+        elements:
+        - 241 ÷ 500 = 0,482.
+        - 'Écart avec 0,5 : 0,018.'
+        - 'Formule directe : =NB.SI(B1:B500;1)/500.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Vérifie que la plage contient bien toutes les lignes.
+        - La somme des effectifs de toutes les valeurs doit donner le nombre d’essais.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Diviser par le nombre de succès.
+-   id: a03
+    titre: Partie 3 — Interpréter une simulation
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: La simulation donne une fréquence, pas une preuve.
+    -   type: paragraphe
+        texte: On l’utilise quand le calcul est difficile.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Grande simulation : fréquence ≈ probabilité. On répond avec « environ ».'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Regarde la taille de la simulation.
+        - Calcule la fréquence.
+        - Compare avec la probabilité si on la connaît.
+        - Sinon, utilise la fréquence comme estimation.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi refaire la simulation
+    -   type: liste
+        elements:
+        - Si plusieurs simulations donnent presque le même résultat, l’estimation est solide.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 'Un jeu : on gagne si deux dés donnent le même nombre. Sur 3 000 parties simulées, on gagne 507 fois. Estime la probabilité.'
+        elements:
+        - 507 ÷ 3 000 = 0,169.
+        - 'Par le calcul : 6 doubles sur 36 cases, soit 6/36 ≈ 0,167.'
+        - La simulation confirme le calcul.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Donne la taille de la simulation avec le résultat.
+        - 'Petit écart sur un grand nombre : tout va bien.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Écrire « la probabilité est 0,169 » : c’est une estimation.'
+retenir:
+- =ALEA.ENTRE.BORNES(1;6) donne un entier au hasard de 1 à 6.
+- =ALEA() donne un nombre au hasard entre 0 et 1.
+- =NB.SI(A1:A1000;6) compte les 6.
+- Plus la simulation est longue, plus la fréquence est proche de la probabilité.
+sources:
+-   type: lien
+    titre: ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Simuler mille lancers avec le tableur
+    introduction: 'Trois notions : simuler un tirage, compter les succès, interpréter les résultats. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Simuler un tirage
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Le tableur peut tirer un nombre au hasard.
+        -   type: paragraphe
+            texte: 'On choisit les bornes pour imiter l’expérience : 1 à 6 pour un dé.'
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: =ALEA.ENTRE.BORNES(a;b) donne un entier au hasard entre a et b, compris.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Choisis un nombre pour chaque issue.
+            - Écris la formule dans la première cellule.
+            - Recopie-la vers le bas autant de fois que nécessaire.
+            - Pour un nouveau tirage, appuie sur F9.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi les bornes sont importantes
+        -   type: liste
+            elements:
+            - 'ALEA.ENTRE.BORNES(0;6) donne 7 résultats possibles, dont 0 : ce n’est plus un dé.'
+        -   type: paragraphe
+            texte: 2. Pour un événement à 30 %
+        -   type: liste
+            elements:
+            - On tire un entier de 1 à 100. S’il est inférieur ou égal à 30, c’est un succès.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Écris la formule qui simule un dé à 8 faces.
+        - Écris la formule qui tire un entier de 10 à 20.
+        - Combien de résultats différents peut donner =ALEA.ENTRE.BORNES(10;20) ?
+        - 'On veut simuler un succès qui a 15 % de chances, avec =ALEA.ENTRE.BORNES(1;100). Quand compte-t-on un succès ? Choix : Si le nombre est 15 / Si le nombre est inférieur ou égal à 15 / Si le nombre est supérieur à 15.'
+        - 'Deux élèves font la même simulation. Ont-ils les mêmes résultats ? Choix : Oui, toujours / Non, en général.'
+    -   titre: II. Compter les succès
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Après 1 000 tirages, on ne compte pas à la main.
+        -   type: paragraphe
+            texte: La fonction NB.SI compte les cellules qui vérifient une condition.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: '=NB.SI(plage;valeur) compte. Fréquence : =NB.SI(plage;valeur)/nombre d’essais.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Repère la plage des résultats, par exemple A1:A1000.
+            - Écris =NB.SI(A1:A1000;6) pour compter les 6.
+            - Divise par 1 000 pour avoir la fréquence.
+            - Compare avec la probabilité.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi ajouter une condition entre guillemets
+        -   type: liste
+            elements:
+            - Pour compter « inférieur ou égal à 15 », on écrit =NB.SI(A1:A1000;"<=15").
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Les tirages sont en C2:C301. Écris la formule qui compte les 4.
+        - Combien de tirages y a-t-il dans C2:C301 ? (en tirages)
+        -   enonce: Simulation de 1 200 lancers d’un dé. Complète les fréquences. Arrondis au millième.
+            colonnes:
+            - Face
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            - '5'
+            - '6'
+            lignes:
+            -   - Effectif
+                - '192'
+                - '208'
+                - '197'
+                - '211'
+                - '189'
+                - '203'
+            -   - Fréquence
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        - 'Vérifie : quelle est la somme des effectifs ? (en lancers)'
+        -   enonce: Trace le diagramme en barres des effectifs.
+            figure: /assets/images/graphiques/maths-2de-s44-barres.svg
+            alternative: 'Repère vierge : faces 1 à 6, effectifs de 0 à 250.'
+    -   titre: III. Interpréter une simulation
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: La simulation donne une fréquence, pas une preuve.
+        -   type: paragraphe
+            texte: On l’utilise quand le calcul est difficile.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Grande simulation : fréquence ≈ probabilité. On répond avec « environ ».'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Regarde la taille de la simulation.
+            - Calcule la fréquence.
+            - Compare avec la probabilité si on la connaît.
+            - Sinon, utilise la fréquence comme estimation.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi refaire la simulation
+        -   type: liste
+            elements:
+            - Si plusieurs simulations donnent presque le même résultat, l’estimation est solide.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Sur 5 000 simulations d’un parcours, le cheval fait un sans-faute 1 150 fois. Estime la probabilité.
+        - 'Quelle simulation donne la meilleure estimation ? Choix : 20 essais / 200 essais / 20 000 essais.'
+        - Un dé simulé donne 0 % de 6 sur 8 lancers. Que conclus-tu ?
+        - Décris les étapes pour estimer la probabilité d’obtenir une somme de 10 avec deux dés.
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - Calcule la probabilité exacte d’obtenir une somme de 10 avec deux dés. Arrondis au millième.
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - =ALEA.ENTRE.BORNES(1;6) donne un entier au hasard de 1 à 6.
+            - =ALEA() donne un nombre au hasard entre 0 et 1.
+            - =NB.SI(A1:A1000;6) compte les 6.
+            - Plus la simulation est longue, plus la fréquence est proche de la probabilité.
