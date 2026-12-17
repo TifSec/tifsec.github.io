@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S11" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — L’intervalle x̄ ± σ</a></li><li><a href="#a02">Partie 2 — L’intervalle x̄ ± 2σ</a></li><li><a href="#a03">Partie 3 — Une valeur exceptionnelle ?</a></li><li><a href="#a05">Partie 4 — Géométrie : le volume d’un pavé droit</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S11</span></div>
+    <h1>Séance 11 : Moyenne et écart-type : les intervalles</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment utiliser la moyenne et l’écart-type pour savoir où se trouvent la plupart des valeurs, et repérer une valeur exceptionnelle ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>[x̄ − σ ; x̄ + σ] contient environ 68 % des valeurs ; [x̄ − 2σ ; x̄ + 2σ] environ 95 %.</li>
+            
+            <li>Valable pour une série « en cloche » (symétrique, avec beaucoup de valeurs au centre).</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Calculer les bornes des intervalles x̄ ± σ et x̄ ± 2σ.</li>
+            
+            <li>Estimer un nombre de valeurs dans un intervalle.</li>
+            
+            <li>Dire si une valeur est exceptionnelle.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : l’intervalle x̄ ± σ, l’intervalle x̄ ± 2σ, la valeur exceptionnelle.</p><p>En plus : géométrie, le volume d’un pavé droit.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 11</span> — Moyenne et écart-type : les intervalles</h2><p>Trois notions : x̄ ± σ, x̄ ± 2σ, valeur exceptionnelle. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. L’intervalle x̄ ± σ</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Pour beaucoup de mesures (tailles, poids), les valeurs se répartissent « en cloche » : beaucoup au centre, peu aux extrémités.</p>
+    
+
+<p>Dans ce cas, environ 68 % des valeurs sont à moins d’un écart-type de la moyenne.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Intervalle [x̄ − σ ; x̄ + σ] : environ 68 % des valeurs.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule x̄ − σ (borne basse).</li><li>Calcule x̄ + σ (borne haute).</li><li>Écris l’intervalle [borne basse ; borne haute].</li><li>Nombre de valeurs attendues ≈ 68 % de l’effectif.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « à moins d’un écart-type »</p>
+    
+
+<ul><li>σ est l’écart typique à la moyenne.</li><li>La plupart des valeurs sont donc à moins de σ de la moyenne, de chaque côté.</li></ul>
+    
+
+<p>2. Pourquoi 68 %</p>
+    
+
+<ul><li>C’est une propriété des séries en cloche, observée sur des milliers de mesures.</li><li>Environ 2 valeurs sur 3 sont dans cet intervalle.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Poids de 200 chevaux de selle : x̄ = 520 kg, σ = 30 kg (série en cloche).</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Borne basse de x̄ ± σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Borne haute de x̄ ± σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Environ combien de chevaux pèsent entre 490 et 550 kg ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Tailles : x̄ = 158 cm, σ = 4 cm. Borne basse de x̄ ± σ ? (en cm)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Borne haute ? (en cm)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — x̄ = 12,5 kg de foin par jour, σ = 1,5 kg. Borne basse ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Sur 50 chevaux, environ combien ont une consommation dans x̄ ± σ ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. L’intervalle x̄ ± 2σ</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>En élargissant à deux écarts-types de chaque côté, on attrape presque toutes les valeurs.</p>
+    
+
+<p>Environ 95 % des valeurs d’une série en cloche sont dans [x̄ − 2σ ; x̄ + 2σ].</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Intervalle [x̄ − 2σ ; x̄ + 2σ] : environ 95 % des valeurs.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule 2σ.</li><li>Calcule x̄ − 2σ et x̄ + 2σ.</li><li>Écris l’intervalle.</li><li>Hors de cet intervalle : environ 5 % des valeurs (2,5 % de chaque côté).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 2σ attrape presque tout</p>
+    
+
+<ul><li>Dans une cloche, les valeurs se raréfient très vite en s’éloignant du centre.</li><li>À deux écarts-types, il n’en reste presque plus.</li></ul>
+    
+
+<p>2. Pourquoi 2,5 % de chaque côté</p>
+    
+
+<ul><li>Il reste 5 % hors de l’intervalle.</li><li>La cloche est symétrique : la moitié en dessous, la moitié au-dessus.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Même série : x̄ = 520 kg, σ = 30 kg, 200 chevaux.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Que vaut 2σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Borne basse de x̄ ± 2σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Borne haute de x̄ ± 2σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Environ combien de chevaux entre 460 et 580 kg ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Environ combien de chevaux pèsent plus de 580 kg ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Tailles : x̄ = 158 cm, σ = 4 cm. Borne haute de x̄ ± 2σ ? (en cm)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>x̄ = 12,5 kg, σ = 1,5 kg. Borne basse de x̄ ± 2σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Une valeur exceptionnelle ?</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Une valeur en dehors de [x̄ − 2σ ; x̄ + 2σ] est rare : moins de 5 % des cas.</p>
+    
+
+<p>On dit qu’elle est exceptionnelle. Cela ne veut pas dire qu’elle est fausse, mais qu’elle mérite une vérification.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Hors de [x̄ − 2σ ; x̄ + 2σ] : valeur exceptionnelle (pour une série en cloche).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule l’intervalle x̄ ± 2σ.</li><li>Regarde si la valeur est dedans ou dehors.</li><li>Dehors : exceptionnelle. Dedans : normale.</li><li>Vérifie que la série est bien en cloche.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 5 %</p>
+    
+
+<ul><li>Si 95 % des valeurs sont dedans, tomber dehors arrive moins d’une fois sur 20.</li></ul>
+    
+
+<p>2. Pourquoi vérifier la forme</p>
+    
+
+<ul><li>Pour une série très dissymétrique, les pourcentages 68 % et 95 % ne sont plus vrais.</li><li>On ne peut alors pas conclure de la même façon.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Poids : x̄ = 520 kg, σ = 30 kg.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Un cheval de 600 kg est-il exceptionnel ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval de 470 kg est-il exceptionnel ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval de 455 kg est-il exceptionnel ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Tailles : x̄ = 158 cm, σ = 4 cm. Un cheval de 165 cm est-il exceptionnel ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — On peut appliquer la règle des 95 % à… Choix : une série en cloche / n’importe quelle série.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>À partir de quel poids (au-dessus de la moyenne) un cheval est-il exceptionnel ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Géométrie : le volume d’un pavé droit</h3>
+            
+<p>Volume d’un pavé droit = longueur × largeur × hauteur. 1 m³ = 1 000 L.</p>
+    
+
+<p>Un abreuvoir rectangulaire (dimensions intérieures) :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s11-abreuvoir.svg" alt="Pavé droit : longueur 2 m, largeur 0,6 m, hauteur 0,5 m." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-calcul"><span>Quel est le volume de cet abreuvoir ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> m³</span></li><li class="course-paper-calcul"><span>Combien de litres d’eau contient-il quand il est plein ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> L</span></li><li class="course-paper-calcul"><span>Un seau contient 12 L. Combien de seaux faut-il pour remplir l’abreuvoir ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> seaux</span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>x̄ = 45 kg, σ = 5 kg : borne basse de x̄ ± σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>x̄ = 45 kg, σ = 5 kg : borne haute de x̄ ± 2σ ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Sur 300 poulains, environ combien dans x̄ ± 2σ ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>x̄ = 45 kg, σ = 5 kg : un poulain de 57 kg est-il exceptionnel ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>x̄ ± σ : environ 68 % des valeurs (série en cloche).</li><li>x̄ ± 2σ : environ 95 % des valeurs.</li><li>Une valeur hors de [x̄ − 2σ ; x̄ + 2σ] est exceptionnelle (moins de 5 % des cas).</li><li>Seulement pour une série en cloche.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — L’intervalle x̄ ± σ</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Pour beaucoup de mesures (tailles, poids), les valeurs se répartissent « en cloche » : beaucoup au centre, peu aux extrémités.</p>
+    
+
+<p>Dans ce cas, environ 68 % des valeurs sont à moins d’un écart-type de la moyenne.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Intervalle [x̄ − σ ; x̄ + σ] : environ 68 % des valeurs.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule x̄ − σ (borne basse).</li><li>Calcule x̄ + σ (borne haute).</li><li>Écris l’intervalle [borne basse ; borne haute].</li><li>Nombre de valeurs attendues ≈ 68 % de l’effectif.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « à moins d’un écart-type »</p>
+    
+
+<ul><li>σ est l’écart typique à la moyenne.</li><li>La plupart des valeurs sont donc à moins de σ de la moyenne, de chaque côté.</li></ul>
+    
+
+<p>2. Pourquoi 68 %</p>
+    
+
+<ul><li>C’est une propriété des séries en cloche, observée sur des milliers de mesures.</li><li>Environ 2 valeurs sur 3 sont dans cet intervalle.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>120 chevaux boivent en moyenne 24 L d’eau par jour, avec σ = 5 L (série en cloche, données fictives).</p><ul><li>Bornes : 24 − 5 = 19 et 24 + 5 = 29.</li><li>Environ 68 % des chevaux boivent entre 19 et 29 L.</li><li>120 × 0,68 = 81,6 : environ 82 chevaux.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Retiens « environ deux sur trois » pour 68 %.</li><li>Dessine une petite cloche et écris x̄ au milieu, x̄ − σ à gauche, x̄ + σ à droite.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire une valeur exacte : 68 % est une estimation, on dit « environ ».</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — L’intervalle x̄ ± 2σ</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>En élargissant à deux écarts-types de chaque côté, on attrape presque toutes les valeurs.</p>
+    
+
+<p>Environ 95 % des valeurs d’une série en cloche sont dans [x̄ − 2σ ; x̄ + 2σ].</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Intervalle [x̄ − 2σ ; x̄ + 2σ] : environ 95 % des valeurs.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule 2σ.</li><li>Calcule x̄ − 2σ et x̄ + 2σ.</li><li>Écris l’intervalle.</li><li>Hors de cet intervalle : environ 5 % des valeurs (2,5 % de chaque côté).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 2σ attrape presque tout</p>
+    
+
+<ul><li>Dans une cloche, les valeurs se raréfient très vite en s’éloignant du centre.</li><li>À deux écarts-types, il n’en reste presque plus.</li></ul>
+    
+
+<p>2. Pourquoi 2,5 % de chaque côté</p>
+    
+
+<ul><li>Il reste 5 % hors de l’intervalle.</li><li>La cloche est symétrique : la moitié en dessous, la moitié au-dessus.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Mêmes chevaux : x̄ = 24 L, σ = 5 L.</p><ul><li>2σ = 10 ; bornes : 24 − 10 = 14 et 24 + 10 = 34.</li><li>Environ 95 % des chevaux boivent entre 14 et 34 L : 120 × 0,95 = 114 chevaux.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Calcule 2σ à part avant d’ajouter et de retirer.</li><li>Retiens « 19 sur 20 » pour 95 %.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Ajouter seulement σ, ou multiplier la moyenne par 2.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Une valeur exceptionnelle ?</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Une valeur en dehors de [x̄ − 2σ ; x̄ + 2σ] est rare : moins de 5 % des cas.</p>
+    
+
+<p>On dit qu’elle est exceptionnelle. Cela ne veut pas dire qu’elle est fausse, mais qu’elle mérite une vérification.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Hors de [x̄ − 2σ ; x̄ + 2σ] : valeur exceptionnelle (pour une série en cloche).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule l’intervalle x̄ ± 2σ.</li><li>Regarde si la valeur est dedans ou dehors.</li><li>Dehors : exceptionnelle. Dedans : normale.</li><li>Vérifie que la série est bien en cloche.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 5 %</p>
+    
+
+<ul><li>Si 95 % des valeurs sont dedans, tomber dehors arrive moins d’une fois sur 20.</li></ul>
+    
+
+<p>2. Pourquoi vérifier la forme</p>
+    
+
+<ul><li>Pour une série très dissymétrique, les pourcentages 68 % et 95 % ne sont plus vrais.</li><li>On ne peut alors pas conclure de la même façon.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un cheval boit 36 L, un autre 15 L. Sont-ils exceptionnels ?</p><ul><li>Intervalle x̄ ± 2σ : de 14 à 34 L.</li><li>36 est en dehors : valeur exceptionnelle. On vérifie la mesure et l’état du cheval.</li><li>15 est dans l’intervalle : c’est peu, mais pas exceptionnel.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Écris l’intervalle d’abord, compare ensuite.</li><li>Exceptionnel ne veut pas dire faux : cela veut dire « à vérifier ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Décider à l’œil, sans calculer l’intervalle.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Géométrie : le volume d’un pavé droit</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le volume mesure la place occupée. La contenance dit combien de litres on peut verser.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Volume d’un pavé droit = longueur × largeur × hauteur. 1 m³ = 1 000 L.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Mets les trois dimensions en mètres.</li><li>Multiplie-les : tu obtiens des m³.</li><li>Multiplie par 1 000 pour avoir des litres.</li></ol>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-cours-pave.svg" alt="Pavé droit de longueur L, largeur l et hauteur h." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Une caisse de 1,1 m × 0,8 m × 0,6 m.</p><ul><li>Volume : 1,1 × 0,8 × 0,6 = 0,528 m³.</li><li>Contenance : 0,528 × 1 000 = 528 L.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Multiplie d’abord les deux nombres les plus faciles.</li><li>1 L, c’est un cube de 10 cm de côté.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Mélanger les unités : 60 cm doit d’abord devenir 0,6 m.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>x̄ ± σ : environ 68 % des valeurs (série en cloche).</li><li>x̄ ± 2σ : environ 95 % des valeurs.</li><li>Une valeur hors de [x̄ − 2σ ; x̄ + 2σ] est exceptionnelle (moins de 5 % des cas).</li><li>Seulement pour une série en cloche.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a05">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

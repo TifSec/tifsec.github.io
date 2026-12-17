@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S40" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Un coût minimal</a></li><li><a href="#a02">Partie 2 — La clôture la plus courte</a></li><li><a href="#a03">Partie 3 — Le plus grand volume</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S40</span></div>
+    <h1>Séance 40 : Le coût le plus faible</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment la dérivée aide-t-elle à trouver le meilleur choix ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Un extremum est un maximum ou un minimum.</li>
+            
+            <li>On le trouve là où la dérivée s’annule en changeant de signe.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Trouver un coût minimal.</li>
+            
+            <li>Optimiser une longueur de clôture.</li>
+            
+            <li>Optimiser un volume.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : un coût minimal, une longueur minimale, un volume maximal.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 40</span> — Le coût le plus faible</h2><p>Trois notions : un coût minimal, une longueur minimale, un volume maximal. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Un coût minimal</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Certains coûts baissent d’abord, puis augmentent : il y a un meilleur choix au milieu.</p>
+    
+
+<p>Au minimum, la courbe est à plat : la dérivée vaut 0.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>C′(x) = 0 et C′ passe de − à + : le coût est minimal.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Dérive la fonction coût.</li><li>Résous C′(x) = 0.</li><li>Vérifie le signe avant et après.</li><li>Calcule le coût minimal avec C(x).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un coût peut remonter</p>
+    
+
+<ul><li>Avec peu de chevaux, les frais fixes sont partagés en peu de parts.</li><li>Avec trop de chevaux, il faut du personnel et du matériel en plus.</li></ul>
+    
+
+<p>2. Pourquoi vérifier le signe</p>
+    
+
+<ul><li>Une dérivée nulle peut aussi annoncer un maximum.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Le coût mensuel d’entretien par cheval, dans une écurie de x chevaux, est C(x) = 0,5x² − 20x + 300 euros, pour x entre 0 et 40 (données fictives).</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Calcule C′(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour combien de chevaux le coût est-il le plus faible ? (en chevaux)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quel est ce coût minimal ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-tableau"><span>Complète le tableau de valeurs.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">x</th><th scope="col">0</th><th scope="col">5</th><th scope="col">10</th><th scope="col">15</th><th scope="col">20</th><th scope="col">25</th><th scope="col">30</th><th scope="col">35</th><th scope="col">40</th></tr></thead><tbody><tr><td>C(x) (€)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></li><li class="course-paper-trace"><span>Trace la courbe et sa tangente au minimum. 1 petit carreau = 1 cheval en bas et 10 € à gauche.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s40-tracer-cout.svg" alt="Repère vierge : nombre de chevaux de 0 à 40, coût de 0 à 350 €."></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. La clôture la plus courte</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>On veut une surface fixée avec le moins de clôture possible.</p>
+    
+
+<p>La longueur contient un terme en 1/x : on utilise sa dérivée, −1/x².</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Aire fixée : longueur = aire ÷ x. On écrit la clôture en fonction de x, puis on dérive.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la longueur : aire ÷ x.</li><li>Écris la clôture totale en fonction de x.</li><li>Dérive : le terme k × 1/x donne −k/x².</li><li>Résous P′(x) = 0, garde la solution positive.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi diviser par x</p>
+    
+
+<ul><li>Aire = largeur × longueur, donc longueur = aire ÷ largeur.</li></ul>
+    
+
+<p>2. Pourquoi x² apparaît</p>
+    
+
+<ul><li>Exemple : 2 − 72/x² = 0 veut dire 72/x² = 2, donc x² = 72 ÷ 2 = 36. On cherche le nombre dont le carré est 36 : c’est 6.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Un paddock doit avoir une aire de 900 m². Si sa largeur est 20 m, quelle est sa longueur ? (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle longueur de clôture faut-il alors ? (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La largeur est x. Écris la longueur, puis la clôture P(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule P′(x), puis résous P′(x) = 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Conclus : quelles dimensions, quelle longueur de clôture ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Le plus grand volume</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>On fabrique un bac en découpant un carré de côté x à chaque coin d’une tôle, puis en repliant les bords.</p>
+    
+
+<p>Le volume est une fonction de degré 3 : il a un maximum.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Volume = hauteur × côté du fond au carré. Tôle de côté c : V(x) = x(c − 2x)².</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris le côté du fond : c − 2x.</li><li>Écris le volume, puis utilise la dérivée factorisée.</li><li>Garde la racine possible : x doit être plus petit que la moitié de la tôle.</li><li>Calcule le volume et convertis : 1 000 cm³ = 1 L.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un maximum</p>
+    
+
+<ul><li>x très petit : le bac est large mais sans hauteur. x très grand : il est haut mais sans fond. Le mieux est entre les deux.</li></ul>
+    
+
+<p>2. Pourquoi une racine est impossible</p>
+    
+
+<ul><li>Si x vaut la moitié de la tôle, il ne reste plus de fond : le volume est nul.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>On veut fabriquer une mangeoire dans une tôle carrée de 60 cm de côté.</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s40-tole.svg" alt="Tôle carrée de 60 cm ; un carré de côté x est découpé à chaque coin." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Si x = 5 cm, quel est le côté du fond ? (en cm)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quel est alors le volume ? (en cm³)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écris V(x). Entre quelles valeurs x peut-il aller ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>On donne V′(x) = 12(x − 10)(x − 30). Quelle découpe faut-il choisir ? Justifie.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule le volume maximal en litres. (en L)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Un coût suit C(x) = 3x² − 54x + 500. Trouve le coût minimal.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Même plan à chaque fois : dériver, résoudre f′(x) = 0, vérifier le signe, calculer la valeur.</li><li>Signe − puis + : minimum. Signe + puis − : maximum.</li><li>On garde seulement les x possibles dans la situation.</li><li>On répond par une phrase : le choix à faire, et le résultat obtenu.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Un coût minimal</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Certains coûts baissent d’abord, puis augmentent : il y a un meilleur choix au milieu.</p>
+    
+
+<p>Au minimum, la courbe est à plat : la dérivée vaut 0.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>C′(x) = 0 et C′ passe de − à + : le coût est minimal.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Dérive la fonction coût.</li><li>Résous C′(x) = 0.</li><li>Vérifie le signe avant et après.</li><li>Calcule le coût minimal avec C(x).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un coût peut remonter</p>
+    
+
+<ul><li>Avec peu de chevaux, les frais fixes sont partagés en peu de parts.</li><li>Avec trop de chevaux, il faut du personnel et du matériel en plus.</li></ul>
+    
+
+<p>2. Pourquoi vérifier le signe</p>
+    
+
+<ul><li>Une dérivée nulle peut aussi annoncer un maximum.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Coût d’entretien par hectare : C(x) = 2x² − 48x + 400, pour x hectares.</p><ul><li>C′(x) = 4x − 48, nul pour x = 48 ÷ 4 = 12.</li><li>C′(10) = −8 et C′(14) = 8 : de − à +, c’est un minimum.</li><li>C(12) = 2 × 144 − 48 × 12 + 400 = 288 − 576 + 400 = 112 €.</li><li>L’entretien coûte le moins cher, 112 € par hectare, pour 12 hectares.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Écris les deux réponses : « pour x = … » et « le coût est de … ».</li><li>Compare avec un autre x pour te convaincre : C(10) = 120.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Donner C′(12) = 0 comme coût minimal. 0 est la pente, pas le coût.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — La clôture la plus courte</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>On veut une surface fixée avec le moins de clôture possible.</p>
+    
+
+<p>La longueur contient un terme en 1/x : on utilise sa dérivée, −1/x².</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Aire fixée : longueur = aire ÷ x. On écrit la clôture en fonction de x, puis on dérive.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la longueur : aire ÷ x.</li><li>Écris la clôture totale en fonction de x.</li><li>Dérive : le terme k × 1/x donne −k/x².</li><li>Résous P′(x) = 0, garde la solution positive.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi diviser par x</p>
+    
+
+<ul><li>Aire = largeur × longueur, donc longueur = aire ÷ largeur.</li></ul>
+    
+
+<p>2. Pourquoi x² apparaît</p>
+    
+
+<ul><li>Exemple : 2 − 72/x² = 0 veut dire 72/x² = 2, donc x² = 72 ÷ 2 = 36. On cherche le nombre dont le carré est 36 : c’est 6.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un enclos rectangulaire de 400 m².</p><ul><li>Longueur : 400/x. Clôture : P(x) = 2x + 800/x.</li><li>P′(x) = 2 − 800/x². P′(x) = 0 : x² = 800 ÷ 2 = 400, donc x = 20 m.</li><li>Longueur : 400 ÷ 20 = 20 m. Clôture : 2 × 20 + 800 ÷ 20 = 40 + 40 = 80 m.</li><li>L’enclos le plus économique est un carré de 20 m de côté.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Contrôle avec une autre forme : 10 m sur 40 m demande 100 m de clôture.</li><li>Retiens : à aire égale, le carré a le plus petit tour.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Garder la solution x = −20 : une longueur est positive.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Le plus grand volume</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>On fabrique un bac en découpant un carré de côté x à chaque coin d’une tôle, puis en repliant les bords.</p>
+    
+
+<p>Le volume est une fonction de degré 3 : il a un maximum.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Volume = hauteur × côté du fond au carré. Tôle de côté c : V(x) = x(c − 2x)².</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris le côté du fond : c − 2x.</li><li>Écris le volume, puis utilise la dérivée factorisée.</li><li>Garde la racine possible : x doit être plus petit que la moitié de la tôle.</li><li>Calcule le volume et convertis : 1 000 cm³ = 1 L.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un maximum</p>
+    
+
+<ul><li>x très petit : le bac est large mais sans hauteur. x très grand : il est haut mais sans fond. Le mieux est entre les deux.</li></ul>
+    
+
+<p>2. Pourquoi une racine est impossible</p>
+    
+
+<ul><li>Si x vaut la moitié de la tôle, il ne reste plus de fond : le volume est nul.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s40-cours-tole.svg" alt="Tôle carrée de 30 cm ; un carré de côté x est découpé à chaque coin." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Tôle carrée de 30 cm.</p><ul><li>V(x) = x(30 − 2x)², avec x entre 0 et 15.</li><li>On donne V′(x) = 12(x − 5)(x − 15). 15 est impossible, il reste x = 5.</li><li>V(5) = 5 × (30 − 10)² = 5 × 400 = 2 000 cm³, soit 2 L.</li><li>Vérification : V(4) = 4 × 22² = 1 936 et V(6) = 6 × 18² = 1 944, c’est moins.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Découpe une feuille de papier pour voir le bac.</li><li>Compare toujours avec une valeur avant et une valeur après.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Oublier le carré sur le fond : le fond est un carré, son aire est côté × côté.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Même plan à chaque fois : dériver, résoudre f′(x) = 0, vérifier le signe, calculer la valeur.</li><li>Signe − puis + : minimum. Signe + puis − : maximum.</li><li>On garde seulement les x possibles dans la situation.</li><li>On répond par une phrase : le choix à faire, et le résultat obtenu.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

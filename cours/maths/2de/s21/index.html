@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="2de" data-seance="S21" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Croissante ou décroissante ?</a></li><li><a href="#a02">Partie 2 — Maximum et minimum</a></li><li><a href="#a03">Partie 3 — Le tableau de variations</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · 2de Pro · S21</span></div>
+    <h1>Séance 21 : Croissance, maximum, minimum : décrire une courbe</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>EG4, 1-3 — S’approprier des notions de base sur les fonctions</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment décrire avec précision une courbe qui monte et qui descend ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>EG4, 1-3 — S’approprier des notions de base sur les fonctions</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Une fonction est croissante quand sa courbe monte, décroissante quand elle descend.</li>
+            
+            <li>Le tableau de variations résume une courbe avec des flèches.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Donner les intervalles où une fonction est croissante ou décroissante.</li>
+            
+            <li>Lire un maximum et un minimum.</li>
+            
+            <li>Remplir un tableau de variations et tracer une courbe possible.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : les variations, le maximum et le minimum, le tableau de variations.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — 2de Pro</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 21</span> — Croissance, maximum, minimum : décrire une courbe</h2><p>Trois notions : les variations, le maximum et le minimum, le tableau de variations. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Croissante ou décroissante ?</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>On lit une courbe de gauche à droite, comme une phrase.</p>
+    
+
+<p>Elle monte : la fonction est croissante. Elle descend : la fonction est décroissante.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Les variations se donnent sur des intervalles de x : « croissante sur [a ; b] ».</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pars du bord gauche de la courbe.</li><li>Repère chaque endroit où la courbe change de sens.</li><li>Note la valeur de x à cet endroit.</li><li>Écris une phrase pour chaque morceau.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi l’axe horizontal</p>
+    
+
+<ul><li>On veut savoir quand la fonction monte : le « quand » se lit sur x.</li></ul>
+    
+
+<p>2. Ce que veut dire [2 ; 5]</p>
+    
+
+<ul><li>Ce sont tous les nombres de 2 à 5, avec 2 et 5 compris.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Température d’une journée de février, relevée au pré :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s21-journee.svg" alt="Courbe de la température de 0 h à 24 h (données fictives)." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Entre 3 h et 15 h, la température… Choix : augmente / diminue / ne change pas.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Sur quel intervalle de la journée la fonction est-elle croissante ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Sur quels intervalles est-elle décroissante ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle est la température à 12 h ? (en °C)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>De combien la température monte-t-elle entre 3 h et 15 h ? (en °C)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une fonction décroissante sur [2 ; 7] : on compare f(2) et f(7). Choix : f(2) est plus petit / f(2) est plus grand / on ne peut pas savoir.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Maximum et minimum</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le maximum est la plus grande valeur de la fonction : le point le plus haut de la courbe.</p>
+    
+
+<p>Le minimum est la plus petite valeur : le point le plus bas.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>On dit : « le maximum est … (axe vertical), atteint pour x = … (axe horizontal) ».</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche le point le plus haut de la courbe.</li><li>Va à gauche : tu lis le maximum.</li><li>Va en bas : tu lis où il est atteint.</li><li>Fais pareil avec le point le plus bas.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux nombres</p>
+    
+
+<ul><li>Savoir qu’il a fait 30 °C est utile ; savoir à quelle heure l’est aussi.</li></ul>
+    
+
+<p>2. Attention aux bords</p>
+    
+
+<ul><li>Le point le plus bas peut être au début ou à la fin de la courbe.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Sur la courbe de température, quel est le maximum ? (en °C)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>À quelle heure est-il atteint ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quel est le minimum ? (en °C)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>À quelle heure est-il atteint ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Le poids d’un cheval est noté chaque mois : 520, 512, 498, 505, 516, 523 kg. Quel est le maximum ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quel est l’écart entre le maximum et le minimum de ces poids ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Le tableau de variations</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le tableau de variations remplace la courbe par des flèches.</p>
+    
+
+<p>En haut, les valeurs de x où la courbe change de sens ; en bas, les flèches et les valeurs de f(x).</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Flèche qui monte : fonction croissante. Flèche qui descend : fonction décroissante.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris en haut le début, les changements de sens et la fin.</li><li>Dessine une flèche pour chaque intervalle.</li><li>Écris la valeur de f(x) au bout de chaque flèche.</li><li>Pour tracer une courbe : place ces points, puis relie-les en suivant les flèches.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi c’est utile</p>
+    
+
+<ul><li>On voit en un coup d’œil quand ça monte et jusqu’où, sans refaire le graphique.</li></ul>
+    
+
+<p>2. Pourquoi plusieurs courbes possibles</p>
+    
+
+<ul><li>Le tableau donne les points importants, pas la forme exacte entre eux.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-trace"><span>Complète le tableau de variations de la température de la partie 1 : flèches et valeurs.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s21-tableau.svg" alt="Tableau de variations à compléter, avec 0, 3, 15 et 24 sur la ligne des x."></li><li class="course-paper-trace"><span>f descend de (0 ; 6) à (2 ; 2), monte jusqu’à (5 ; 9), puis descend jusqu’à (8 ; 4). Trace une courbe possible.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s21-courbe.svg" alt="Repère vierge : x de 0 à 8, f(x) de 0 à 10."></li><li><span>Quel est le maximum de cette fonction f ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour quelle valeur de x le minimum est-il atteint ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>f est croissante sur [0 ; 5], f(0) = 3 et f(5) = 11. Quelle valeur est possible pour f(2) ? Choix : 2 / 7 / 12.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Les ventes d’un magasin : janvier 40, février 35, mars 52, avril 60, mai 48. Combien de flèches a le tableau de variations ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Croissante : la courbe monte de gauche à droite. Décroissante : elle descend.</li><li>Le maximum est la plus grande valeur, le minimum la plus petite : on les lit sur l’axe vertical.</li><li>Un intervalle de variations s’écrit avec les nombres de l’axe horizontal.</li><li>Tableau de variations : x en haut, des flèches en dessous, les valeurs au bout des flèches.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Croissante ou décroissante ?</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>On lit une courbe de gauche à droite, comme une phrase.</p>
+    
+
+<p>Elle monte : la fonction est croissante. Elle descend : la fonction est décroissante.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Les variations se donnent sur des intervalles de x : « croissante sur [a ; b] ».</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pars du bord gauche de la courbe.</li><li>Repère chaque endroit où la courbe change de sens.</li><li>Note la valeur de x à cet endroit.</li><li>Écris une phrase pour chaque morceau.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi l’axe horizontal</p>
+    
+
+<ul><li>On veut savoir quand la fonction monte : le « quand » se lit sur x.</li></ul>
+    
+
+<p>2. Ce que veut dire [2 ; 5]</p>
+    
+
+<ul><li>Ce sont tous les nombres de 2 à 5, avec 2 et 5 compris.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-variations.svg" alt="Courbe de f : elle monte de (0 ; 2) à (3 ; 8), descend jusqu’à (6 ; 3), puis monte jusqu’à (8 ; 6)." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Décris les variations de la fonction f tracée ici.</p><ul><li>De x = 0 à x = 3, la courbe monte : f est croissante sur [0 ; 3].</li><li>De x = 3 à x = 6, elle descend : f est décroissante sur [3 ; 6].</li><li>De x = 6 à x = 8, elle remonte : f est croissante sur [6 ; 8].</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Suis la courbe avec ton doigt et dis « ça monte », « ça descend ».</li><li>Les intervalles se suivent : la fin de l’un est le début du suivant.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire « croissante sur [2 ; 8] » : 2 et 8 sont lus sur l’axe vertical.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Maximum et minimum</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le maximum est la plus grande valeur de la fonction : le point le plus haut de la courbe.</p>
+    
+
+<p>Le minimum est la plus petite valeur : le point le plus bas.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>On dit : « le maximum est … (axe vertical), atteint pour x = … (axe horizontal) ».</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche le point le plus haut de la courbe.</li><li>Va à gauche : tu lis le maximum.</li><li>Va en bas : tu lis où il est atteint.</li><li>Fais pareil avec le point le plus bas.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux nombres</p>
+    
+
+<ul><li>Savoir qu’il a fait 30 °C est utile ; savoir à quelle heure l’est aussi.</li></ul>
+    
+
+<p>2. Attention aux bords</p>
+    
+
+<ul><li>Le point le plus bas peut être au début ou à la fin de la courbe.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Sur la courbe de la partie 1, donne le maximum et le minimum de f.</p><ul><li>Le point le plus haut est (3 ; 8) : le maximum est 8, atteint pour x = 3.</li><li>Le point le plus bas est (0 ; 2) : le minimum est 2, atteint pour x = 0.</li><li>Le creux (6 ; 3) n’est pas le minimum : 2 est plus petit que 3.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Compare toujours les creux avec les deux bouts de la courbe.</li><li>La valeur se lit à gauche, l’endroit se lit en bas.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Répondre « le maximum est 3 » : 3 est l’endroit, 8 est la valeur.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Le tableau de variations</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le tableau de variations remplace la courbe par des flèches.</p>
+    
+
+<p>En haut, les valeurs de x où la courbe change de sens ; en bas, les flèches et les valeurs de f(x).</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Flèche qui monte : fonction croissante. Flèche qui descend : fonction décroissante.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris en haut le début, les changements de sens et la fin.</li><li>Dessine une flèche pour chaque intervalle.</li><li>Écris la valeur de f(x) au bout de chaque flèche.</li><li>Pour tracer une courbe : place ces points, puis relie-les en suivant les flèches.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi c’est utile</p>
+    
+
+<ul><li>On voit en un coup d’œil quand ça monte et jusqu’où, sans refaire le graphique.</li></ul>
+    
+
+<p>2. Pourquoi plusieurs courbes possibles</p>
+    
+
+<ul><li>Le tableau donne les points importants, pas la forme exacte entre eux.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-tableau-variations.svg" alt="Tableau de variations : de 0 à 3, f monte de 2 à 8 ; de 3 à 6, f descend jusqu’à 3 ; de 6 à 8, f monte jusqu’à 6." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Voici le tableau de variations de la fonction f de la partie 1.</p><ul><li>En haut : 0, 3, 6 et 8.</li><li>f monte de 2 à 8, descend de 8 à 3, remonte de 3 à 6.</li><li>Le plus grand nombre du bas est 8 : c’est le maximum.</li><li>Le plus petit est 2 : c’est le minimum.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Le nombre de flèches est égal au nombre de valeurs de x moins 1.</li><li>Une flèche qui monte doit aller vers un nombre plus grand : contrôle-le.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire les valeurs de f(x) sur la ligne du haut.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Croissante : la courbe monte de gauche à droite. Décroissante : elle descend.</li><li>Le maximum est la plus grande valeur, le minimum la plus petite : on les lit sur l’axe vertical.</li><li>Un intervalle de variations s’écrit avec les nombres de l’axe horizontal.</li><li>Tableau de variations : x en haut, des flèches en dessous, les valeurs au bout des flèches.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

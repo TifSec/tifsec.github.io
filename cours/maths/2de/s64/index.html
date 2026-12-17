@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="2de" data-seance="S64" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Masses, volumes et longueurs</a></li><li><a href="#a02">Partie 2 — Les durées</a></li><li><a href="#a03">Partie 3 — Calculer avec une durée</a></li><li><a href="#a04">Partie 4 — Géométrie : périmètres et aires</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · 2de Pro · S64</span></div>
+    <h1>Renforcement 4 : Convertir des masses, des volumes et des durées</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment passer d’une unité à une autre sans se tromper, et calculer avec une durée ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>t → kg, kg → g, L → mL, km → m : × 1 000 ; dans l’autre sens : ÷ 1 000.</li>
+            
+            <li>1 h = 60 min ; minutes → heures : ÷ 60.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Convertir des masses, volumes et longueurs.</li>
+            
+            <li>Convertir des durées.</li>
+            
+            <li>Calculer avec une durée en heures décimales.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : masses, volumes et longueurs ; les durées ; calculer avec une durée.</p><p>En plus : géométrie : périmètres et aires.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — 2de Pro</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Renforcement 4</span> — Convertir des masses, des volumes et des durées</h2><p>Trois notions : masses et volumes, durées, calculer avec une durée. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Masses, volumes et longueurs</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Les unités d’une même grandeur vont de 1 000 en 1 000 : tonne, kilogramme, gramme ; litre, millilitre ; kilomètre, mètre.</p>
+    
+
+<p>Convertir, c’est écrire la même quantité avec une autre unité.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Grande → petite unité : × 1 000. Petite → grande : ÷ 1 000.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère si tu vas vers une unité plus petite ou plus grande.</li><li>Plus petite : le nombre devient plus grand, × 1 000.</li><li>Plus grande : le nombre devient plus petit, ÷ 1 000.</li><li>× 1 000 : la virgule avance de 3 rangs ; ÷ 1 000 : elle recule de 3 rangs.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le nombre grandit</p>
+    
+
+<ul><li>1 kg = 1 000 g : il faut 1 000 petits grammes pour faire 1 kg.</li><li>Avec une unité plus petite, il en faut plus : le nombre grandit.</li></ul>
+    
+
+<p>2. Pourquoi 3 rangs</p>
+    
+
+<ul><li>× 10 décale d’un rang ; × 1 000 = × 10 × 10 × 10 : trois rangs.</li><li>2,5 kg → 2 500 g.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Sans calculatrice.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Convertis 3 kg en g. (en g)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 2,5 t en kg. (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 1,5 L en mL. (en mL)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 4,2 km en m. (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Convertis 500 g en kg. (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 250 mL en L. (en L)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 800 kg en t. (en t)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Les durées</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Les durées comptent en 60 : 1 h = 60 min et 1 min = 60 s.</p>
+    
+
+<p>On ne peut donc pas simplement décaler la virgule.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Minutes → heures : ÷ 60. Heures → minutes : × 60.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Heures → minutes : multiplie par 60.</li><li>Minutes → heures : divise par 60.</li><li>Repères : 30 min = 0,5 h ; 15 min = 0,25 h ; 45 min = 0,75 h.</li><li>Attention : 1,5 h = 1 h 30 min, pas 1 h 50.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 60</p>
+    
+
+<ul><li>Une heure est découpée en 60 minutes, pas en 100.</li><li>Une demi-heure, c’est donc 30 min, et un quart d’heure 15 min.</li></ul>
+    
+
+<p>2. Pourquoi 1,5 h = 1 h 30</p>
+    
+
+<ul><li>0,5 h, c’est la moitié d’une heure, donc la moitié de 60 min : 30 min.</li><li>1,5 h = 1 h + 30 min.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Convertis 3 h en minutes. (en min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 0,5 h en minutes. (en min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 1,25 h en minutes. (en min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 45 min en heures. (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Convertis 120 min en heures. (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 150 min en heures. (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>1,5 h, c’est… Choix : 1 h 50 min / 1 h 30 min / 1 h 15 min.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Calculer avec une durée</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Pour calculer avec une durée (un salaire à l’heure, une vitesse), on l’écrit en heures décimales.</p>
+    
+
+<p>2 h 30 min devient 2,5 h, puis on fait le calcul.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Durée en h et min → heures décimales → calcul.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la durée en heures décimales (minutes ÷ 60).</li><li>Fais le calcul demandé (× un prix horaire, ÷ pour une vitesse…).</li><li>Vérifie que le résultat est raisonnable.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi pas 1,30</p>
+    
+
+<ul><li>Un salarié payé 15 € de l’heure travaille 1 h 30.</li><li>1,5 × 15 = 22,50 € (juste) ; 1,30 × 15 = 19,50 € (faux : il perd de l’argent).</li></ul>
+    
+
+<p>2. Le contrôle</p>
+    
+
+<ul><li>1 h 30, c’est entre 1 h et 2 h : le prix doit être entre 15 € et 30 €.</li><li>22,50 € est bien entre les deux.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Écris 1 h 30 min en heures décimales. (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un palefrenier travaille 1 h 30 à 12 € de l’heure. Combien gagne-t-il ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une monitrice donne 2 h 45 de cours à 20 € de l’heure. Combien ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval marche 3 h 30 à 6 km/h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Un trajet de 15 km dure 1 h 15. Vitesse en km/h ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un trajet de 9 km dure 45 min. Vitesse en km/h ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Géométrie : périmètres et aires</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le périmètre est la longueur du tour : il sert pour une clôture. Il se mesure en mètres (m).</p>
+    
+
+<p>L’aire est la surface à l’intérieur : elle sert pour l’herbe ou la litière. Elle se mesure en mètres carrés (m²).</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Rectangle : périmètre = 2 × (L + l), aire = L × l. Triangle rectangle : aire = a × b ÷ 2, avec a et b les côtés de l’angle droit.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Demande-toi : le tour ou la surface ?</li><li>Mets toutes les longueurs dans la même unité.</li><li>Applique la formule.</li><li>Écris l’unité : m pour un périmètre, m² pour une aire.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi ÷ 2 pour le triangle</p>
+    
+
+<ul><li>Un triangle rectangle est la moitié d’un rectangle coupé par sa diagonale.</li></ul>
+    
+
+<p>2. Pourquoi 1 m² = 10 000 cm²</p>
+    
+
+<ul><li>1 m = 100 cm, donc un carré de 1 m de côté contient 100 × 100 = 10 000 petits carrés de 1 cm.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Un pré rectangulaire mesure 60 m sur 35 m. Calcule la longueur de sa clôture. (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule son aire. (en m²)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un triangle rectangle a des côtés de l’angle droit de 20 m et 13 m. Calcule son aire. (en m²)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 3 m² en cm². (en cm²)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 4 500 m² en hectares. (en ha)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Convertis 0,3 kg en g. (en g)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 1 200 m en km. (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Convertis 2 h 30 en minutes. (en min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>3 h 15 de travail à 16 € de l’heure ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Vers une unité plus petite (kg → g) : × 1 000. Vers une plus grande (g → kg) : ÷ 1 000.</li><li>1 t = 1 000 kg ; 1 kg = 1 000 g ; 1 L = 1 000 mL ; 1 km = 1 000 m.</li><li>1 h = 60 min : minutes → heures, ÷ 60 ; heures → minutes, × 60.</li><li>Pour calculer avec une durée, on l’écrit en heures décimales (1 h 30 = 1,5 h).</li><li>Rectangle : périmètre = 2 × (L + l), aire = L × l. Triangle rectangle : aire = a × b ÷ 2, avec a et b les côtés de l’angle droit.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Masses, volumes et longueurs</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Les unités d’une même grandeur vont de 1 000 en 1 000 : tonne, kilogramme, gramme ; litre, millilitre ; kilomètre, mètre.</p>
+    
+
+<p>Convertir, c’est écrire la même quantité avec une autre unité.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Grande → petite unité : × 1 000. Petite → grande : ÷ 1 000.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère si tu vas vers une unité plus petite ou plus grande.</li><li>Plus petite : le nombre devient plus grand, × 1 000.</li><li>Plus grande : le nombre devient plus petit, ÷ 1 000.</li><li>× 1 000 : la virgule avance de 3 rangs ; ÷ 1 000 : elle recule de 3 rangs.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le nombre grandit</p>
+    
+
+<ul><li>1 kg = 1 000 g : il faut 1 000 petits grammes pour faire 1 kg.</li><li>Avec une unité plus petite, il en faut plus : le nombre grandit.</li></ul>
+    
+
+<p>2. Pourquoi 3 rangs</p>
+    
+
+<ul><li>× 10 décale d’un rang ; × 1 000 = × 10 × 10 × 10 : trois rangs.</li><li>2,5 kg → 2 500 g.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Convertis 3,8 t en kg, puis 65 g en kg.</p><ul><li>3,8 × 1 000 = 3 800 kg.</li><li>65 ÷ 1 000 = 0,065 kg.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Vers une unité plus petite, le nombre grandit : on multiplie.</li><li>« kilo » veut dire 1 000, « milli » veut dire un millième.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Décaler de deux rangs à la place de trois.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Les durées</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Les durées comptent en 60 : 1 h = 60 min et 1 min = 60 s.</p>
+    
+
+<p>On ne peut donc pas simplement décaler la virgule.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Minutes → heures : ÷ 60. Heures → minutes : × 60.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Heures → minutes : multiplie par 60.</li><li>Minutes → heures : divise par 60.</li><li>Repères : 30 min = 0,5 h ; 15 min = 0,25 h ; 45 min = 0,75 h.</li><li>Attention : 1,5 h = 1 h 30 min, pas 1 h 50.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi 60</p>
+    
+
+<ul><li>Une heure est découpée en 60 minutes, pas en 100.</li><li>Une demi-heure, c’est donc 30 min, et un quart d’heure 15 min.</li></ul>
+    
+
+<p>2. Pourquoi 1,5 h = 1 h 30</p>
+    
+
+<ul><li>0,5 h, c’est la moitié d’une heure, donc la moitié de 60 min : 30 min.</li><li>1,5 h = 1 h + 30 min.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Convertis 1 h 12 min en heures décimales, puis 2,7 h en heures et minutes.</p><ul><li>12 ÷ 60 = 0,2, donc 1 h 12 min = 1,2 h.</li><li>0,7 × 60 = 42, donc 2,7 h, c’est 2 h 42 min.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Minutes vers heures : ÷ 60. Heures vers minutes : × 60.</li><li>0,1 h = 6 min : un repère très utile.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Lire 2,7 h comme 2 h 70 min.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Calculer avec une durée</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Pour calculer avec une durée (un salaire à l’heure, une vitesse), on l’écrit en heures décimales.</p>
+    
+
+<p>2 h 30 min devient 2,5 h, puis on fait le calcul.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Durée en h et min → heures décimales → calcul.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la durée en heures décimales (minutes ÷ 60).</li><li>Fais le calcul demandé (× un prix horaire, ÷ pour une vitesse…).</li><li>Vérifie que le résultat est raisonnable.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi pas 1,30</p>
+    
+
+<ul><li>Un salarié payé 15 € de l’heure travaille 1 h 30.</li><li>1,5 × 15 = 22,50 € (juste) ; 1,30 × 15 = 19,50 € (faux : il perd de l’argent).</li></ul>
+    
+
+<p>2. Le contrôle</p>
+    
+
+<ul><li>1 h 30, c’est entre 1 h et 2 h : le prix doit être entre 15 € et 30 €.</li><li>22,50 € est bien entre les deux.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un maréchal travaille 3 h 15 min à 36 € de l’heure. Combien gagne-t-il ?</p><ul><li>15 ÷ 60 = 0,25, donc 3 h 15 min = 3,25 h.</li><li>3,25 × 36 = 117 €.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Contrôle : 3 h font 108 € et 4 h font 144 €. 117 € est entre les deux.</li><li>Convertis la durée avant tout calcul.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Calculer 3,15 × 36.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a04">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a04" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Géométrie : périmètres et aires</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le périmètre est la longueur du tour : il sert pour une clôture. Il se mesure en mètres (m).</p>
+    
+
+<p>L’aire est la surface à l’intérieur : elle sert pour l’herbe ou la litière. Elle se mesure en mètres carrés (m²).</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Rectangle : périmètre = 2 × (L + l), aire = L × l. Triangle rectangle : aire = a × b ÷ 2, avec a et b les côtés de l’angle droit.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Demande-toi : le tour ou la surface ?</li><li>Mets toutes les longueurs dans la même unité.</li><li>Applique la formule.</li><li>Écris l’unité : m pour un périmètre, m² pour une aire.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi ÷ 2 pour le triangle</p>
+    
+
+<ul><li>Un triangle rectangle est la moitié d’un rectangle coupé par sa diagonale.</li></ul>
+    
+
+<p>2. Pourquoi 1 m² = 10 000 cm²</p>
+    
+
+<ul><li>1 m = 100 cm, donc un carré de 1 m de côté contient 100 × 100 = 10 000 petits carrés de 1 cm.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-triangle-rectangle.svg" alt="Triangle rectangle : côtés de l’angle droit 16 m et 9 m." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un coin de pré est un triangle rectangle dont les côtés de l’angle droit mesurent 16 m et 9 m. Calcule son aire.</p><ul><li>Le rectangle complet : 16 × 9 = 144 m².</li><li>Le triangle est la moitié : 144 ÷ 2 = 72 m².</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Cherche d’abord le petit carré rouge : il marque l’angle droit.</li><li>Repère : un hectare vaut 10 000 m², un carré de 100 m de côté.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Oublier de diviser par 2 pour un triangle.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Vers une unité plus petite (kg → g) : × 1 000. Vers une plus grande (g → kg) : ÷ 1 000.</li><li>1 t = 1 000 kg ; 1 kg = 1 000 g ; 1 L = 1 000 mL ; 1 km = 1 000 m.</li><li>1 h = 60 min : minutes → heures, ÷ 60 ; heures → minutes, × 60.</li><li>Pour calculer avec une durée, on l’écrit en heures décimales (1 h 30 = 1,5 h).</li><li>Rectangle : périmètre = 2 × (L + l), aire = L × l. Triangle rectangle : aire = a × b ÷ 2, avec a et b les côtés de l’angle droit.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a04">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

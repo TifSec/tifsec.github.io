@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S32" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Lire le signe sur la courbe</a></li><li><a href="#a02">Partie 2 — Le tableau de signes</a></li><li><a href="#a03">Partie 3 — Résoudre une inéquation</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S32</span></div>
+    <h1>Séance 32 : Le signe d’une fonction du second degré</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Pour quelles valeurs de x une fonction est-elle positive ? Quand gagne-t-on de l’argent ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>f(x) &gt; 0 : la courbe est au-dessus de l’axe horizontal.</li>
+            
+            <li>Entre les racines, le signe est l’opposé de celui de a.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Lire un signe sur une courbe.</li>
+            
+            <li>Faire un tableau de signes.</li>
+            
+            <li>Résoudre une inéquation et l’utiliser pour un bénéfice.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : lire le signe, le tableau de signes, résoudre une inéquation.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 32</span> — Le signe d’une fonction du second degré</h2><p>Trois notions : lire le signe, le tableau de signes, résoudre une inéquation. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Lire le signe sur la courbe</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le signe de f(x) dit si le résultat est positif ou négatif.</p>
+    
+
+<p>Sur le graphique, on regarde si la courbe est au-dessus ou en dessous de l’axe horizontal.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Courbe au-dessus de l’axe : f(x) &gt; 0. Sur l’axe : f(x) = 0. En dessous : f(x) &lt; 0.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère les racines.</li><li>Colorie en vert la partie au-dessus de l’axe, en rouge la partie en dessous.</li><li>Pour chaque couleur, lis les valeurs de x en bas.</li><li>Écris la réponse avec x.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les racines d’abord</p>
+    
+
+<ul><li>La courbe ne peut changer de côté qu’en traversant l’axe, donc à une racine.</li></ul>
+    
+
+<p>2. On répond avec x</p>
+    
+
+<ul><li>La question « quand ? » attend des valeurs de x, lues en bas.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s32-lecture.svg" alt="Parabole ouverte vers le bas, à lire sur un quadrillage." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Lis les racines de la fonction sur le graphique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour quelles valeurs de x a-t-on f(x) &gt; 0 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour quelles valeurs de x a-t-on f(x) &lt; 0 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quel est le signe de f(0) ? Et de f(3) ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Le tableau de signes</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un tableau de signes résume tout sans dessin.</p>
+    
+
+<p>La première ligne donne les x dans l’ordre ; la seconde donne le signe de f(x).</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>À l’extérieur des racines : signe de a. Entre les racines : signe contraire de a.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Trouve les racines et range-les dans l’ordre croissant.</li><li>Écris la ligne des x : −∞, les racines, +∞.</li><li>Mets 0 sous chaque racine.</li><li>Regarde le signe de a, puis complète les trois cases.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Que veulent dire −∞ et +∞</p>
+    
+
+<ul><li>« Moins l’infini » et « plus l’infini » : on part d’aussi loin que l’on veut à gauche, et on va aussi loin que l’on veut à droite.</li></ul>
+    
+
+<p>2. Pourquoi le signe de a à l’extérieur</p>
+    
+
+<ul><li>a &gt; 0 : la parabole part vers le haut des deux côtés, donc f(x) est positif loin des racines.</li><li>a &lt; 0 : c’est l’inverse.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-trace"><span>f(x) = (x − 2)(x − 6). Complète le tableau de signes.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s32-signe-1.svg" alt="Tableau de signes à compléter, avec les valeurs −∞ ; 2 ; 6 ; +∞."></li><li class="course-paper-trace"><span>g(x) = −(x + 1)(x − 4). Complète le tableau de signes.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s32-signe-2.svg" alt="Tableau de signes à compléter, avec les valeurs −∞ ; −1 ; 4 ; +∞."></li><li><span>h(x) = 5(x − 3)(x − 10). Quel est le signe de h(x) entre 3 et 10 ? Et après 10 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Vérifie ta réponse en calculant h(4).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Résoudre une inéquation</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Résoudre f(x) &gt; 0, c’est trouver tous les x pour lesquels f(x) est positif.</p>
+    
+
+<p>La réponse est un intervalle (ou deux), pas un seul nombre.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>On fait le tableau de signes, puis on lit les cases qui ont le bon signe.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la fonction sous forme factorisée.</li><li>Fais le tableau de signes.</li><li>Entoure le signe demandé : + pour &gt; 0, − pour &lt; 0.</li><li>Écris les valeurs de x correspondantes.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un intervalle</p>
+    
+
+<ul><li>Entre deux racines, tous les nombres donnent le même signe : il y a une infinité de solutions.</li></ul>
+    
+
+<p>2. Le lien avec un bénéfice</p>
+    
+
+<ul><li>Bénéfice positif : on gagne de l’argent. Les racines sont les seuils de rentabilité, où l’on ne gagne ni ne perd rien.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Résous (x − 2)(x − 7) &lt; 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Résous −(x − 1)(x − 9) &lt; 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>x² − 8x + 12 = (x − 2)(x − 6). Résous x² − 8x + 12 &gt; 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une écurie vend x ballots par jour. Son bénéfice est B(x) = −2(x − 5)(x − 25) euros. Pour quelles quantités gagne-t-elle de l’argent ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule B(15). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule B(30). Que veut dire le résultat ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Résous 3(x + 4)(x − 5) &gt; 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Résous x² − 16 &lt; 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Au-dessus de l’axe : f(x) est positif. En dessous : f(x) est négatif.</li><li>À l’extérieur des racines : signe de a. Entre les racines : signe contraire.</li><li>Dans le tableau, on met 0 sous chaque racine.</li><li>f(x) &gt; 0 ou f(x) &lt; 0 : on lit les intervalles dans le tableau.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Lire le signe sur la courbe</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le signe de f(x) dit si le résultat est positif ou négatif.</p>
+    
+
+<p>Sur le graphique, on regarde si la courbe est au-dessus ou en dessous de l’axe horizontal.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Courbe au-dessus de l’axe : f(x) &gt; 0. Sur l’axe : f(x) = 0. En dessous : f(x) &lt; 0.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère les racines.</li><li>Colorie en vert la partie au-dessus de l’axe, en rouge la partie en dessous.</li><li>Pour chaque couleur, lis les valeurs de x en bas.</li><li>Écris la réponse avec x.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les racines d’abord</p>
+    
+
+<ul><li>La courbe ne peut changer de côté qu’en traversant l’axe, donc à une racine.</li></ul>
+    
+
+<p>2. On répond avec x</p>
+    
+
+<ul><li>La question « quand ? » attend des valeurs de x, lues en bas.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s32-cours-signe.svg" alt="Parabole de (x − 1)(x − 5) : verte au-dessus de l’axe, rouge en dessous, entre 1 et 5." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>f(x) = (x − 1)(x − 5).</p><ul><li>Racines 1 et 5 ; la parabole est ouverte vers le haut.</li><li>À gauche de 1 et à droite de 5, la courbe est au-dessus de l’axe : f(x) &gt; 0.</li><li>Entre 1 et 5, elle est en dessous : f(x) &lt; 0.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Deux couleurs suffisent pour ne plus se tromper.</li><li>Teste un nombre entre les racines : f(3) = 2 × (−2) = −4, c’est négatif.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Regarder si x est positif. C’est f(x), la hauteur de la courbe, qui compte.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Le tableau de signes</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un tableau de signes résume tout sans dessin.</p>
+    
+
+<p>La première ligne donne les x dans l’ordre ; la seconde donne le signe de f(x).</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>À l’extérieur des racines : signe de a. Entre les racines : signe contraire de a.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Trouve les racines et range-les dans l’ordre croissant.</li><li>Écris la ligne des x : −∞, les racines, +∞.</li><li>Mets 0 sous chaque racine.</li><li>Regarde le signe de a, puis complète les trois cases.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Que veulent dire −∞ et +∞</p>
+    
+
+<ul><li>« Moins l’infini » et « plus l’infini » : on part d’aussi loin que l’on veut à gauche, et on va aussi loin que l’on veut à droite.</li></ul>
+    
+
+<p>2. Pourquoi le signe de a à l’extérieur</p>
+    
+
+<ul><li>a &gt; 0 : la parabole part vers le haut des deux côtés, donc f(x) est positif loin des racines.</li><li>a &lt; 0 : c’est l’inverse.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s32-cours-tableau.svg" alt="Tableau de signes de −3(x − 4)(x − 9) : négatif avant 4, positif entre 4 et 9, négatif après 9." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>f(x) = −3(x − 4)(x − 9).</p><ul><li>Racines : 4 et 9. a = −3 est négatif.</li><li>À l’extérieur : négatif. Entre 4 et 9 : positif.</li><li>Contrôle avec x = 5 : −3 × (5 − 4) × (5 − 9) = −3 × 1 × (−4) = 12, positif.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Teste toujours un nombre facile, comme 0.</li><li>Trois cases : les deux du bord ont le même signe, celle du milieu a l’autre.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Ranger les racines dans le désordre : −1 vient avant 4.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Résoudre une inéquation</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Résoudre f(x) &gt; 0, c’est trouver tous les x pour lesquels f(x) est positif.</p>
+    
+
+<p>La réponse est un intervalle (ou deux), pas un seul nombre.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>On fait le tableau de signes, puis on lit les cases qui ont le bon signe.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris la fonction sous forme factorisée.</li><li>Fais le tableau de signes.</li><li>Entoure le signe demandé : + pour &gt; 0, − pour &lt; 0.</li><li>Écris les valeurs de x correspondantes.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un intervalle</p>
+    
+
+<ul><li>Entre deux racines, tous les nombres donnent le même signe : il y a une infinité de solutions.</li></ul>
+    
+
+<p>2. Le lien avec un bénéfice</p>
+    
+
+<ul><li>Bénéfice positif : on gagne de l’argent. Les racines sont les seuils de rentabilité, où l’on ne gagne ni ne perd rien.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un stage rapporte B(x) = −5(x − 4)(x − 12) euros pour x participants.</p><ul><li>Racines : 4 et 12. a = −5 négatif, donc B(x) est positif entre 4 et 12.</li><li>Le stage est rentable entre 5 et 11 participants (à 4 et 12, le bénéfice est nul).</li><li>Contrôle avec 8 participants : −5 × (8 − 4) × (8 − 12) = −5 × 4 × (−4) = 80 €.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Relis la question : « strictement positif » exclut les racines.</li><li>Dans un problème, garde seulement les x possibles : pas de nombre de participants négatif.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Répondre « x = 4 et x = 12 ». Ce sont les limites, pas toutes les solutions.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Au-dessus de l’axe : f(x) est positif. En dessous : f(x) est négatif.</li><li>À l’extérieur des racines : signe de a. Entre les racines : signe contraire.</li><li>Dans le tableau, on met 0 sous chaque racine.</li><li>f(x) &gt; 0 ou f(x) &lt; 0 : on lit les intervalles dans le tableau.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

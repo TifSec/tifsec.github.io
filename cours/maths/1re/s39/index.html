@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S39" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Le signe de la dérivée</a></li><li><a href="#a02">Partie 2 — Le tableau de variations</a></li><li><a href="#a03">Partie 3 — Les fonctions de degré 3</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S39</span></div>
+    <h1>Séance 39 : Signe de la dérivée et sens de variation</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment savoir, par le calcul, où une fonction monte et où elle descend ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>f′(x) &gt; 0 : f est croissante. f′(x) &lt; 0 : f est décroissante.</li>
+            
+            <li>Un tableau de variations résume tout.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Trouver le signe de la dérivée.</li>
+            
+            <li>Faire un tableau de variations.</li>
+            
+            <li>Trouver un maximum ou un minimum.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : le lien entre signe et variation, le tableau de variations, les fonctions de degré 3.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 39</span> — Signe de la dérivée et sens de variation</h2><p>Trois notions : le lien entre signe et variation, le tableau de variations, les fonctions de degré 3. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Le signe de la dérivée</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>f′(x) est la pente de la tangente : son signe dit si la courbe monte ou descend.</p>
+    
+
+<p>On admet que cela marche sur tout un intervalle.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>f′(x) positif sur un intervalle : f est croissante. Négatif : f est décroissante. Nul partout : f est constante.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule f′(x).</li><li>Résous f′(x) = 0.</li><li>Regarde le signe de f′(x) avant et après cette valeur, en testant un nombre.</li><li>Conclus : croissante ou décroissante.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. L’image de la promenade</p>
+    
+
+<ul><li>On suit la courbe de gauche à droite. Pente positive : on monte. Pente négative : on descend. Pente nulle : on est sur un plat.</li></ul>
+    
+
+<p>2. Pourquoi tester un seul nombre</p>
+    
+
+<ul><li>f′ ne change de signe qu’en passant par 0. Entre deux zéros, un seul test suffit.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>f′(x) est positif entre 2 et 9. Que peut-on dire de f ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>f(x) = x² − 8x + 10. Calcule f′(x), puis résous f′(x) = 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Donne le signe de f′(0) et de f′(6). Conclus.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>g(x) = 5x + 3. Quel est le sens de variation de g ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Le tableau de variations</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Il a trois lignes : x, le signe de f′(x), les flèches de f(x).</p>
+    
+
+<p>Au bout des flèches, on écrit les valeurs de f.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Signe + : flèche montante. Signe − : flèche descendante. Les valeurs se calculent avec f, pas avec f′.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Ligne 1 : les bornes et les valeurs où f′ s’annule.</li><li>Ligne 2 : le signe de f′, avec 0 sous chaque valeur où elle s’annule.</li><li>Ligne 3 : les flèches.</li><li>Calcule f aux bornes et aux points trouvés, puis écris ces valeurs au bout des flèches.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Comment lire un maximum</p>
+    
+
+<ul><li>La flèche monte puis descend : c’est un maximum. Elle descend puis monte : c’est un minimum.</li></ul>
+    
+
+<p>2. Pourquoi regarder aussi les bornes</p>
+    
+
+<ul><li>La plus grande valeur peut se trouver au bout de l’intervalle.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-trace"><span>f(x) = x² − 8x + 10 sur [0 ; 10]. Complète le tableau de variations.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s39-var-1.svg" alt="Tableau de variations à compléter, avec x = 0 ; 4 ; 10."></li><li><span>Quel est le minimum de f ? Pour quel x ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>g(x) = −2x² + 12x + 1. Calcule g′(x), puis résous g′(x) = 0.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-trace"><span>Complète le tableau de variations de g sur [0 ; 8].</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s39-var-2.svg" alt="Tableau de variations à compléter, avec x = 0 ; 3 ; 8."></li><li><span>Quel est le maximum de g ? Pour quel x ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Les fonctions de degré 3</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Quand f contient x³, sa dérivée est du second degré.</p>
+    
+
+<p>On trouve le signe de f′ avec la méthode de la séance 32.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>f′(x) du second degré : racines, puis signe de a à l’extérieur, signe contraire entre les racines.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Dérive.</li><li>Factorise f′(x), ou vérifie la factorisation donnée.</li><li>Fais le signe de f′ : plus, moins, plus si a &gt; 0.</li><li>Complète le tableau avec les valeurs de f.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux changements</p>
+    
+
+<ul><li>Une dérivée du second degré peut s’annuler deux fois : la courbe peut monter, descendre, puis remonter.</li></ul>
+    
+
+<p>2. Maximum « local »</p>
+    
+
+<ul><li>Un sommet peut être dépassé plus loin. On dit que c’est un maximum local : le plus haut du coin.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>h(x) = x³ − 12x. Calcule h′(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Vérifie que h′(x) = 3(x − 2)(x + 2).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-trace"><span>Complète le tableau de variations de h sur [−3 ; 4].</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s39-var-3.svg" alt="Tableau de variations à compléter, avec x = −3 ; −2 ; 2 ; 4."></li><li><span>Donne le maximum local et le minimum local.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>f(x) = −x² + 14x. Pour quel x f est-elle maximale ? Quelle est la valeur du maximum ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Croissante : elle monte. Décroissante : elle descend.</li><li>Signe + pour f′ : flèche qui monte. Signe − : flèche qui descend.</li><li>f′ s’annule en changeant de signe : f a un maximum ou un minimum.</li><li>Méthode : dériver, résoudre f′(x) = 0, signe de f′, flèches, valeurs.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Le signe de la dérivée</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>f′(x) est la pente de la tangente : son signe dit si la courbe monte ou descend.</p>
+    
+
+<p>On admet que cela marche sur tout un intervalle.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>f′(x) positif sur un intervalle : f est croissante. Négatif : f est décroissante. Nul partout : f est constante.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule f′(x).</li><li>Résous f′(x) = 0.</li><li>Regarde le signe de f′(x) avant et après cette valeur, en testant un nombre.</li><li>Conclus : croissante ou décroissante.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. L’image de la promenade</p>
+    
+
+<ul><li>On suit la courbe de gauche à droite. Pente positive : on monte. Pente négative : on descend. Pente nulle : on est sur un plat.</li></ul>
+    
+
+<p>2. Pourquoi tester un seul nombre</p>
+    
+
+<ul><li>f′ ne change de signe qu’en passant par 0. Entre deux zéros, un seul test suffit.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>f(x) = x² − 6x + 5.</p><ul><li>f′(x) = 2x − 6. f′(x) = 0 pour x = 3.</li><li>Avant 3, par exemple en 1 : f′(1) = 2 − 6 = −4, négatif : f décroît.</li><li>Après 3, par exemple en 4 : f′(4) = 8 − 6 = 2, positif : f croît.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Choisis un nombre de test très simple, comme 0.</li><li>Contrôle avec la courbe de la calculatrice.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Étudier le signe de f(x). C’est le signe de f′(x) qui donne les variations.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Le tableau de variations</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Il a trois lignes : x, le signe de f′(x), les flèches de f(x).</p>
+    
+
+<p>Au bout des flèches, on écrit les valeurs de f.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Signe + : flèche montante. Signe − : flèche descendante. Les valeurs se calculent avec f, pas avec f′.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Ligne 1 : les bornes et les valeurs où f′ s’annule.</li><li>Ligne 2 : le signe de f′, avec 0 sous chaque valeur où elle s’annule.</li><li>Ligne 3 : les flèches.</li><li>Calcule f aux bornes et aux points trouvés, puis écris ces valeurs au bout des flèches.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Comment lire un maximum</p>
+    
+
+<ul><li>La flèche monte puis descend : c’est un maximum. Elle descend puis monte : c’est un minimum.</li></ul>
+    
+
+<p>2. Pourquoi regarder aussi les bornes</p>
+    
+
+<ul><li>La plus grande valeur peut se trouver au bout de l’intervalle.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s39-cours-tableau.svg" alt="Tableau de variations de x² − 6x + 5 : descend de 5 à −4, puis monte à 12." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>f(x) = x² − 6x + 5 sur [0 ; 7].</p><ul><li>f′ est négative avant 3 et positive après 3.</li><li>f(0) = 5 ; f(3) = 9 − 18 + 5 = −4 ; f(7) = 49 − 42 + 5 = 12.</li><li>Minimum : −4, pour x = 3. La plus grande valeur est 12, pour x = 7.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Contrôle : une flèche qui monte va d’un petit nombre vers un plus grand.</li><li>Si une valeur contredit la flèche, il y a une erreur de calcul.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire 0 au bout de la flèche, sous le 0 de f′. Il faut calculer f.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Les fonctions de degré 3</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Quand f contient x³, sa dérivée est du second degré.</p>
+    
+
+<p>On trouve le signe de f′ avec la méthode de la séance 32.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>f′(x) du second degré : racines, puis signe de a à l’extérieur, signe contraire entre les racines.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Dérive.</li><li>Factorise f′(x), ou vérifie la factorisation donnée.</li><li>Fais le signe de f′ : plus, moins, plus si a &gt; 0.</li><li>Complète le tableau avec les valeurs de f.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux changements</p>
+    
+
+<ul><li>Une dérivée du second degré peut s’annuler deux fois : la courbe peut monter, descendre, puis remonter.</li></ul>
+    
+
+<p>2. Maximum « local »</p>
+    
+
+<ul><li>Un sommet peut être dépassé plus loin. On dit que c’est un maximum local : le plus haut du coin.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s39-cours-degre3.svg" alt="Tableau de variations de x³ − 3x : monte à 2, descend à −2, puis monte à 18." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>f(x) = x³ − 3x sur [−2 ; 3].</p><ul><li>f′(x) = 3x² − 3 = 3(x − 1)(x + 1) : racines −1 et 1, signes +, −, +.</li><li>f(−2) = −8 + 6 = −2 ; f(−1) = −1 + 3 = 2 ; f(1) = 1 − 3 = −2 ; f(3) = 27 − 9 = 18.</li><li>Maximum local : 2, pour x = −1. Minimum local : −2, pour x = 1.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>(−2)³ = (−2) × (−2) × (−2) = −8 : un cube garde le signe.</li><li>Trois flèches : monte, descend, monte (si le nombre devant x³ est positif).</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Oublier une des deux racines de f′.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Croissante : elle monte. Décroissante : elle descend.</li><li>Signe + pour f′ : flèche qui monte. Signe − : flèche qui descend.</li><li>f′ s’annule en changeant de signe : f a un maximum ou un minimum.</li><li>Méthode : dériver, résoudre f′(x) = 0, signe de f′, flèches, valeurs.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

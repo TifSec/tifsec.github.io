@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S25" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Les écarts à la droite</a></li><li><a href="#a02">Partie 2 — La régression à la calculatrice</a></li><li><a href="#a03">Partie 3 — La qualité de l’ajustement : R²</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S25</span></div>
+    <h1>Séance 25 : La meilleure droite à la calculatrice</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thèmes du programme</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Parmi toutes les droites possibles, laquelle est la plus proche du nuage, et comment la calculatrice la trouve-t-elle ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétences travaillées</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>L’écart entre un point et la droite : y mesuré − y de la droite.</li>
+            
+            <li>Moindres carrés : la somme des carrés des écarts est la plus petite possible.</li>
+            
+            <li>R² mesure la qualité de l’ajustement, entre 0 et 1.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Calculer des écarts.</li>
+            
+            <li>Obtenir a, b et R² à la calculatrice.</li>
+            
+            <li>Juger la qualité d’un ajustement avec R².</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : les écarts à la droite, la régression à la calculatrice, la qualité de l’ajustement.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 25</span> — La meilleure droite à la calculatrice</h2><p>Trois notions : les écarts à la droite, la régression à la calculatrice, la qualité de l’ajustement. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Les écarts à la droite</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Pour savoir si une droite est bien placée, on mesure l’écart entre chaque point et la droite.</p>
+    
+
+<p>Deux droites sont possibles ? La meilleure est celle qui a les plus petits écarts, au total.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Écart = y mesuré − y donné par la droite. On compare les sommes des carrés des écarts.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pour chaque x, calcule le y de la droite.</li><li>Calcule l’écart : y mesuré − y de la droite.</li><li>Mets chaque écart au carré.</li><li>Additionne les carrés : plus le total est petit, meilleure est la droite.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les carrés</p>
+    
+
+<ul><li>Un écart de + 5 et un écart de − 5 s’annulent si on les additionne : on croirait que la droite est parfaite.</li><li>Au carré, les deux comptent : 25 + 25 = 50.</li></ul>
+    
+
+<p>2. Pourquoi « moindres carrés »</p>
+    
+
+<ul><li>On cherche la droite qui a la plus petite somme de carrés : les carrés les « moins grands ».</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Facture d’eau des séances 23 et 24 (données fictives).</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-tableau"><span>Droite de Mayer y = 5x + 40. Complète le tableau.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">x</th><th scope="col">5</th><th scope="col">10</th><th scope="col">15</th><th scope="col">20</th><th scope="col">25</th><th scope="col">30</th></tr></thead><tbody><tr><td>y mesuré</td><td>60</td><td>85</td><td>125</td><td>135</td><td>170</td><td>190</td></tr><tr><td>y de la droite</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>écart</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>carré de l’écart</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></li><li><span>Calcule la somme des carrés des écarts.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour la droite au jugé y = 5,5x + 35, la somme des carrés vaut 293,75. Quelle droite est la meilleure ? Explique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule la somme des écarts de la droite de Mayer, sans les carrés.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. La régression à la calculatrice</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Trouver la meilleure droite à la main serait très long. La calculatrice la donne en quelques touches.</p>
+    
+
+<p>Cette droite s’appelle droite de régression, ou droite des moindres carrés.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Liste 1 : les x. Liste 2 : les y. Puis régression linéaire ax + b : la calculatrice affiche a, b et R².</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Efface les listes, puis saisis les x dans la liste 1 et les y dans la liste 2.</li><li>Casio : STAT, CALC, REG, X, puis ax+b.</li><li>TI : stats, CALC, puis RégLin(ax+b).</li><li>Recopie a et b arrondis au centième, puis écris y = ax + b.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi la même droite pour tous</p>
+    
+
+<ul><li>La calculatrice ne trace pas au jugé : elle cherche la plus petite somme de carrés.</li><li>Avec les mêmes données, tout le monde trouve la même droite.</li></ul>
+    
+
+<p>2. Pourquoi vérifier les listes</p>
+    
+
+<ul><li>Une seule valeur mal tapée change a et b. Compte les valeurs : il en faut autant dans les deux listes.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Nombre de chevaux x</th><th scope="col">5</th><th scope="col">10</th><th scope="col">15</th><th scope="col">20</th><th scope="col">25</th><th scope="col">30</th></tr></thead><tbody><tr><td>Facture d’eau y (€ par mois)</td><td>60</td><td>85</td><td>125</td><td>135</td><td>170</td><td>190</td></tr></tbody></table></div>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Facture d’eau : saisis les six points et donne l’équation de la droite de régression (a et b au centième).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Avec cette équation, estime la facture pour 22 chevaux. Arrondis à l’euro. (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Poids du poulain : semaines 1 à 8, poids 48 ; 55 ; 60 ; 69 ; 75 ; 85 ; 88 ; 96. Donne l’équation de la droite de régression.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Estime son poids à la semaine 11. Arrondis au kilogramme. (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La droite de Mayer était y = 7x + 40,5. Compare a et b avec ceux de la calculatrice.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. La qualité de l’ajustement : R²</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>La calculatrice trouve toujours une droite, même si le nuage n’est pas du tout aligné.</p>
+    
+
+<p>Le nombre R² (coefficient de détermination) dit si cette droite est utile.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>R² est entre 0 et 1. Plus il est proche de 1, mieux la droite suit les points.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Lis R² sur l’écran de la régression.</li><li>Proche de 1 (par exemple 0,95) : bon ajustement, les prévisions sont raisonnables.</li><li>Loin de 1 (par exemple 0,3) : la droite ne résume pas le nuage.</li><li>Regarde toujours aussi la forme du nuage.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi regarder le nuage</p>
+    
+
+<ul><li>Un nuage un peu courbé peut avoir un R² assez grand.</li><li>Le nombre et le dessin se complètent.</li></ul>
+    
+
+<p>2. Ce que R² ne dit pas</p>
+    
+
+<ul><li>R² = 0,95 ne veut pas dire que 95 % des points sont sur la droite.</li><li>Il ne dit pas non plus qu’une grandeur est la cause de l’autre.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Facture d’eau : la calculatrice affiche R² ≈ 0,985. Que peux-tu dire de l’ajustement ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Poids du poulain : lis R² sur ta calculatrice. Arrondis au millième.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Trois nuages ont pour R² : 0,12 ; 0,97 ; 0,64. Range-les du moins bon au meilleur ajustement.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour un nuage, R² = 0,08. Que faire ? Choix : Utiliser la droite pour prévoir / Retirer la moitié des points / Ne pas utiliser de droite.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Points (10 ; 52), (20 ; 41), (30 ; 33), (40 ; 18). Donne l’équation de la droite de régression.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Écart = y mesuré − y donné par la droite.</li><li>La droite des moindres carrés est celle qui a la plus petite somme des carrés des écarts.</li><li>Calculatrice : deux listes, puis la régression linéaire ax + b.</li><li>R² proche de 1 : points presque alignés. R² proche de 0 : la droite n’apprend rien.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Les écarts à la droite</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Pour savoir si une droite est bien placée, on mesure l’écart entre chaque point et la droite.</p>
+    
+
+<p>Deux droites sont possibles ? La meilleure est celle qui a les plus petits écarts, au total.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Écart = y mesuré − y donné par la droite. On compare les sommes des carrés des écarts.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pour chaque x, calcule le y de la droite.</li><li>Calcule l’écart : y mesuré − y de la droite.</li><li>Mets chaque écart au carré.</li><li>Additionne les carrés : plus le total est petit, meilleure est la droite.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les carrés</p>
+    
+
+<ul><li>Un écart de + 5 et un écart de − 5 s’annulent si on les additionne : on croirait que la droite est parfaite.</li><li>Au carré, les deux comptent : 25 + 25 = 50.</li></ul>
+    
+
+<p>2. Pourquoi « moindres carrés »</p>
+    
+
+<ul><li>On cherche la droite qui a la plus petite somme de carrés : les carrés les « moins grands ».</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Points (2 ; 10), (4 ; 13), (6 ; 19) et droite y = 2x + 6.</p><ul><li>y de la droite : 2 × 2 + 6 = 10 ; 2 × 4 + 6 = 14 ; 2 × 6 + 6 = 18.</li><li>Écarts : 0 ; −1 ; 1.</li><li>Somme des carrés : 0 + 1 + 1 = 2.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Fais un tableau à cinq lignes : x, y mesuré, y de la droite, écart, carré.</li><li>Écart positif : le point est au-dessus de la droite. Négatif : en dessous.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Calculer l’écart dans l’autre sens pour certains points. Garde toujours : mesuré − droite.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — La régression à la calculatrice</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Trouver la meilleure droite à la main serait très long. La calculatrice la donne en quelques touches.</p>
+    
+
+<p>Cette droite s’appelle droite de régression, ou droite des moindres carrés.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Liste 1 : les x. Liste 2 : les y. Puis régression linéaire ax + b : la calculatrice affiche a, b et R².</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Efface les listes, puis saisis les x dans la liste 1 et les y dans la liste 2.</li><li>Casio : STAT, CALC, REG, X, puis ax+b.</li><li>TI : stats, CALC, puis RégLin(ax+b).</li><li>Recopie a et b arrondis au centième, puis écris y = ax + b.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi la même droite pour tous</p>
+    
+
+<ul><li>La calculatrice ne trace pas au jugé : elle cherche la plus petite somme de carrés.</li><li>Avec les mêmes données, tout le monde trouve la même droite.</li></ul>
+    
+
+<p>2. Pourquoi vérifier les listes</p>
+    
+
+<ul><li>Une seule valeur mal tapée change a et b. Compte les valeurs : il en faut autant dans les deux listes.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Chauffage de la sellerie (séance 24).</p><ul><li>Liste 1 : 2 ; 4 ; 6 ; 8 ; 10 ; 12. Liste 2 : 30 ; 27 ; 27 ; 22 ; 19 ; 16.</li><li>Affichage : a ≈ −1,41 et b ≈ 33,4.</li><li>Équation : y = −1,41x + 33,4.</li><li>La droite de Mayer était y = −1,5x + 34 : les deux méthodes sont proches.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Sur certaines calculatrices, R² ne s’affiche pas tout de suite : il faut activer les « diagnostics » dans les réglages.</li><li>Fais un contrôle avec un point du tableau avant de continuer.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Mettre les y dans la liste 1 : la droite obtenue est fausse.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — La qualité de l’ajustement : R²</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>La calculatrice trouve toujours une droite, même si le nuage n’est pas du tout aligné.</p>
+    
+
+<p>Le nombre R² (coefficient de détermination) dit si cette droite est utile.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>R² est entre 0 et 1. Plus il est proche de 1, mieux la droite suit les points.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Lis R² sur l’écran de la régression.</li><li>Proche de 1 (par exemple 0,95) : bon ajustement, les prévisions sont raisonnables.</li><li>Loin de 1 (par exemple 0,3) : la droite ne résume pas le nuage.</li><li>Regarde toujours aussi la forme du nuage.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi regarder le nuage</p>
+    
+
+<ul><li>Un nuage un peu courbé peut avoir un R² assez grand.</li><li>Le nombre et le dessin se complètent.</li></ul>
+    
+
+<p>2. Ce que R² ne dit pas</p>
+    
+
+<ul><li>R² = 0,95 ne veut pas dire que 95 % des points sont sur la droite.</li><li>Il ne dit pas non plus qu’une grandeur est la cause de l’autre.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Chauffage de la sellerie.</p><ul><li>La calculatrice affiche R² ≈ 0,962.</li><li>C’est proche de 1 : la droite résume bien le nuage.</li><li>Le nuage est bien droit : on peut faire des prévisions entre 2 et 12 °C.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Pour comparer deux ajustements du même nuage, choisis le R² le plus proche de 1.</li><li>Écris toujours une phrase : « R² = … est proche de 1, donc… ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire que a grand veut dire bon ajustement. a donne la pente ; R² donne la qualité.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Écart = y mesuré − y donné par la droite.</li><li>La droite des moindres carrés est celle qui a la plus petite somme des carrés des écarts.</li><li>Calculatrice : deux listes, puis la régression linéaire ax + b.</li><li>R² proche de 1 : points presque alignés. R² proche de 0 : la droite n’apprend rien.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="2de" data-seance="S08" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — La vitesse moyenne</a></li><li><a href="#a02">Partie 2 — Calculer une distance</a></li><li><a href="#a03">Partie 3 — Calculer une durée</a></li><li><a href="#a04">Partie 4 — Tracer la distance selon la durée</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · 2de Pro · S08</span></div>
+    <h1>Séance 8 : Vitesse, distance et durée</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment calculer une vitesse moyenne, une distance ou une durée ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>EG4, 1-4 — Identifier des situations de proportionnalité et résoudre les problèmes associés</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>v = d ÷ t ; d = v × t ; t = d ÷ v.</li>
+            
+            <li>Les unités doivent aller ensemble : km et h donnent des km/h.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Calculer une vitesse moyenne.</li>
+            
+            <li>Calculer une distance parcourue.</li>
+            
+            <li>Calculer une durée de trajet.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : la vitesse moyenne, la distance parcourue, la durée d’un trajet.</p><p>En plus : tracer la distance selon la durée.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — 2de Pro</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 8</span> — Vitesse, distance et durée</h2><p>Trois notions : la vitesse, la distance, la durée. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. La vitesse moyenne</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>La vitesse moyenne dit quelle distance on parcourt, en moyenne, en une unité de temps : en 1 heure, en 1 minute…</p>
+    
+
+<p>Un cheval au trot à 15 km/h parcourt 15 km en 1 heure.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Vitesse moyenne = distance ÷ durée. Distance en km et durée en h → vitesse en km/h.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la distance et la durée.</li><li>Vérifie les unités (km et h, ou m et min).</li><li>Divise la distance par la durée.</li><li>Écris l’unité : km/h (ou m/min).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant avec « en 1 heure »</p>
+    
+
+<ul><li>Une jument fait 30 km en 2 h, à allure régulière.</li><li>En 1 h, elle fait la moitié : 30 ÷ 2 = 15 km. Sa vitesse est 15 km/h.</li></ul>
+    
+
+<p>2. Pourquoi « moyenne »</p>
+    
+
+<ul><li>Le cheval ne va pas toujours à la même allure (pas, trot, galop).</li><li>La vitesse moyenne, c’est la vitesse régulière qui ferait le même trajet dans le même temps.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée. Donne les vitesses en km/h, sauf si l’énoncé dit autre chose.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Un cheval parcourt 20 km en 2 h. Vitesse moyenne ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une randonnée de 36 km dure 4 h. Vitesse moyenne ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un trotteur fait 45 km en 3 h. Vitesse moyenne ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval au pas fait 3 km en 0,5 h. Vitesse moyenne ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval galope 1 000 m en 2 min. Vitesse en m/min ? (en m/min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une randonnée de 27 km dure 1,5 h. Vitesse moyenne ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Cheval A : 30 km en 3 h. Cheval B : 22 km en 2 h. Lequel est le plus rapide ? Choix : Le cheval A / Le cheval B / Ils vont aussi vite.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Calculer une distance</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Si on connaît la vitesse et la durée, on peut calculer la distance parcourue.</p>
+    
+
+<p>À 12 km/h pendant 2 h, on fait 12 km la première heure et 12 km la deuxième.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Distance = vitesse × durée (d = v × t).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la vitesse et la durée.</li><li>Vérifie que les unités vont ensemble (km/h avec des heures).</li><li>Multiplie la vitesse par la durée.</li><li>Écris l’unité : km.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant heure par heure</p>
+    
+
+<ul><li>À 12 km/h, chaque heure ajoute 12 km.</li><li>En 3 h : 12 + 12 + 12 = 3 × 12 = 36 km.</li></ul>
+    
+
+<p>2. Pourquoi c’est la même formule « retournée »</p>
+    
+
+<ul><li>v = d ÷ t veut dire : d partagé en t parts égales donne v.</li><li>Donc t parts de v redonnent d : d = v × t.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée. Donne les distances en km.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Un cheval va à 10 km/h pendant 3 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval va à 6 km/h pendant 2 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un trotteur va à 15 km/h pendant 4 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval va à 8 km/h pendant 0,5 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval va à 12 km/h pendant 2,5 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval galope à 600 m/min pendant 3 min. Distance en m ? (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Une randonnée : 2 h à 6 km/h, puis 1 h à 12 km/h. Distance totale ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Calculer une durée</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Si on connaît la distance et la vitesse, on peut calculer la durée du trajet.</p>
+    
+
+<p>On se demande : combien de fois la distance d’une heure tient-elle dans la distance totale ?</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Durée = distance ÷ vitesse (t = d ÷ v). km et km/h → durée en h.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la distance et la vitesse.</li><li>Divise la distance par la vitesse.</li><li>Le résultat est en heures (si v est en km/h).</li><li>Contrôle : vitesse × durée doit redonner la distance.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant avec « en 1 heure »</p>
+    
+
+<ul><li>À 10 km/h, on fait 10 km en 1 heure.</li><li>Pour 30 km, il faut 3 fois 10 km, donc 3 heures : 30 ÷ 10 = 3 h.</li></ul>
+    
+
+<p>2. Le triangle des trois formules</p>
+    
+
+<ul><li>d = v × t est la formule de départ.</li><li>Pour trouver t, on « défait » la multiplication par v : t = d ÷ v.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée. Donne les durées en heures (nombre décimal).</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — 40 km à 10 km/h. Durée ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>18 km à 6 km/h. Durée ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>30 km à 12 km/h. Durée ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>9 km à 6 km/h. Durée ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>2 400 m au galop à 600 m/min. Durée en min ? (en min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Un élève trouve 2,5 h et écrit « 2 h 50 min ». A-t-il raison ? Choix : Oui / Non, 2,5 h = 2 h 30 min / Non, 2,5 h = 2 h 05 min.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Tracer la distance selon la durée</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>À vitesse régulière, la distance est proportionnelle à la durée.</p>
+    
+
+<p>Le graphique est donc une droite qui part de l’origine.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Vitesse régulière : droite qui passe par (0 ; 0). Plus la vitesse est grande, plus la droite est pentue.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Remplis un tableau : la durée en haut, la distance en bas.</li><li>Place chaque point (durée ; distance) avec une petite croix.</li><li>Trace la droite à la règle, en partant de l’origine.</li><li>Pour lire : monte depuis la durée jusqu’à la droite, puis va à gauche.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi une droite</p>
+    
+
+<ul><li>Chaque heure ajoute la même distance : les points montent toujours du même pas.</li></ul>
+    
+
+<p>2. Pourquoi l’origine</p>
+    
+
+<ul><li>En 0 heure, le cheval a parcouru 0 km.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-tableau"><span>Un cheval trotte à 15 km/h. Complète le tableau.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Durée (h)</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>Distance (km)</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></li><li class="course-paper-trace"><span>Place les cinq points, puis trace la droite.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s08-distance.svg" alt="Repère vierge : durée de 0 à 4 h, distance de 0 à 60 km."></li><li><span>Lis sur ton graphique la distance parcourue en 3,5 h. Accepté à 1 km près. (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La droite d’un cheval à 9 km/h serait… Choix : plus pentue / moins pentue / la même.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>48 km en 4 h. Vitesse ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>9 km/h pendant 3 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>25 km à 10 km/h. Durée en h ? (en h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>16 km/h pendant 0,25 h. Distance ? (en km)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval fait 3 600 m en 6 min. Vitesse en m/min ? (en m/min)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>A : 40 km en 5 h ; B : 27 km en 3 h. Vitesse du plus rapide en km/h ? (en km/h)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Vitesse = distance ÷ durée (v = d ÷ t).</li><li>Distance = vitesse × durée (d = v × t).</li><li>Durée = distance ÷ vitesse (t = d ÷ v).</li><li>Unités qui vont ensemble : km, h et km/h ; m, s et m/s ; m, min et m/min.</li><li>Vitesse régulière : droite qui passe par (0 ; 0). Plus la vitesse est grande, plus la droite est pentue.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — La vitesse moyenne</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>La vitesse moyenne dit quelle distance on parcourt, en moyenne, en une unité de temps : en 1 heure, en 1 minute…</p>
+    
+
+<p>Un cheval au trot à 15 km/h parcourt 15 km en 1 heure.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Vitesse moyenne = distance ÷ durée. Distance en km et durée en h → vitesse en km/h.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la distance et la durée.</li><li>Vérifie les unités (km et h, ou m et min).</li><li>Divise la distance par la durée.</li><li>Écris l’unité : km/h (ou m/min).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant avec « en 1 heure »</p>
+    
+
+<ul><li>Une jument fait 30 km en 2 h, à allure régulière.</li><li>En 1 h, elle fait la moitié : 30 ÷ 2 = 15 km. Sa vitesse est 15 km/h.</li></ul>
+    
+
+<p>2. Pourquoi « moyenne »</p>
+    
+
+<ul><li>Le cheval ne va pas toujours à la même allure (pas, trot, galop).</li><li>La vitesse moyenne, c’est la vitesse régulière qui ferait le même trajet dans le même temps.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un attelage parcourt 35 km en 2,5 h. Quelle est sa vitesse moyenne ?</p><ul><li>v = d ÷ t = 35 ÷ 2,5.</li><li>v = 14 km/h.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>« km/h » se lit « kilomètres par heure » : on divise des km par des h.</li><li>Contrôle : 14 × 2,5 = 35 km.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Diviser la durée par la distance.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Calculer une distance</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Si on connaît la vitesse et la durée, on peut calculer la distance parcourue.</p>
+    
+
+<p>À 12 km/h pendant 2 h, on fait 12 km la première heure et 12 km la deuxième.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Distance = vitesse × durée (d = v × t).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la vitesse et la durée.</li><li>Vérifie que les unités vont ensemble (km/h avec des heures).</li><li>Multiplie la vitesse par la durée.</li><li>Écris l’unité : km.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant heure par heure</p>
+    
+
+<ul><li>À 12 km/h, chaque heure ajoute 12 km.</li><li>En 3 h : 12 + 12 + 12 = 3 × 12 = 36 km.</li></ul>
+    
+
+<p>2. Pourquoi c’est la même formule « retournée »</p>
+    
+
+<ul><li>v = d ÷ t veut dire : d partagé en t parts égales donne v.</li><li>Donc t parts de v redonnent d : d = v × t.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Une jument trotte à 13 km/h pendant 3 h. Quelle distance parcourt-elle ?</p><ul><li>d = v × t = 13 × 3.</li><li>d = 39 km.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Écris la formule avant de remplacer les lettres.</li><li>Pense « 13 km chaque heure » : 13 + 13 + 13.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Multiplier des km/h par des minutes : il faut d’abord écrire la durée en heures.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Calculer une durée</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Si on connaît la distance et la vitesse, on peut calculer la durée du trajet.</p>
+    
+
+<p>On se demande : combien de fois la distance d’une heure tient-elle dans la distance totale ?</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Durée = distance ÷ vitesse (t = d ÷ v). km et km/h → durée en h.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la distance et la vitesse.</li><li>Divise la distance par la vitesse.</li><li>Le résultat est en heures (si v est en km/h).</li><li>Contrôle : vitesse × durée doit redonner la distance.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. En raisonnant avec « en 1 heure »</p>
+    
+
+<ul><li>À 10 km/h, on fait 10 km en 1 heure.</li><li>Pour 30 km, il faut 3 fois 10 km, donc 3 heures : 30 ÷ 10 = 3 h.</li></ul>
+    
+
+<p>2. Le triangle des trois formules</p>
+    
+
+<ul><li>d = v × t est la formule de départ.</li><li>Pour trouver t, on « défait » la multiplication par v : t = d ÷ v.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Combien de temps faut-il pour 28 km à 8 km/h ?</p><ul><li>t = d ÷ v = 28 ÷ 8 = 3,5 h.</li><li>0,5 h, c’est une demi-heure : 3 h 30 min.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Encadre : en 3 h on fait 24 km, en 4 h on fait 32 km. La réponse est entre les deux.</li><li>Le résultat est en heures, avec une virgule : ce ne sont pas des minutes.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire 3 h 5 min ou 3 h 50 min pour 3,5 h.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a04">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a04" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Tracer la distance selon la durée</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>À vitesse régulière, la distance est proportionnelle à la durée.</p>
+    
+
+<p>Le graphique est donc une droite qui part de l’origine.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Vitesse régulière : droite qui passe par (0 ; 0). Plus la vitesse est grande, plus la droite est pentue.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Remplis un tableau : la durée en haut, la distance en bas.</li><li>Place chaque point (durée ; distance) avec une petite croix.</li><li>Trace la droite à la règle, en partant de l’origine.</li><li>Pour lire : monte depuis la durée jusqu’à la droite, puis va à gauche.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi une droite</p>
+    
+
+<ul><li>Chaque heure ajoute la même distance : les points montent toujours du même pas.</li></ul>
+    
+
+<p>2. Pourquoi l’origine</p>
+    
+
+<ul><li>En 0 heure, le cheval a parcouru 0 km.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-distance.svg" alt="Droite de la distance à 10 km/h : elle part de l’origine et passe par (2 ; 20) et (4 ; 40)." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un attelage avance à 10 km/h. Trace la distance selon la durée, puis lis la distance à 2,5 h.</p><ul><li>1 h → 10 km ; 2 h → 20 km ; 4 h → 40 km.</li><li>On place (1 ; 10), (2 ; 20), (4 ; 40) et on trace la droite depuis l’origine.</li><li>À 2,5 h, on lit 25 km. Contrôle : 10 × 2,5 = 25.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Choisis un point loin de l’origine : la droite sera plus précise.</li><li>Écris les noms et les unités sur les deux axes.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Relier les points à main levée : une droite se trace à la règle.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Vitesse = distance ÷ durée (v = d ÷ t).</li><li>Distance = vitesse × durée (d = v × t).</li><li>Durée = distance ÷ vitesse (t = d ÷ v).</li><li>Unités qui vont ensemble : km, h et km/h ; m, s et m/s ; m, min et m/min.</li><li>Vitesse régulière : droite qui passe par (0 ; 0). Plus la vitesse est grande, plus la droite est pentue.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a04">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

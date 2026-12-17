@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S27" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Décrire le lien entre deux grandeurs</a></li><li><a href="#a02">Partie 2 — Corrélation n’est pas cause</a></li><li><a href="#a03">Partie 3 — Écrire une conclusion prudente</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S27</span></div>
+    <h1>Séance 27 : Corrélation ou cause ?</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thèmes du programme</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Deux grandeurs varient ensemble : l’une est-elle la cause de l’autre ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétences travaillées</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Corrélation : deux grandeurs varient ensemble.</li>
+            
+            <li>Cause : changer l’une fait changer l’autre.</li>
+            
+            <li>Une cause commune peut expliquer une corrélation.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Décrire un lien positif, négatif ou absent.</li>
+            
+            <li>Trouver une autre explication à une corrélation.</li>
+            
+            <li>Écrire une conclusion prudente.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : décrire un lien, distinguer corrélation et cause, conclure avec prudence.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 27</span> — Corrélation ou cause ?</h2><p>Trois notions : décrire un lien, distinguer corrélation et cause, conclure avec prudence. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Décrire le lien entre deux grandeurs</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Deux grandeurs sont corrélées quand elles varient ensemble.</p>
+    
+
+<p>Le signe de a (le coefficient directeur) donne le sens ; R² donne la force du lien.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>a positif : lien positif. a négatif : lien négatif. R² proche de 0 : pas de lien en ligne droite.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde si le nuage monte ou descend.</li><li>Lis le signe de a.</li><li>Lis R² pour savoir si le lien est fort.</li><li>Écris une phrase : « quand … augmente, … a tendance à … ».</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « a tendance à »</p>
+    
+
+<ul><li>Les points ne sont pas tous sur la droite : il y a des exceptions.</li></ul>
+    
+
+<p>2. Pourquoi deux informations</p>
+    
+
+<ul><li>a dit dans quel sens et de combien. R² dit si on peut s’y fier.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Heures d’entraînement et note au concours : y = 0,6x + 8, R² = 0,88. Décris le lien.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Température et quantité de foin mangée : y = −0,15x + 11, R² = 0,91. Décris le lien.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Taille du cavalier et note au concours : y = 0,01x + 11, R² = 0,02. Décris le lien.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Dans le premier exercice, que veut dire 0,6 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Corrélation n’est pas cause</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Deux grandeurs peuvent varier ensemble sans que l’une agisse sur l’autre.</p>
+    
+
+<p>Souvent, une troisième grandeur agit sur les deux : c’est une cause commune.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Corrélation : elles varient ensemble. Cause : si on change l’une, l’autre change.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pose la question : « si je change A, est-ce que B change vraiment ? »</li><li>Cherche une cause commune : la saison, l’âge, le nombre d’habitants, le temps qui passe.</li><li>Cherche le sens inverse : c’est peut-être B qui agit sur A.</li><li>Pense aussi au hasard.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Un exemple connu</p>
+    
+
+<ul><li>Plus on vend de glaces, plus il y a de noyades.</li><li>Les glaces ne font pas couler les nageurs : c’est la chaleur qui fait vendre des glaces et qui remplit les plages.</li></ul>
+    
+
+<p>2. Comment prouver une cause</p>
+    
+
+<ul><li>On fait une expérience : deux groupes semblables, on change une seule chose, on compare.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>En été, les ventes de produit anti-mouches et les ventes de glaces augmentent ensemble. L’une provoque-t-elle l’autre ? Explique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>« Les chevaux qui portent une couverture sont plus souvent enrhumés. » Donne une autre explication que « la couverture enrhume ».</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>« Plus un cavalier a de médailles, plus sa selle est chère. » Une selle chère fait-elle gagner des médailles ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>« Plus un cheval mange de granulés, plus il prend de poids. » Corrélation ou cause ? Explique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Comment vérifier qu’un nouvel aliment fait vraiment grossir les poulains ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Écrire une conclusion prudente</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un titre de journal transforme souvent une corrélation en cause.</p>
+    
+
+<p>Savoir le voir est utile au travail et dans la vie de tous les jours.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Conclusion prudente : le lien observé, sa force, une autre explication possible, ce qu’il faudrait vérifier.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Phrase 1 : ce que montrent les données.</li><li>Phrase 2 : la force du lien (R², nombre de données).</li><li>Phrase 3 : une autre explication possible.</li><li>Phrase 4 : ce qu’il faudrait faire pour être sûr.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le nombre de données</p>
+    
+
+<ul><li>Avec 3 points, un alignement peut venir du hasard. Avec 200 points, c’est beaucoup plus solide.</li></ul>
+    
+
+<p>2. Pourquoi la source</p>
+    
+
+<ul><li>Un vendeur a intérêt à montrer que son produit est la cause.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Titre : « Monter à cheval rend meilleur à l’école : les cavaliers ont de meilleures notes. » Donne une autre explication possible.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Que faudrait-il comparer pour en être plus sûr ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Réécris le titre pour qu’il soit honnête.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Une étude sur 3 chevaux donne R² = 0,99. Faut-il s’y fier ? Explique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Invente deux grandeurs liées par une cause commune, dans le monde du cheval.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Lien positif : les deux grandeurs augmentent ensemble. Lien négatif : l’une augmente, l’autre diminue.</li><li>Une corrélation ne prouve pas une cause.</li><li>Autres explications : une cause commune, le sens inverse, le hasard.</li><li>Bonne phrase : « les deux varient ensemble ; pour parler de cause, il faut une expérience ou une explication ».</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Décrire le lien entre deux grandeurs</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Deux grandeurs sont corrélées quand elles varient ensemble.</p>
+    
+
+<p>Le signe de a (le coefficient directeur) donne le sens ; R² donne la force du lien.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>a positif : lien positif. a négatif : lien négatif. R² proche de 0 : pas de lien en ligne droite.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde si le nuage monte ou descend.</li><li>Lis le signe de a.</li><li>Lis R² pour savoir si le lien est fort.</li><li>Écris une phrase : « quand … augmente, … a tendance à … ».</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « a tendance à »</p>
+    
+
+<ul><li>Les points ne sont pas tous sur la droite : il y a des exceptions.</li></ul>
+    
+
+<p>2. Pourquoi deux informations</p>
+    
+
+<ul><li>a dit dans quel sens et de combien. R² dit si on peut s’y fier.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Âge d’un cheval adulte et vitesse de pointe : y = −0,9x + 62 et R² = 0,81 (données fictives).</p><ul><li>a = −0,9 est négatif : quand l’âge augmente, la vitesse a tendance à baisser.</li><li>R² = 0,81 : le lien est assez fort.</li><li>Chaque année en plus enlève environ 0,9 km/h.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Lis a avec ses unités : « 0,9 km/h en moins par année ».</li><li>Écris « a tendance à », pas « toujours ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Dire que le lien est faible parce que a est petit. La force du lien se lit avec R².</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Corrélation n’est pas cause</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Deux grandeurs peuvent varier ensemble sans que l’une agisse sur l’autre.</p>
+    
+
+<p>Souvent, une troisième grandeur agit sur les deux : c’est une cause commune.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Corrélation : elles varient ensemble. Cause : si on change l’une, l’autre change.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Pose la question : « si je change A, est-ce que B change vraiment ? »</li><li>Cherche une cause commune : la saison, l’âge, le nombre d’habitants, le temps qui passe.</li><li>Cherche le sens inverse : c’est peut-être B qui agit sur A.</li><li>Pense aussi au hasard.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Un exemple connu</p>
+    
+
+<ul><li>Plus on vend de glaces, plus il y a de noyades.</li><li>Les glaces ne font pas couler les nageurs : c’est la chaleur qui fait vendre des glaces et qui remplit les plages.</li></ul>
+    
+
+<p>2. Comment prouver une cause</p>
+    
+
+<ul><li>On fait une expérience : deux groupes semblables, on change une seule chose, on compare.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>« Plus une ville a de boulangeries, plus elle a de vols. » Les boulangeries provoquent-elles les vols ?</p><ul><li>Si on ferme une boulangerie, les vols ne baissent pas : ce n’est pas une cause.</li><li>Cause commune : le nombre d’habitants. Une grande ville a plus de boulangeries et aussi plus de vols.</li><li>Pour comparer, il faut des taux : nombre de vols pour 1 000 habitants.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Imagine que tu changes une seule grandeur : l’autre bouge-t-elle ?</li><li>Dans les données sur plusieurs années, le temps qui passe est souvent la cause commune.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire qu’un R² très proche de 1 prouve une cause. Il prouve seulement que les points sont alignés.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Écrire une conclusion prudente</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un titre de journal transforme souvent une corrélation en cause.</p>
+    
+
+<p>Savoir le voir est utile au travail et dans la vie de tous les jours.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Conclusion prudente : le lien observé, sa force, une autre explication possible, ce qu’il faudrait vérifier.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Phrase 1 : ce que montrent les données.</li><li>Phrase 2 : la force du lien (R², nombre de données).</li><li>Phrase 3 : une autre explication possible.</li><li>Phrase 4 : ce qu’il faudrait faire pour être sûr.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le nombre de données</p>
+    
+
+<ul><li>Avec 3 points, un alignement peut venir du hasard. Avec 200 points, c’est beaucoup plus solide.</li></ul>
+    
+
+<p>2. Pourquoi la source</p>
+    
+
+<ul><li>Un vendeur a intérêt à montrer que son produit est la cause.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Publicité : « Les chevaux qui prennent notre complément ont un poil plus brillant. »</p><ul><li>Données : les chevaux qui prennent le complément ont plus souvent un poil brillant.</li><li>On ne connaît ni le nombre de chevaux ni R².</li><li>Autre explication : leurs propriétaires les soignent mieux en général.</li><li>Pour être sûr : donner le complément à la moitié d’un groupe de chevaux semblables.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Cherche qui a écrit la phrase, et ce qu’il a à vendre.</li><li>Remplace « provoque » par « va avec » : la phrase devient honnête.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Répondre seulement « c’est faux ». On ne sait pas : il faut dire ce qui manque.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Lien positif : les deux grandeurs augmentent ensemble. Lien négatif : l’une augmente, l’autre diminue.</li><li>Une corrélation ne prouve pas une cause.</li><li>Autres explications : une cause commune, le sens inverse, le hasard.</li><li>Bonne phrase : « les deux varient ensemble ; pour parler de cause, il faut une expérience ou une explication ».</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

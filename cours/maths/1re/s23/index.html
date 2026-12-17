@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S23" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — La forme du nuage</a></li><li><a href="#a02">Partie 2 — Trouver l’équation de la droite</a></li><li><a href="#a03">Partie 3 — Utiliser l’équation</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S23</span></div>
+    <h1>Séance 23 : Tracer une droite au jugé</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thèmes du programme</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment résumer un nuage de points par une droite, et trouver son équation ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétences travaillées</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Une droite d’ajustement passe au plus près des points d’un nuage.</li>
+            
+            <li>Équation : y = ax + b ; a est le coefficient directeur, b l’ordonnée à l’origine.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Dire si un nuage peut être résumé par une droite.</li>
+            
+            <li>Tracer une droite au jugé.</li>
+            
+            <li>Trouver son équation avec deux points, et l’utiliser.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : la forme du nuage, l’équation d’une droite à partir de deux points, utiliser cette équation.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 23</span> — Tracer une droite au jugé</h2><p>Trois notions : la forme du nuage, l’équation d’une droite à partir de deux points, utiliser cette équation. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. La forme du nuage</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un nuage de points montre le lien entre deux grandeurs.</p>
+    
+
+<p>S’il ressemble à un trait épais, on peut le résumer par une droite : c’est un ajustement affine.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Nuage allongé et presque droit : on peut ajuster par une droite. Nuage courbe ou éparpillé : non.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde le nuage de loin, sans t’arrêter à un point.</li><li>Points qui montent : quand x augmente, y augmente. Points qui descendent : y diminue.</li><li>Demande-toi si une règle pourrait suivre presque tous les points.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « au jugé »</p>
+    
+
+<ul><li>On trace à l’œil : deux élèves peuvent tracer deux droites un peu différentes, et avoir raison tous les deux.</li><li>La droite doit laisser à peu près autant de points au-dessus qu’en dessous.</li></ul>
+    
+
+<p>2. Pourquoi pas toujours une droite</p>
+    
+
+<ul><li>Si le nuage tourne, la droite se trompe beaucoup à certains endroits.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s23-trois-nuages.svg" alt="Trois nuages de points A, B et C." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Lequel des trois nuages peut-on résumer par une droite ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pourquoi ne peut-on pas utiliser une droite pour le nuage B ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Que peut-on dire du lien entre x et y dans le nuage C ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Trouver l’équation de la droite</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Une droite (non verticale) a une équation y = ax + b.</p>
+    
+
+<p>a dit de combien y change quand x augmente de 1. b est la valeur de y quand x = 0.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>a = (yB − yA) ÷ (xB − xA). Puis b = yA − a × xA.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Choisis deux points A et B sur la droite, loin l’un de l’autre.</li><li>Calcule a : différence des y ÷ différence des x.</li><li>Calcule b en remplaçant x et y par les coordonnées de A.</li><li>Contrôle avec le point B.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi diviser</p>
+    
+
+<ul><li>De A à B, y change d’une certaine quantité pendant que x avance.</li><li>En divisant, on trouve le changement pour une seule unité de x.</li></ul>
+    
+
+<p>2. Pourquoi deux points éloignés</p>
+    
+
+<ul><li>Une petite erreur de lecture compte beaucoup si les points sont proches, et très peu s’ils sont loin.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Le tableau sert pour les exercices 5 et 6 (données fictives).</p>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Nombre de chevaux x</th><th scope="col">5</th><th scope="col">10</th><th scope="col">15</th><th scope="col">20</th><th scope="col">25</th><th scope="col">30</th></tr></thead><tbody><tr><td>Facture d’eau y (€ par mois)</td><td>60</td><td>85</td><td>125</td><td>135</td><td>170</td><td>190</td></tr></tbody></table></div>
+    
+
+
+            <ol class="course-paper-questions"><li><span>La droite passe par A(0 ; 10) et B(5 ; 30). Trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La droite passe par A(2 ; 9) et B(6 ; 21). Trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La droite passe par A(10 ; 50) et B(30 ; 20). Trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La droite passe par A(4 ; 7) et B(12 ; 11). Trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-trace"><span>Place les 6 points du tableau, puis trace une droite au jugé. 1 petit carreau = 1 cheval en bas et 10 € à gauche.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s23-tracer-eau.svg" alt="Repère vierge : nombre de chevaux de 0 à 35, facture d’eau de 0 à 220 €."></li><li><span>Choisis deux points éloignés sur ta droite et trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Utiliser l’équation</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>L’équation remplace le nuage : elle donne une estimation de y pour n’importe quel x proche des mesures.</p>
+    
+
+<p>Elle sert aussi dans l’autre sens : trouver x quand on connaît y.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Chercher y : on remplace x. Chercher x : on résout ax + b = y.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris l’équation.</li><li>Remplace la lettre que tu connais.</li><li>Calcule, ou résous l’équation.</li><li>Réponds par une phrase avec l’unité et le mot « environ ».</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « environ »</p>
+    
+
+<ul><li>Les points ne sont pas exactement sur la droite : le résultat est une estimation.</li></ul>
+    
+
+<p>2. Le sens de a et b</p>
+    
+
+<ul><li>Pour un coût : b est la part fixe (un abonnement), a est le prix d’une unité de plus.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Léo a trouvé y = 5,5x + 35 pour la facture d’eau. Estime la facture pour 12 chevaux. (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Estime la facture pour 22 chevaux. (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour combien de chevaux la facture est-elle d’environ 200 € ? (en chevaux)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Que représentent 35 et 5,5 dans cette situation ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Droite y = −0,8x + 24. Calcule y pour x = 10.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Même droite : pour quel x a-t-on y = 12 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>La droite passe par A(1 ; 2,5) et B(5 ; 10,5). Trouve son équation.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Droite y = 7x − 12. Pour quel x a-t-on y = 30 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>On ajuste par une droite seulement si le nuage est allongé, presque droit.</li><li>Au jugé : on place la règle pour avoir à peu près autant de points au-dessus qu’en dessous.</li><li>a = (yB − yA) ÷ (xB − xA), puis b = yA − a × xA.</li><li>On remplace x pour trouver y ; on résout une équation pour trouver x.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — La forme du nuage</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un nuage de points montre le lien entre deux grandeurs.</p>
+    
+
+<p>S’il ressemble à un trait épais, on peut le résumer par une droite : c’est un ajustement affine.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Nuage allongé et presque droit : on peut ajuster par une droite. Nuage courbe ou éparpillé : non.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde le nuage de loin, sans t’arrêter à un point.</li><li>Points qui montent : quand x augmente, y augmente. Points qui descendent : y diminue.</li><li>Demande-toi si une règle pourrait suivre presque tous les points.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « au jugé »</p>
+    
+
+<ul><li>On trace à l’œil : deux élèves peuvent tracer deux droites un peu différentes, et avoir raison tous les deux.</li><li>La droite doit laisser à peu près autant de points au-dessus qu’en dessous.</li></ul>
+    
+
+<p>2. Pourquoi pas toujours une droite</p>
+    
+
+<ul><li>Si le nuage tourne, la droite se trompe beaucoup à certains endroits.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s23-cours-camion.svg" alt="Nuage de quatre points presque alignés et droite qui passe au plus près." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Distance parcourue et gazole consommé par un camion (données fictives).</p><ul><li>Les quatre points montent : plus la distance est grande, plus la consommation est grande.</li><li>Ils sont presque alignés : on peut tracer une droite.</li><li>Deux points sont au-dessus de la droite, deux en dessous : elle est bien placée.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Utilise une règle transparente : tu vois les points des deux côtés.</li><li>Ferme un œil et regarde la feuille de côté : l’alignement saute aux yeux.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Relier les points l’un après l’autre. Une droite d’ajustement ne passe pas par tous les points.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Trouver l’équation de la droite</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Une droite (non verticale) a une équation y = ax + b.</p>
+    
+
+<p>a dit de combien y change quand x augmente de 1. b est la valeur de y quand x = 0.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>a = (yB − yA) ÷ (xB − xA). Puis b = yA − a × xA.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Choisis deux points A et B sur la droite, loin l’un de l’autre.</li><li>Calcule a : différence des y ÷ différence des x.</li><li>Calcule b en remplaçant x et y par les coordonnées de A.</li><li>Contrôle avec le point B.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi diviser</p>
+    
+
+<ul><li>De A à B, y change d’une certaine quantité pendant que x avance.</li><li>En divisant, on trouve le changement pour une seule unité de x.</li></ul>
+    
+
+<p>2. Pourquoi deux points éloignés</p>
+    
+
+<ul><li>Une petite erreur de lecture compte beaucoup si les points sont proches, et très peu s’ils sont loin.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>La droite du camion passe par A(100 ; 12) et B(400 ; 39).</p><ul><li>a = (39 − 12) ÷ (400 − 100) = 27 ÷ 300 = 0,09.</li><li>b = 12 − 0,09 × 100 = 12 − 9 = 3.</li><li>Équation : y = 0,09x + 3.</li><li>Contrôle avec B : 0,09 × 400 + 3 = 39.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Choisis des points où la droite croise le quadrillage : la lecture est exacte.</li><li>Droite qui descend : a doit être négatif. Vérifie le signe avec le dessin.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Calculer la différence des x divisée par la différence des y. C’est y en haut, x en bas.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Utiliser l’équation</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>L’équation remplace le nuage : elle donne une estimation de y pour n’importe quel x proche des mesures.</p>
+    
+
+<p>Elle sert aussi dans l’autre sens : trouver x quand on connaît y.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Chercher y : on remplace x. Chercher x : on résout ax + b = y.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris l’équation.</li><li>Remplace la lettre que tu connais.</li><li>Calcule, ou résous l’équation.</li><li>Réponds par une phrase avec l’unité et le mot « environ ».</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « environ »</p>
+    
+
+<ul><li>Les points ne sont pas exactement sur la droite : le résultat est une estimation.</li></ul>
+    
+
+<p>2. Le sens de a et b</p>
+    
+
+<ul><li>Pour un coût : b est la part fixe (un abonnement), a est le prix d’une unité de plus.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Camion : y = 0,09x + 3.</p><ul><li>Trajet de 250 km : 0,09 × 250 + 3 = 25,5 L environ.</li><li>Avec 30 L : 0,09x + 3 = 30, donc 0,09x = 27 et x = 27 ÷ 0,09 = 300 km environ.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Place ta réponse sur le graphique : elle doit tomber sur la droite.</li><li>Écris « x = » ou « y = » avant de calculer, pour ne pas les confondre.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Remplacer y alors qu’on te donne x.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>On ajuste par une droite seulement si le nuage est allongé, presque droit.</li><li>Au jugé : on place la règle pour avoir à peu près autant de points au-dessus qu’en dessous.</li><li>a = (yB − yA) ÷ (xB − xA), puis b = yA − a × xA.</li><li>On remplace x pour trouver y ; on résout une équation pour trouver x.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

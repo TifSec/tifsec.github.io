@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S44" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Le tableau d’un test</a></li><li><a href="#a02">Partie 2 — La qualité d’un test</a></li><li><a href="#a03">Partie 3 — Que penser d’un test positif ?</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S44</span></div>
+    <h1>Séance 44 : Un test positif : le cheval est-il malade ?</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Un test sanitaire est positif. Quelle est la vraie probabilité que le cheval soit malade ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Un test peut se tromper dans les deux sens : faux positif, faux négatif.</li>
+            
+            <li>Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Remplir le tableau d’un test.</li>
+            
+            <li>Calculer la probabilité d’être malade quand le test est positif.</li>
+            
+            <li>Expliquer un résultat surprenant.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : le tableau d’un test, la qualité d’un test, que penser d’un test positif.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 44</span> — Un test positif : le cheval est-il malade ?</h2><p>Trois notions : le tableau d’un test, la qualité d’un test, que penser d’un test positif. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Le tableau d’un test</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le test donne « positif » ou « négatif ». La réalité est « malade » ou « sain ».</p>
+    
+
+<p>En croisant les deux, on obtient quatre cas.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Vrai positif, faux positif, vrai négatif, faux négatif : le mot « faux » veut dire « le test s’est trompé ».</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Choisis un total, par exemple 1 000 chevaux.</li><li>Calcule le nombre de malades, puis de sains.</li><li>Répartis les malades avec la sensibilité, les sains avec la spécificité.</li><li>Complète les totaux.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux erreurs</p>
+    
+
+<ul><li>Faux négatif : un cheval malade passe inaperçu et peut contaminer les autres.</li><li>Faux positif : un cheval sain est isolé pour rien.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Dans une région, 5 % des chevaux ont une maladie contagieuse. Un test a une sensibilité de 90 % et une spécificité de 92 % (données fictives).</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-tableau"><span>Complète le tableau pour 1 000 chevaux.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col"></th><th scope="col">Test positif</th><th scope="col">Test négatif</th><th scope="col">Total</th></tr></thead><tbody><tr><td>Malade</td><td></td><td></td><td></td></tr><tr><td>Sain</td><td></td><td></td><td></td></tr><tr><td>Total</td><td></td><td></td><td>1 000</td></tr></tbody></table></div></li><li><span>Combien y a-t-il de faux positifs ? (en chevaux)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Combien y a-t-il de faux négatifs ? (en chevaux)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle est l’erreur la plus grave pour l’écurie ? Explique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. La qualité d’un test</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Deux nombres décrivent un test : la sensibilité et la spécificité.</p>
+    
+
+<p>Ce sont des probabilités conditionnelles.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Sensibilité : garde la ligne « malade », divise les positifs par le total des malades.</li><li>Spécificité : garde la ligne « sain », divise les négatifs par le total des sains.</li><li>Plus ces nombres sont proches de 100 %, meilleur est le test.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux nombres</p>
+    
+
+<ul><li>Un test qui dit toujours « positif » détecte tous les malades, mais il se trompe pour tous les sains. Un seul nombre ne suffit pas.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Un test : 120 malades dont 102 positifs. Quelle est la sensibilité ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>300 sains dont 291 négatifs. Quelle est la spécificité ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un test a une sensibilité de 100 % et une spécificité de 50 %. Que veulent dire ces nombres ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Que penser d’un test positif ?</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Le propriétaire voit « positif ». Il veut savoir : mon cheval est-il malade ?</p>
+    
+
+<p>C’est la probabilité d’être malade, sachant que le test est positif.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>P(malade sachant positif) = vrais positifs ÷ tous les positifs.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Garde la colonne « positif ».</li><li>Lis les vrais positifs.</li><li>Divise par le total des positifs.</li><li>Interprète avec une phrase.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le résultat surprend</p>
+    
+
+<ul><li>Si la maladie est rare, il y a énormément de chevaux sains. Même une petite erreur sur eux donne beaucoup de faux positifs.</li></ul>
+    
+
+<p>2. Que faire</p>
+    
+
+<ul><li>On refait un second test, souvent d’un autre type, avant de conclure.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Un cheval de la région a un test positif. Quelle est la probabilité qu’il soit malade ? Arrondis au centième.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un cheval a un test négatif. Quelle est la probabilité qu’il soit sain ? Arrondis au millième.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-tableau"><span>Lors d’une épidémie, 40 % des chevaux sont malades. Même test, 1 000 chevaux. Complète.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col"></th><th scope="col">Test positif</th><th scope="col">Test négatif</th><th scope="col">Total</th></tr></thead><tbody><tr><td>Malade</td><td></td><td></td><td></td></tr><tr><td>Sain</td><td></td><td></td><td></td></tr></tbody></table></div></li><li><span>Dans ce cas, quelle est la probabilité d’être malade quand le test est positif ? Arrondis au centième.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Le test est le même. Pourquoi le résultat a-t-il changé ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Vrai positif : malade et test positif. Faux positif : sain et test positif.</li><li>Sensibilité = malades détectés ÷ tous les malades.</li><li>Spécificité = sains avec test négatif ÷ tous les sains.</li><li>Probabilité d’être malade sachant positif = vrais positifs ÷ tous les positifs.</li><li>Maladie rare : beaucoup de positifs sont de faux positifs. On refait un test.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Le tableau d’un test</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le test donne « positif » ou « négatif ». La réalité est « malade » ou « sain ».</p>
+    
+
+<p>En croisant les deux, on obtient quatre cas.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Vrai positif, faux positif, vrai négatif, faux négatif : le mot « faux » veut dire « le test s’est trompé ».</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Choisis un total, par exemple 1 000 chevaux.</li><li>Calcule le nombre de malades, puis de sains.</li><li>Répartis les malades avec la sensibilité, les sains avec la spécificité.</li><li>Complète les totaux.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux erreurs</p>
+    
+
+<ul><li>Faux négatif : un cheval malade passe inaperçu et peut contaminer les autres.</li><li>Faux positif : un cheval sain est isolé pour rien.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col"></th><th scope="col">Test positif</th><th scope="col">Test négatif</th><th scope="col">Total</th></tr></thead><tbody><tr><td>Malade</td><td>38</td><td>2</td><td>40</td></tr><tr><td>Sain</td><td>98</td><td>1 862</td><td>1 960</td></tr><tr><td>Total</td><td>136</td><td>1 864</td><td>2 000</td></tr></tbody></table></div>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>2 000 chevaux, 2 % malades, sensibilité 95 %, spécificité 95 % (données fictives).</p><ul><li>Malades : 2 000 × 0,02 = 40. Positifs : 40 × 0,95 = 38. Faux négatifs : 2.</li><li>Sains : 1 960. Négatifs : 1 960 × 0,95 = 1 862. Faux positifs : 98.</li><li>Total des positifs : 38 + 98 = 136.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Commence toujours par la colonne « Total ».</li><li>Faux négatif = malade, mais test négatif. Lis les deux mots.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Calculer 95 % de 2 000 : chaque pourcentage porte sur son groupe.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — La qualité d’un test</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Deux nombres décrivent un test : la sensibilité et la spécificité.</p>
+    
+
+<p>Ce sont des probabilités conditionnelles.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Sensibilité : garde la ligne « malade », divise les positifs par le total des malades.</li><li>Spécificité : garde la ligne « sain », divise les négatifs par le total des sains.</li><li>Plus ces nombres sont proches de 100 %, meilleur est le test.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi deux nombres</p>
+    
+
+<ul><li>Un test qui dit toujours « positif » détecte tous les malades, mais il se trompe pour tous les sains. Un seul nombre ne suffit pas.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>80 malades dont 76 positifs ; 400 sains dont 340 négatifs.</p><ul><li>Sensibilité : 76 ÷ 80 = 0,95, soit 95 %.</li><li>Spécificité : 340 ÷ 400 = 0,85, soit 85 %.</li><li>Ce test rate peu de malades, mais il alerte souvent pour rien.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>SENsibilité : il SENT les malades.</li><li>Spécificité : il reconnaît les sains.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Diviser les positifs malades par tous les positifs : ce n’est pas la sensibilité.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Que penser d’un test positif ?</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le propriétaire voit « positif ». Il veut savoir : mon cheval est-il malade ?</p>
+    
+
+<p>C’est la probabilité d’être malade, sachant que le test est positif.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>P(malade sachant positif) = vrais positifs ÷ tous les positifs.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Garde la colonne « positif ».</li><li>Lis les vrais positifs.</li><li>Divise par le total des positifs.</li><li>Interprète avec une phrase.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le résultat surprend</p>
+    
+
+<ul><li>Si la maladie est rare, il y a énormément de chevaux sains. Même une petite erreur sur eux donne beaucoup de faux positifs.</li></ul>
+    
+
+<p>2. Que faire</p>
+    
+
+<ul><li>On refait un second test, souvent d’un autre type, avant de conclure.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>2 000 chevaux : 38 vrais positifs, 98 faux positifs.</p><ul><li>P(malade sachant positif) = 38 ÷ 136 ≈ 0,28 : 28 %.</li><li>P(sain sachant négatif) = 1 862 ÷ 1 864 ≈ 0,999 : un test négatif est très rassurant.</li><li>On refait un test aux 136 chevaux positifs.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Dessine 100 petits chevaux et colorie-les : on voit bien la foule des chevaux sains.</li><li>Plus la maladie est fréquente, plus un test positif est fiable.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Répondre 95 % : c’est la sensibilité, une autre question.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Vrai positif : malade et test positif. Faux positif : sain et test positif.</li><li>Sensibilité = malades détectés ÷ tous les malades.</li><li>Spécificité = sains avec test négatif ÷ tous les sains.</li><li>Probabilité d’être malade sachant positif = vrais positifs ÷ tous les positifs.</li><li>Maladie rare : beaucoup de positifs sont de faux positifs. On refait un test.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

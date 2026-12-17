@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S33" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Modéliser</a></li><li><a href="#a02">Partie 2 — Résoudre</a></li><li><a href="#a03">Partie 3 — Conclure</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S33</span></div>
+    <h1>Séance 33 : Un problème d’optimisation complet</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment trouver la meilleure solution d’un problème, et la justifier ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Optimiser : chercher la plus grande ou la plus petite valeur possible.</li>
+            
+            <li>Trois étapes : modéliser, résoudre, conclure.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Transformer un énoncé en fonction.</li>
+            
+            <li>Trouver le maximum par le sommet.</li>
+            
+            <li>Répondre au problème par une phrase, avec les bonnes unités.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : modéliser, résoudre, conclure.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 33</span> — Un problème d’optimisation complet</h2><p>Trois notions : modéliser, résoudre, conclure. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Modéliser</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Modéliser, c’est traduire une situation en calculs.</p>
+    
+
+<p>On choisit une inconnue x, puis on écrit tout le reste avec x.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Une inconnue, une phrase qui dit ce que x représente, puis la fonction à optimiser.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Fais un schéma et place x.</li><li>Écris : « x est … (unité) ».</li><li>Écris les autres grandeurs avec x.</li><li>Écris la fonction, et dis entre quelles valeurs x peut aller.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi limiter x</p>
+    
+
+<ul><li>Une longueur ne peut pas être négative. Ces limites évitent les réponses impossibles.</li></ul>
+    
+
+<p>2. Pourquoi un schéma</p>
+    
+
+<ul><li>On voit tout de suite quels côtés demandent de la clôture.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Problème 1. Un éleveur veut un paddock rectangulaire contre le mur de la grange. Il a 120 m de clôture pour les trois autres côtés. Il cherche la plus grande aire.</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s33-mur.svg" alt="Paddock rectangulaire contre un mur : deux côtés de longueur x et un grand côté inconnu." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>On a 120 m de clôture pour trois côtés. Si x = 10 m, quelle est la longueur du grand côté ? (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle est alors l’aire ? (en m²)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écris la longueur du grand côté avec x.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écris l’aire A(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Entre quelles valeurs x peut-il aller ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Résoudre</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>La fonction est du second degré avec a négatif : elle a un maximum, au sommet.</p>
+    
+
+<p>On le trouve par le calcul, et on vérifie sur la courbe.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Racines, puis milieu des racines : c’est le meilleur x. Puis on calcule la valeur maximale.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Résous f(x) = 0 pour trouver les deux racines.</li><li>Calcule le milieu : c’est le x du sommet.</li><li>Calcule f de ce nombre : c’est le maximum.</li><li>Vérifie avec un x juste avant et un x juste après.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un maximum</p>
+    
+
+<ul><li>En développant, le nombre devant x² est négatif : la parabole est ouverte vers le bas.</li></ul>
+    
+
+<p>2. Pourquoi vérifier avant et après</p>
+    
+
+<ul><li>Si les deux résultats voisins sont plus petits, on est bien au sommet.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Trouve les racines de A(x) = x(120 − 2x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour quelle largeur l’aire est-elle la plus grande ? (en m)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle est l’aire maximale ? (en m²)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li class="course-paper-tableau"><span>Complète le tableau de valeurs.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">x (m)</th><th scope="col">0</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">40</th><th scope="col">50</th><th scope="col">60</th></tr></thead><tbody><tr><td>A(x) (m²)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></li><li class="course-paper-trace"><span>Trace la courbe et marque le sommet. 1 petit carreau = 2 m en bas et 100 m² à gauche.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s33-tracer-aire.svg" alt="Repère vierge : largeur de 0 à 60 m, aire de 0 à 2 000 m²."></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Conclure</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un calcul juste ne suffit pas : il faut répondre à la question posée.</p>
+    
+
+<p>On revient au problème, on donne les mesures et on vérifie que c’est possible.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Conclusion : la meilleure valeur de x, le résultat maximal, les autres mesures, les unités.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Relis la question.</li><li>Donne toutes les mesures demandées.</li><li>Vérifie que la contrainte est respectée (longueur de clôture, budget…).</li><li>Écris une phrase complète.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi vérifier la contrainte</p>
+    
+
+<ul><li>Si la clôture totale n’est pas la bonne, il y a une erreur quelque part.</li></ul>
+    
+
+<p>2. Le même raisonnement ailleurs</p>
+    
+
+<ul><li>Prix d’un stage : si on baisse le prix, on a plus de clients. La recette a un maximum, comme l’aire.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Problème 2. Un club vend une sortie à 20 € : 30 cavaliers viennent. À chaque baisse de 1 €, 3 cavaliers de plus viennent.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Problème 1 : écris la conclusion. Donne les dimensions du paddock et vérifie la longueur de clôture.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Problème 2 : x est la baisse du prix en euros. Écris le prix, le nombre de cavaliers, puis la recette R(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Trouve les racines de R(x).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle baisse donne la plus grande recette ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Conclus : quel prix choisir, combien de cavaliers, quelle recette ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Trouve deux nombres dont la somme est 26 et dont le produit est le plus grand possible.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Modéliser : choisir x, écrire les autres grandeurs avec x, écrire la fonction.</li><li>Résoudre : racines, milieu des racines, valeur au sommet.</li><li>Conclure : revenir au problème, avec les unités, et vérifier que c’est possible.</li><li>Le meilleur x n’est pas la meilleure valeur : on donne les deux.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Modéliser</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Modéliser, c’est traduire une situation en calculs.</p>
+    
+
+<p>On choisit une inconnue x, puis on écrit tout le reste avec x.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Une inconnue, une phrase qui dit ce que x représente, puis la fonction à optimiser.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Fais un schéma et place x.</li><li>Écris : « x est … (unité) ».</li><li>Écris les autres grandeurs avec x.</li><li>Écris la fonction, et dis entre quelles valeurs x peut aller.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi limiter x</p>
+    
+
+<ul><li>Une longueur ne peut pas être négative. Ces limites évitent les réponses impossibles.</li></ul>
+    
+
+<p>2. Pourquoi un schéma</p>
+    
+
+<ul><li>On voit tout de suite quels côtés demandent de la clôture.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s33-cours-mur.svg" alt="Enclos rectangulaire contre un mur : deux côtés x et un côté 80 − 2x." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Enclos contre un mur, avec 80 m de clôture pour trois côtés.</p><ul><li>x est la largeur, en mètres. Les deux largeurs prennent 2x.</li><li>Il reste 80 − 2x pour la longueur.</li><li>Aire : A(x) = x(80 − 2x), pour x entre 0 et 40.</li><li>Contrôle avec x = 10 : 10 × (80 − 20) = 10 × 60 = 600 m².</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Teste ta formule avec un nombre simple, et refais le calcul sur le schéma.</li><li>Souligne dans l’énoncé ce qui est fixé (la clôture) et ce qu’on cherche (l’aire).</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Compter quatre côtés alors que le mur en remplace un.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Résoudre</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>La fonction est du second degré avec a négatif : elle a un maximum, au sommet.</p>
+    
+
+<p>On le trouve par le calcul, et on vérifie sur la courbe.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Racines, puis milieu des racines : c’est le meilleur x. Puis on calcule la valeur maximale.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Résous f(x) = 0 pour trouver les deux racines.</li><li>Calcule le milieu : c’est le x du sommet.</li><li>Calcule f de ce nombre : c’est le maximum.</li><li>Vérifie avec un x juste avant et un x juste après.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi un maximum</p>
+    
+
+<ul><li>En développant, le nombre devant x² est négatif : la parabole est ouverte vers le bas.</li></ul>
+    
+
+<p>2. Pourquoi vérifier avant et après</p>
+    
+
+<ul><li>Si les deux résultats voisins sont plus petits, on est bien au sommet.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>A(x) = x(80 − 2x).</p><ul><li>Racines : x = 0, et 80 − 2x = 0 donc x = 40.</li><li>Milieu : (0 + 40) ÷ 2 = 20.</li><li>A(20) = 20 × (80 − 40) = 20 × 40 = 800 m².</li><li>Vérification : A(19) = 19 × 42 = 798 et A(21) = 21 × 38 = 798.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Pas besoin de développer : la forme factorisée donne les racines tout de suite.</li><li>Les deux résultats voisins sont égaux : c’est le signe que le sommet est juste.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Prendre le milieu de la clôture (40) au lieu du milieu des racines.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Conclure</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un calcul juste ne suffit pas : il faut répondre à la question posée.</p>
+    
+
+<p>On revient au problème, on donne les mesures et on vérifie que c’est possible.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Conclusion : la meilleure valeur de x, le résultat maximal, les autres mesures, les unités.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Relis la question.</li><li>Donne toutes les mesures demandées.</li><li>Vérifie que la contrainte est respectée (longueur de clôture, budget…).</li><li>Écris une phrase complète.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi vérifier la contrainte</p>
+    
+
+<ul><li>Si la clôture totale n’est pas la bonne, il y a une erreur quelque part.</li></ul>
+    
+
+<p>2. Le même raisonnement ailleurs</p>
+    
+
+<ul><li>Prix d’un stage : si on baisse le prix, on a plus de clients. La recette a un maximum, comme l’aire.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un club vend 40 places de spectacle à 30 €. À chaque baisse de 1 €, il vend 2 places de plus. Quel prix choisir ?</p><ul><li>x est la baisse en euros. Prix : 30 − x. Places : 40 + 2x. Recette : R(x) = (30 − x)(40 + 2x).</li><li>Racines : 30 et −20. Milieu : (30 − 20) ÷ 2 = 5.</li><li>R(5) = 25 × 50 = 1 250 €, contre 30 × 40 = 1 200 € au départ.</li><li>Conclusion : le club doit vendre la place 25 €. Il en vendra 50, pour une recette de 1 250 €.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Compare toujours avec la situation de départ : gagne-t-on vraiment quelque chose ?</li><li>Réponds avec les mots du problème : « 25 € la place », pas « x = 5 ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Donner x = 5 comme prix. x est la baisse, pas le prix.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Modéliser : choisir x, écrire les autres grandeurs avec x, écrire la fonction.</li><li>Résoudre : racines, milieu des racines, valeur au sommet.</li><li>Conclure : revenir au problème, avec les unités, et vérifier que c’est possible.</li><li>Le meilleur x n’est pas la meilleure valeur : on donne les deux.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a03">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

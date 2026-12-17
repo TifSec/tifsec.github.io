@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S19" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Reconnaître le type de suite</a></li><li><a href="#a02">Partie 2 — Modéliser une situation</a></li><li><a href="#a03">Partie 3 — Comparer deux évolutions</a></li><li><a href="#a05">Partie 4 — Comparer deux suites sur un graphique</a></li><li><a href="#a06">Partie 5 — Géométrie : convertir</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S19</span></div>
+    <h1>Séance 19 : Arithmétique ou géométrique ?</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.3 — Exploiter la modélisation d’un phénomène</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment savoir si une situation se modélise par une suite arithmétique ou géométrique, et comparer deux évolutions ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.3 — Exploiter la modélisation d’un phénomène</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Même quantité ajoutée : arithmétique (uₙ = u₀ + n r).</li>
+            
+            <li>Même pourcentage : géométrique (uₙ = u₀ × qⁿ).</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Reconnaître le type d’une suite à partir de ses termes.</li>
+            
+            <li>Modéliser une situation par la bonne suite.</li>
+            
+            <li>Comparer deux évolutions et dire quand l’une dépasse l’autre.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : reconnaître le type de suite, modéliser une situation, comparer deux offres.</p><p>En plus : comparer deux suites sur un graphique ; géométrie, convertir.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 19</span> — Arithmétique ou géométrique ?</h2><p>Trois notions : reconnaître, modéliser, comparer. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Reconnaître le type de suite</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Devant une liste de termes, on teste les deux possibilités : les différences, puis les quotients.</p>
+    
+
+<p>Si les différences sont égales : arithmétique. Si les quotients sont égaux : géométrique.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Différences égales → arithmétique ; quotients égaux → géométrique ; aucun des deux → ni l’une ni l’autre.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule u₁ − u₀ et u₂ − u₁.</li><li>Égales ? Arithmétique.</li><li>Sinon, calcule u₁ ÷ u₀ et u₂ ÷ u₁.</li><li>Égaux ? Géométrique. Sinon : ni l’une ni l’autre.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi tester deux fois</p>
+    
+
+<ul><li>Une seule différence ne prouve rien : il faut qu’elle se répète.</li></ul>
+    
+
+<p>2. Pourquoi pas les deux à la fois</p>
+    
+
+<ul><li>Sauf si tous les termes sont égaux, une suite ne peut pas ajouter et multiplier par la même chose à chaque fois.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — 4 ; 7 ; 10 ; 13 : Choix : arithmétique / géométrique / ni l’une ni l’autre.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>3 ; 6 ; 12 ; 24 : Choix : arithmétique / géométrique / ni l’une ni l’autre.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>1 ; 4 ; 9 ; 16 : Choix : arithmétique / géométrique / ni l’une ni l’autre.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>500 ; 450 ; 405 : Choix : arithmétique / géométrique / ni l’une ni l’autre.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>80 ; 72 ; 64 ; 56 : Choix : arithmétique / géométrique / ni l’une ni l’autre.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Raison de 100 ; 110 ; 121 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Raison de 80 ; 72 ; 64 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Modéliser une situation</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Dans un énoncé, le type d’évolution se lit dans les mots.</p>
+    
+
+<p>« De 15 € par an » : on ajoute toujours 15 € → arithmétique. « De 3 % par an » : on multiplie toujours par 1,03 → géométrique.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Quantité fixe (€, kg, t) → arithmétique, r = cette quantité. Pourcentage fixe → géométrique, q = 1 ± t/100.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche dans l’énoncé : une quantité ou un pourcentage ?</li><li>Écris u₀ (la valeur de départ).</li><li>Écris r ou q (avec le bon signe ou le bon coefficient).</li><li>Écris la formule de uₙ.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi une quantité fixe donne une suite arithmétique</p>
+    
+
+<ul><li>Chaque année on ajoute 15 € : la différence entre deux années est toujours 15.</li></ul>
+    
+
+<p>2. Pourquoi un pourcentage fixe donne une suite géométrique</p>
+    
+
+<ul><li>3 % de plus, c’est × 1,03 : le quotient entre deux années est toujours 1,03.</li><li>L’augmentation en euros grandit chaque année (12 €, puis 12,36 €…).</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice autorisée.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Une pension augmente de 20 € par an : Choix : arithmétique / géométrique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un tracteur perd 15 % de sa valeur par an : Choix : arithmétique / géométrique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Raison q de ce tracteur ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un stock de 3 000 kg baisse de 40 kg par jour. Raison r ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Tracteur de 40 000 € : valeur dans 2 ans ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Stock de 3 000 kg : stock dans 25 jours ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un club de 120 licenciés gagne 5 % par an. Licenciés dans 3 ans (arrondi) ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. Comparer deux évolutions</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Une hausse fixe ajoute toujours la même somme ; une hausse en % ajoute une somme de plus en plus grande.</p>
+    
+
+<p>Au début, la hausse fixe peut être plus forte ; à long terme, la hausse en % la dépasse.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Pour comparer, on calcule les deux suites au même rang, ou on fait un tableau.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris les deux formules.</li><li>Calcule les deux valeurs au rang demandé.</li><li>Compare.</li><li>Pour savoir quand l’une dépasse l’autre, avance de rang en rang (tableau ou tableur).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi la hausse en % finit par gagner</p>
+    
+
+<ul><li>Offre A : + 15 € chaque année, toujours.</li><li>Offre B : + 3 % d’un prix qui grandit : 12 €, puis 12,36 €, 12,73 €… la hausse elle-même augmente.</li></ul>
+    
+
+<p>2. Ce que montre le tableau</p>
+    
+
+<ul><li>Pendant les premières années, A est plus chère que B.</li><li>Mais l’écart finit par se réduire : il faut calculer des rangs plus grands pour savoir laquelle est la plus chère ensuite.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Prix annuel d’une pension selon deux offres (€) :</p>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Année n</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th></tr></thead><tbody><tr><td>Offre A : uₙ = 400 + 15n</td><td>40000</td><td>41500</td><td>43000</td><td>47500</td></tr><tr><td>Offre B : vₙ = 400 × 1,03ⁿ</td><td>40000</td><td>41200</td><td>42436</td><td>46371</td></tr></tbody></table></div>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Offre A au rang 10 ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Offre B au rang 10 (au centime) ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Au rang 10, quelle offre est la moins chère ? Choix : A / B.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Offre A au rang 20 ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Offre B au rang 20 (au centime) ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Au rang 20, quelle offre est la moins chère ? Choix : A / B.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Comparer deux suites sur un graphique</h3>
+            
+<p>Deux clubs ont 100 licenciés au départ (n = 0). Le club A gagne 20 licenciés par an. Le club B gagne 20 % par an (arrondir à l’unité).</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-tableau"><span>Compléter le tableau. Club A : 100 + 20 × n. Club B : 100 × 1,2ⁿ.</span><div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Année n</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><td>Club A</td><td>100</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Club B</td><td>100</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></li><li class="course-paper-trace"><span>Placer les points du club A avec des croix rouges et ceux du club B avec des points bleus. 1 petit carreau = 5 licenciés.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s19-tracer-deux-suites.svg" alt="Repère vierge : année de 0 à 6 en bas, nombre de licenciés de 0 à 260 à gauche."></li><li class="course-paper-calcul"><span>À partir de quelle année n le club B a-t-il plus de licenciés que le club A ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span></span></li><li><span>Quelle suite donne des points alignés ? Choix : Celle du club A / Celle du club B.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>V. Géométrie : convertir</h3>
+            
+<p>1 m³ = 1 000 L. 1 m² = 10 000 cm². 1 ha = 10 000 m².</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-calcul"><span>Convertir 2,5 m³ en litres.</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> L</span></li><li class="course-paper-calcul"><span>Convertir 45 000 cm² en m².</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> m²</span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>10 ; 15 ; 22,5 : Choix : arithmétique / géométrique.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Raison de 9 ; 6,5 ; 4 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Offre A au rang 15 ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Offre B au rang 15 (au centime) ? (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Différences égales : arithmétique (raison r = différence).</li><li>Quotients égaux : géométrique (raison q = quotient).</li><li>« + 15 € par an » : arithmétique ; « + 3 % par an » : géométrique.</li><li>À long terme, une hausse en % finit par dépasser une hausse fixe.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Reconnaître le type de suite</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Devant une liste de termes, on teste les deux possibilités : les différences, puis les quotients.</p>
+    
+
+<p>Si les différences sont égales : arithmétique. Si les quotients sont égaux : géométrique.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Différences égales → arithmétique ; quotients égaux → géométrique ; aucun des deux → ni l’une ni l’autre.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule u₁ − u₀ et u₂ − u₁.</li><li>Égales ? Arithmétique.</li><li>Sinon, calcule u₁ ÷ u₀ et u₂ ÷ u₁.</li><li>Égaux ? Géométrique. Sinon : ni l’une ni l’autre.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi tester deux fois</p>
+    
+
+<ul><li>Une seule différence ne prouve rien : il faut qu’elle se répète.</li></ul>
+    
+
+<p>2. Pourquoi pas les deux à la fois</p>
+    
+
+<ul><li>Sauf si tous les termes sont égaux, une suite ne peut pas ajouter et multiplier par la même chose à chaque fois.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Tester 20 ; 26 ; 33,8 et 50 ; 43 ; 36.</p><ul><li>20 ; 26 ; 33,8 : différences 6 et 7,8, pas égales. Quotients 1,3 et 1,3 : géométrique, q = 1,3.</li><li>50 ; 43 ; 36 : différences −7 et −7 : arithmétique, r = −7.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Commence par les différences : c’est le test le plus rapide.</li><li>Aucun des deux tests ne marche ? La suite n’est ni arithmétique ni géométrique, et c’est une réponse correcte.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>S’arrêter au premier calcul : il faut au moins deux différences ou deux quotients égaux.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Modéliser une situation</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Dans un énoncé, le type d’évolution se lit dans les mots.</p>
+    
+
+<p>« De 15 € par an » : on ajoute toujours 15 € → arithmétique. « De 3 % par an » : on multiplie toujours par 1,03 → géométrique.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Quantité fixe (€, kg, t) → arithmétique, r = cette quantité. Pourcentage fixe → géométrique, q = 1 ± t/100.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche dans l’énoncé : une quantité ou un pourcentage ?</li><li>Écris u₀ (la valeur de départ).</li><li>Écris r ou q (avec le bon signe ou le bon coefficient).</li><li>Écris la formule de uₙ.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi une quantité fixe donne une suite arithmétique</p>
+    
+
+<ul><li>Chaque année on ajoute 15 € : la différence entre deux années est toujours 15.</li></ul>
+    
+
+<p>2. Pourquoi un pourcentage fixe donne une suite géométrique</p>
+    
+
+<ul><li>3 % de plus, c’est × 1,03 : le quotient entre deux années est toujours 1,03.</li><li>L’augmentation en euros grandit chaque année (12 €, puis 12,36 €…).</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Deux phrases d’énoncé.</p><ul><li>« Un abonnement augmente de 8 € par mois » : on ajoute toujours 8, suite arithmétique, r = 8.</li><li>« Une remorque perd 6 % de sa valeur par an » : on multiplie toujours par 0,94, suite géométrique, q = 0,94.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Cherche le symbole : € ou kg, c’est une quantité ; %, c’est un pourcentage.</li><li>Écris la formule tout de suite : uₙ = u₀ + n × r ou uₙ = u₀ × qⁿ.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire r = 6 pour « 6 % par an » : 6 % d’une valeur qui change n’est pas une quantité fixe.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — Comparer deux évolutions</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Une hausse fixe ajoute toujours la même somme ; une hausse en % ajoute une somme de plus en plus grande.</p>
+    
+
+<p>Au début, la hausse fixe peut être plus forte ; à long terme, la hausse en % la dépasse.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Pour comparer, on calcule les deux suites au même rang, ou on fait un tableau.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Écris les deux formules.</li><li>Calcule les deux valeurs au rang demandé.</li><li>Compare.</li><li>Pour savoir quand l’une dépasse l’autre, avance de rang en rang (tableau ou tableur).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi la hausse en % finit par gagner</p>
+    
+
+<ul><li>Hausse fixe : + 15 € chaque année, toujours.</li><li>Hausse en % : + 3 % d’un prix qui grandit : 12 €, puis 12,36 €, 12,73 €… la hausse elle-même augmente.</li></ul>
+    
+
+<p>2. Ce que montre le calcul</p>
+    
+
+<ul><li>Pendant les premières années, la hausse fixe peut coûter plus cher.</li><li>Mais l’écart finit par se réduire : il faut calculer des rangs plus grands pour savoir laquelle est la plus chère ensuite.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Offre A : 200 € puis + 30 € par an. Offre B : 200 € puis + 10 % par an.</p><ul><li>Année 5 : A = 200 + 5 × 30 = 350 € ; B = 200 × 1,1⁵ ≈ 322,10 €. B est moins chère.</li><li>Année 8 : A = 440 € ; B ≈ 428,72 €. B est encore moins chère.</li><li>Année 9 : A = 470 € ; B ≈ 471,59 €. B est devenue la plus chère.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Avance de rang en rang dans un tableau à deux lignes.</li><li>Compare toujours au même rang.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Conclure avec la première année seulement : la situation peut s’inverser plus tard.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Comparer deux suites sur un graphique</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Sur le même graphique, on voit d’un coup d’œil laquelle des deux suites est la plus grande.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Arithmétique : points alignés. Géométrique : points en courbe. Même repère pour les deux.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Fais un tableau avec les deux suites.</li><li>Gradue les axes pour que tous les points tiennent.</li><li>Place la première suite, puis la seconde, avec deux symboles.</li><li>Repère quand l’une passe au-dessus de l’autre.</li></ol>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-cours-deux-suites.svg" alt="Offre A en croix alignées et offre B en points qui montent de plus en plus vite, de l’année 0 à l’année 10." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Les offres A et B de la partie 3, année par année.</p><ul><li>A (croix) : points alignés, on ajoute toujours 30 €.</li><li>B (points) : courbe qui monte de plus en plus vite.</li><li>Entre les années 8 et 9, B passe au-dessus de A.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Utilise deux couleurs ou deux symboles, et écris une légende.</li><li>Cherche l’endroit où les deux séries se croisent : c’est là que le choix change.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Utiliser deux graduations différentes : on ne pourrait plus comparer.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#a06">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a06" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 5</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 5 — Géométrie : convertir</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Convertir, c’est écrire la même grandeur avec une autre unité.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>1 m³ = 1 000 L. 1 m² = 10 000 cm². 1 ha = 10 000 m².</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la grandeur : longueur, aire ou volume.</li><li>Vers une unité plus petite : multiplie. Vers une plus grande : divise.</li></ol>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Trois conversions.</p><ul><li>7 500 L = 7 500 ÷ 1 000 = 7,5 m³.</li><li>3,2 m² = 3,2 × 10 000 = 32 000 cm².</li><li>6 400 m² = 6 400 ÷ 10 000 = 0,64 ha.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Longueurs : d’une unité à la suivante, × 10. Aires : × 100. Volumes : × 1 000.</li><li>Petite unité, grand nombre.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Utiliser 100 pour passer des m² aux cm². 1 m = 100 cm, mais 1 m² = 100 × 100 = 10 000 cm².</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a05">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Différences égales : arithmétique (raison r = différence).</li><li>Quotients égaux : géométrique (raison q = quotient).</li><li>« + 15 € par an » : arithmétique ; « + 3 % par an » : géométrique.</li><li>À long terme, une hausse en % finit par dépasser une hausse fixe.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a06">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

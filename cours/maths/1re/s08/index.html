@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S08" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — Moyenne et médiane</a></li><li><a href="#a02">Partie 2 — Étendue et quartiles</a></li><li><a href="#a03">Partie 3 — L’écart-type</a></li><li><a href="#a05">Partie 4 — Géométrie : périmètre et aire d’un rectangle</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S08</span></div>
+    <h1>Séance 8 : Résumer une série : position, dispersion, écart-type</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment résumer une série avec un indicateur de position et un indicateur de dispersion, dont l’écart-type ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Moyenne, médiane ; étendue, quartiles, écart interquartile.</li>
+            
+            <li>L’écart-type σ mesure l’écart moyen des valeurs à la moyenne.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Calculer moyenne et médiane.</li>
+            
+            <li>Calculer étendue, Q1, Q3.</li>
+            
+            <li>Obtenir l’écart-type avec la calculatrice (ou le tableur) et l’interpréter.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : la position, la dispersion avec les quartiles, l’écart-type.</p><p>En plus : géométrie, périmètre et aire d’un rectangle.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 8</span> — Résumer une série : position, dispersion, écart-type</h2><p>Trois notions : position, quartiles, écart-type. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. Moyenne et médiane</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un indicateur de position dit autour de quelle valeur se trouve la série.</p>
+    
+
+<p>Les deux principaux : la moyenne et la médiane.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Moyenne = somme ÷ effectif. Médiane : valeur du milieu de la série rangée (effectif pair : moyenne des deux du milieu).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Range la série.</li><li>Moyenne : additionne, divise par l’effectif.</li><li>Médiane : rang (n + 1) ÷ 2 ; si n est pair, moyenne des valeurs de rangs n ÷ 2 et n ÷ 2 + 1.</li><li>Contrôle : les deux sont entre le min et le max.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. La moyenne partage</p>
+    
+
+<ul><li>Si tous les chevaux avaient le même poids, avec le même total, chacun pèserait la moyenne.</li></ul>
+    
+
+<p>2. La médiane coupe en deux</p>
+    
+
+<ul><li>Autant de chevaux pèsent moins que la médiane que plus.</li><li>Elle ne dépend que du rang des valeurs : une valeur extrême ne la tire pas.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Poids (kg) de 10 chevaux, rangés :</p>
+    
+
+<p>480 ; 495 ; 500 ; 510 ; 515 ; 520 ; 530 ; 540 ; 555 ; 575.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Somme des poids ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Moyenne ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Médiane ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Médiane de 7 ; 3 ; 9 ; 4 ; 12 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Moyenne de 7 ; 3 ; 9 ; 4 ; 12 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Si le cheval de 575 kg pesait 675 kg, quelle serait la nouvelle moyenne ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Et la nouvelle médiane ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Étendue et quartiles</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Un indicateur de dispersion dit si les valeurs sont proches ou éloignées les unes des autres.</p>
+    
+
+<p>Étendue = max − min ; écart interquartile = Q3 − Q1.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Q1 : rang n ÷ 4 ; Q3 : rang 3n ÷ 4 (arrondis à l’entier au-dessus) dans la série rangée.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Range la série et compte n.</li><li>Calcule les rangs de Q1 et Q3, arrondis au-dessus.</li><li>Lis Q1 et Q3.</li><li>Calcule Q3 − Q1 et max − min.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Ce que disent les quartiles</p>
+    
+
+<ul><li>Au moins 25 % des valeurs sont ≤ Q1, au moins 75 % sont ≤ Q3.</li><li>Entre Q1 et Q3 se trouve environ la moitié centrale des valeurs.</li></ul>
+    
+
+<p>2. Pourquoi l’écart interquartile</p>
+    
+
+<ul><li>Il ne dépend pas des valeurs extrêmes.</li><li>Il mesure la largeur du « cœur » de la série.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Même série de 10 poids.</p>
+    
+
+<p>480 ; 495 ; 500 ; 510 ; 515 ; 520 ; 530 ; 540 ; 555 ; 575.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Étendue ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Rang de Q1 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Q1 ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Rang de Q3 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Q3 ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Écart interquartile ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série 3 ; 5 ; 6 ; 6 ; 8 ; 9 ; 9 ; 10 ; 14 ; 15 ; 18 ; 20 : écart interquartile ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. L’écart-type</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>L’écart-type, noté σ (sigma), mesure de combien les valeurs s’écartent en moyenne de la moyenne.</p>
+    
+
+<p>Plus σ est petit, plus les valeurs sont serrées autour de la moyenne. Il a la même unité que la série.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>σ s’obtient à la calculatrice (mode statistique, σx) ou au tableur (=ECARTYPEP(plage)).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calculatrice : mode STAT, saisis les valeurs dans une liste.</li><li>Lance le calcul à une variable (1-Var) ; lis x̄ (moyenne) et σx (écart-type).</li><li>Tableur : =ECARTYPEP(B2:B11).</li><li>Arrondis au centième et écris l’unité.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. L’idée</p>
+    
+
+<ul><li>Pour chaque valeur, on regarde son écart à la moyenne.</li><li>L’écart-type est une sorte de moyenne de ces écarts (on les met au carré pour ne pas avoir de négatifs, puis on prend la racine carrée).</li></ul>
+    
+
+<p>2. Sur un petit exemple</p>
+    
+
+<ul><li>Série 5 ; 8 ; 11 ; 14 ; 17 : moyenne 11 ; écarts −6, −3, 0, 3, 6.</li><li>Carrés : 36, 9, 0, 9, 36 ; moyenne 18 ; racine de 18 ≈ 4,24 = σ.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Calculatrice en mode statistique (ou tableur). Arrondis au centième.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Écart-type de 10 ; 10 ; 10 ; 10 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart-type de 4 ; 6 ; 8 ; 10 ; 12 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart-type de 2 ; 4 ; 6 ; 8 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart-type des 10 poids de chevaux ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Lot A : σ = 3 kg. Lot B : σ = 12 kg. Lequel est le plus homogène ? Choix : Lot A / Lot B.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Sur la calculatrice, quelle valeur prendre ? Choix : σx / sx / Σx.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Géométrie : périmètre et aire d’un rectangle</h3>
+            
+<p>Périmètre = 2 × (longueur + largeur). Aire = longueur × largeur. 1 ha = 10 000 m².</p>
+    
+
+<p>Un paddock rectangulaire :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s08-paddock.svg" alt="Rectangle de 40 m sur 25 m." loading="lazy" decoding="async"></figure>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-calcul"><span>Quelle longueur de clôture faut-il pour faire le tour du paddock ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> m</span></li><li class="course-paper-calcul"><span>Quelle est l’aire du paddock ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> m²</span></li><li class="course-paper-calcul"><span>Un autre pré mesure 1,8 ha. Quelle est son aire en m² ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> m²</span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Moyenne de 15 ; 18 ; 20 ; 27 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Médiane de 15 ; 18 ; 20 ; 27 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart-type de 1 ; 3 ; 5 ; 7 ; 9 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart-type de 50 ; 50 ; 60 ; 60 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Moyenne = somme ÷ effectif ; médiane : valeur du milieu de la série rangée.</li><li>Q1 : rang n ÷ 4 ; Q3 : rang 3n ÷ 4 (arrondis au-dessus) ; écart interquartile = Q3 − Q1.</li><li>Écart-type σ : écart « moyen » à la moyenne ; petit σ = valeurs serrées autour de la moyenne.</li><li>Au tableur : =MOYENNE, =MEDIANE, =QUARTILE(;1), =ECARTYPEP.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — Moyenne et médiane</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un indicateur de position dit autour de quelle valeur se trouve la série.</p>
+    
+
+<p>Les deux principaux : la moyenne et la médiane.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Moyenne = somme ÷ effectif. Médiane : valeur du milieu de la série rangée (effectif pair : moyenne des deux du milieu).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Range la série.</li><li>Moyenne : additionne, divise par l’effectif.</li><li>Médiane : rang (n + 1) ÷ 2 ; si n est pair, moyenne des valeurs de rangs n ÷ 2 et n ÷ 2 + 1.</li><li>Contrôle : les deux sont entre le min et le max.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. La moyenne partage</p>
+    
+
+<ul><li>Si tous les chevaux avaient le même poids, avec le même total, chacun pèserait la moyenne.</li></ul>
+    
+
+<p>2. La médiane coupe en deux</p>
+    
+
+<ul><li>Autant de chevaux pèsent moins que la médiane que plus.</li><li>Elle ne dépend que du rang des valeurs : une valeur extrême ne la tire pas.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Âges de 6 chevaux : 4 ; 6 ; 7 ; 9 ; 14 ; 17.</p><ul><li>Moyenne : 57 ÷ 6 = 9,5 ans.</li><li>Médiane : 6 valeurs, donc moyenne de la 3e et de la 4e : (7 + 9) ÷ 2 = 8 ans.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Pour la médiane, barre une valeur à chaque bout, jusqu’à arriver au milieu.</li><li>La moyenne est ici plus grande que la médiane : les deux chevaux âgés la tirent vers le haut.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Chercher la médiane dans une série qui n’est pas rangée.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Étendue et quartiles</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un indicateur de dispersion dit si les valeurs sont proches ou éloignées les unes des autres.</p>
+    
+
+<p>Étendue = max − min ; écart interquartile = Q3 − Q1.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Q1 : rang n ÷ 4 ; Q3 : rang 3n ÷ 4 (arrondis à l’entier au-dessus) dans la série rangée.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Range la série et compte n.</li><li>Calcule les rangs de Q1 et Q3, arrondis au-dessus.</li><li>Lis Q1 et Q3.</li><li>Calcule Q3 − Q1 et max − min.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Ce que disent les quartiles</p>
+    
+
+<ul><li>Au moins 25 % des valeurs sont ≤ Q1, au moins 75 % sont ≤ Q3.</li><li>Entre Q1 et Q3 se trouve environ la moitié centrale des valeurs.</li></ul>
+    
+
+<p>2. Pourquoi l’écart interquartile</p>
+    
+
+<ul><li>Il ne dépend pas des valeurs extrêmes.</li><li>Il mesure la largeur du « cœur » de la série.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>9 temps de pansage (min) : 20 ; 22 ; 25 ; 26 ; 28 ; 31 ; 33 ; 37 ; 40.</p><ul><li>Q1 : 9 ÷ 4 = 2,25, on prend le rang 3 : Q1 = 25.</li><li>Q3 : 3 × 9 ÷ 4 = 6,75, on prend le rang 7 : Q3 = 33.</li><li>Écart interquartile : 33 − 25 = 8 min. Étendue : 40 − 20 = 20 min.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Rang décimal : on prend toujours l’entier au-dessus, même pour 2,25.</li><li>L’étendue ne dépend que de deux valeurs ; l’écart interquartile décrit mieux le cœur de la série.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Confondre le rang et la valeur : « rang 3 » veut dire « la 3e valeur », pas la valeur 3.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — L’écart-type</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>L’écart-type, noté σ (sigma), mesure de combien les valeurs s’écartent en moyenne de la moyenne.</p>
+    
+
+<p>Plus σ est petit, plus les valeurs sont serrées autour de la moyenne. Il a la même unité que la série.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>σ s’obtient à la calculatrice (mode statistique, σx) ou au tableur (=ECARTYPEP(plage)).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calculatrice : mode STAT, saisis les valeurs dans une liste.</li><li>Lance le calcul à une variable (1-Var) ; lis x̄ (moyenne) et σx (écart-type).</li><li>Tableur : =ECARTYPEP(B2:B11).</li><li>Arrondis au centième et écris l’unité.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. L’idée</p>
+    
+
+<ul><li>Pour chaque valeur, on regarde son écart à la moyenne.</li><li>L’écart-type est une sorte de moyenne de ces écarts (on les met au carré pour ne pas avoir de négatifs, puis on prend la racine carrée).</li></ul>
+    
+
+<p>2. Sur un petit exemple</p>
+    
+
+<ul><li>Série 5 ; 8 ; 11 ; 14 ; 17 : moyenne 11 ; écarts −6, −3, 0, 3, 6.</li><li>Carrés : 36, 9, 0, 9, 36 ; moyenne 18 ; racine de 18 ≈ 4,24 = σ.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Deux séries de même moyenne : 9 ; 10 ; 11 et 4 ; 10 ; 16.</p><ul><li>Les deux moyennes valent 10.</li><li>Calculatrice : σ ≈ 0,82 pour la première et σ ≈ 4,90 pour la seconde.</li><li>La seconde série est beaucoup plus dispersée.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Efface l’ancienne liste avant de saisir une nouvelle série.</li><li>Vérifie que n, affiché par la calculatrice, est bien le nombre de valeurs.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire qu’un grand σ veut dire « grandes valeurs ». Il veut dire « valeurs éloignées de la moyenne ».</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Géométrie : périmètre et aire d’un rectangle</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Le périmètre est la longueur du tour. L’aire est la surface occupée au sol.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Périmètre = 2 × (longueur + largeur). Aire = longueur × largeur. 1 ha = 10 000 m².</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère ce qu’on cherche : le tour ou la surface.</li><li>Écris les deux dimensions dans la même unité.</li><li>Applique la formule et écris l’unité.</li></ol>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-cours-rectangle.svg" alt="Rectangle de longueur L et de largeur l." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un manège rectangulaire mesure 45 m sur 18 m.</p><ul><li>Périmètre : 2 × (45 + 18) = 2 × 63 = 126 m.</li><li>Aire : 45 × 18 = 810 m².</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Clôturer, longer, faire le tour : périmètre, en m. Herser, semer, recouvrir : aire, en m².</li><li>1 hectare, c’est un carré de 100 m de côté.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Donner une aire en m ou un périmètre en m². L’unité fait partie de la réponse.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Moyenne = somme ÷ effectif ; médiane : valeur du milieu de la série rangée.</li><li>Q1 : rang n ÷ 4 ; Q3 : rang 3n ÷ 4 (arrondis au-dessus) ; écart interquartile = Q3 − Q1.</li><li>Écart-type σ : écart « moyen » à la moyenne ; petit σ = valeurs serrées autour de la moyenne.</li><li>Au tableur : =MOYENNE, =MEDIANE, =QUARTILE(;1), =ECARTYPEP.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a05">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

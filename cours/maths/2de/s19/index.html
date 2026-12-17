@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="2de" data-seance="S19" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — La fonction et son tableau de valeurs</a></li><li><a href="#a02">Partie 2 — Une fonction donnée par une formule</a></li><li><a href="#a03">Partie 3 — La courbe</a></li><li><a href="#a04">Partie 4 — Tracer la courbe d’une fonction</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · 2de Pro · S19</span></div>
+    <h1>Séance 19 : Fonctions, tableau de valeurs et courbe</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>EG4, 1-3 — S’approprier des notions de base sur les fonctions</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment décrire une grandeur qui dépend d’une autre, avec un tableau, une formule ou une courbe ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>EG4, 1-3 — S’approprier des notions de base sur les fonctions</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Une fonction associe à chaque nombre x un seul nombre f(x).</li>
+            
+            <li>f(x) se lit « f de x » : c’est l’image de x.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Lire un tableau de valeurs.</li>
+            
+            <li>Calculer une image avec une formule.</li>
+            
+            <li>Placer des points et lire une courbe.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : la fonction et son tableau de valeurs, la formule, la courbe.</p><p>En plus : tracer la courbe d’une fonction.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — 2de Pro</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 19</span> — Fonctions, tableau de valeurs et courbe</h2><p>Trois notions : tableau de valeurs, formule, courbe. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. La fonction et son tableau de valeurs</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Une fonction associe à chaque nombre x (par exemple un âge) un seul nombre f(x) (par exemple un poids).</p>
+    
+
+<p>f(x) s’appelle l’image de x. On écrit f(2) = 130 et on lit « f de 2 égale 130 ».</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Tableau de valeurs : en haut x, en bas l’image f(x).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche x dans la 1re ligne.</li><li>Descends dans la 2e ligne : c’est f(x).</li><li>Pour une variation : f(fin) − f(début).</li><li>Ne confonds pas x (en haut) et f(x) (en bas).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « un seul » nombre</p>
+    
+
+<ul><li>À un âge donné, un poulain n’a qu’un poids.</li><li>C’est ce qui fait que le poids est une fonction de l’âge.</li></ul>
+    
+
+<p>2. Pourquoi une notation</p>
+    
+
+<ul><li>f(4) = 195 est plus court que « à 4 mois, le poulain pèse 195 kg ».</li><li>La lettre f désigne la règle qui transforme l’âge en poids.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Poids d’un poulain (kg) selon son âge x (mois) :</p>
+    
+
+<div class="cours-table-wrapper"><table class="cours-table"><thead><tr><th scope="col">Âge x (mois)</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>Poids f(x) (kg)</td><td>50</td><td>90</td><td>130</td><td>165</td><td>195</td><td>220</td><td>240</td></tr></tbody></table></div>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Que vaut f(0) ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Que vaut f(3) ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Que vaut f(6) ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour quel âge le poids est-il 220 kg ? (en mois)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Prise de poids entre 0 et 1 mois ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Prise de poids entre 3 et 6 mois ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La prise de poids mensuelle… Choix : augmente avec l’âge / diminue avec l’âge / est toujours la même.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. Une fonction donnée par une formule</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Parfois, la fonction est donnée par une formule, par exemple f(x) = 12x + 50.</p>
+    
+
+<p>Pour trouver f(x), on remplace x par le nombre et on calcule.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>f(x) = 12x + 50 : 12x veut dire 12 × x. On fait la multiplication avant l’addition.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Recopie la formule.</li><li>Remplace x par le nombre (entre parenthèses si besoin).</li><li>Fais la multiplication, puis l’addition.</li><li>Écris f(…) = résultat.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Ce que dit la formule</p>
+    
+
+<ul><li>Le coût de pension d’un poney : 50 € de frais fixes, plus 12 € par jour.</li><li>Pour x jours : 12 × x + 50. C’est f(x).</li></ul>
+    
+
+<p>2. Pourquoi × avant +</p>
+    
+
+<ul><li>On paie d’abord 12 € par jour (12 × 5 = 60 € pour 5 jours), puis on ajoute les 50 €.</li><li>Faire 12 × (5 + 50) donnerait 660 € : absurde.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Coût de pension d’un poney : f(x) = 12x + 50, en euros, pour x jours.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Calcule f(1). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule f(10). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule f(0). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule f(30). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Calcule f(7). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Autre fonction : g(x) = 3x − 4. Calcule g(5).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Avec g(x) = 3x − 4, calcule g(0).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. La courbe</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>La courbe d’une fonction est formée de tous les points de coordonnées (x ; f(x)).</p>
+    
+
+<p>On lit x sur l’axe horizontal et f(x) sur l’axe vertical.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Point de la courbe : (x ; f(x)). Lire f(x) : partir de x en bas, monter jusqu’à la courbe, lire à gauche.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Comment faire ce graphique : pour chaque colonne du tableau, place le point (x ; f(x)), puis relie les points.</li><li>Comment le lire : pars de x sur l’axe horizontal, monte verticalement jusqu’à la courbe, puis va horizontalement jusqu’à l’axe vertical.</li><li>Comment le comprendre : si la courbe monte, f(x) augmente quand x augmente.</li><li>Entre deux points, la courbe donne une valeur approchée.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi des points (x ; f(x))</p>
+    
+
+<ul><li>Chaque colonne du tableau donne un couple : l’âge et le poids.</li><li>Le point est placé à l’abscisse x (horizontal) et à l’ordonnée f(x) (vertical).</li></ul>
+    
+
+<p>2. Pourquoi relier les points</p>
+    
+
+<ul><li>Le poulain grossit aussi entre deux pesées.</li><li>La courbe permet d’estimer son poids à 2 mois et demi, par exemple.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Courbe du poids du poulain (mêmes données que la partie 1) :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s19-classique-poulain.svg" alt="Courbe du poids du poulain selon l’âge, de 0 à 6 mois." loading="lazy" decoding="async"><figcaption>Courbe du poids du poulain selon l’âge, de 0 à 6 mois.</figcaption></figure>
+    
+
+<p>Comment le lire : l’âge est en bas (mois), le poids à gauche (kg). Chaque carreau vertical vaut 20 kg.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Quelle est l’ordonnée du point d’abscisse 4 ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Le point (1 ; 90) est-il sur la courbe ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Le point (90 ; 1) est-il sur la courbe ? Choix : Oui / Non.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Estime le poids à 3,5 mois (à 5 kg près). (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Sur ce graphique, la courbe… Choix : monte de 0 à 6 mois / descend / monte puis descend.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Où la courbe monte-t-elle le plus vite ? Choix : Entre 0 et 2 mois / Entre 4 et 6 mois.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Tracer la courbe d’une fonction</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>On passe du tableau de valeurs au graphique : chaque colonne donne un point.</p>
+    
+
+<p>On relie ensuite les points par une courbe régulière, sans règle.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Colonne (x ; f(x)) = point d’abscisse x et d’ordonnée f(x).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Lis les graduations des deux axes avant de commencer.</li><li>Place chaque point avec une petite croix.</li><li>Relie les croix par une courbe souple, de gauche à droite.</li><li>Contrôle : la courbe passe par tous les points.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi pas de règle</p>
+    
+
+<ul><li>Une taille ou une température change doucement : il n’y a pas de coude au niveau des points.</li></ul>
+    
+
+<p>2. Pourquoi plusieurs points</p>
+    
+
+<ul><li>Avec deux points seulement, on ne voit pas si la courbe monte vite ou lentement.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-trace"><span>Taille d’une pouliche : 0 mois → 100 cm, 1 → 110, 2 → 118, 3 → 124, 4 → 129, 5 → 133, 6 → 136. Place les points et trace la courbe.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-s19-taille.svg" alt="Repère vierge : âge de 0 à 6 mois, taille de 100 à 140 cm."></li><li><span>Lis la taille à 2,5 mois. Accepté à 1 cm près. (en cm)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>La courbe monte… Choix : de plus en plus vite / de moins en moins vite / toujours pareil.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Avec f(x) = 12x + 50, calcule f(15). (en €)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Avec h(x) = 5x + 2, calcule h(4).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Avec h(x) = 5x + 2, calcule h(0,5).</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Tableau du poulain : prise de poids entre 1 et 5 mois ? (en kg)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Fonction : à chaque x, on associe un seul nombre f(x), son image.</li><li>Tableau de valeurs : 1re ligne x, 2e ligne f(x).</li><li>Formule : on remplace x par le nombre et on calcule (× avant +).</li><li>Courbe : les points (x ; f(x)) ; pour lire f(x), on part de x sur l’axe horizontal.</li><li>Colonne (x ; f(x)) = point d’abscisse x et d’ordonnée f(x).</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — La fonction et son tableau de valeurs</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Une fonction associe à chaque nombre x (par exemple un âge) un seul nombre f(x) (par exemple un poids).</p>
+    
+
+<p>f(x) s’appelle l’image de x. On écrit f(2) = 130 et on lit « f de 2 égale 130 ».</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Tableau de valeurs : en haut x, en bas l’image f(x).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Cherche x dans la 1re ligne.</li><li>Descends dans la 2e ligne : c’est f(x).</li><li>Pour une variation : f(fin) − f(début).</li><li>Ne confonds pas x (en haut) et f(x) (en bas).</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi « un seul » nombre</p>
+    
+
+<ul><li>À un âge donné, un poulain n’a qu’un poids.</li><li>C’est ce qui fait que le poids est une fonction de l’âge.</li></ul>
+    
+
+<p>2. Pourquoi une notation</p>
+    
+
+<ul><li>f(4) = 195 est plus court que « à 4 mois, le poulain pèse 195 kg ».</li><li>La lettre f désigne la règle qui transforme l’âge en poids.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un chiot pèse 2 kg à 1 mois, 5 kg à 2 mois et 9 kg à 3 mois. Écris-le avec une fonction p.</p><ul><li>On note x l’âge en mois et p(x) le poids en kg.</li><li>p(1) = 2 ; p(2) = 5 ; p(3) = 9.</li><li>Entre 1 et 3 mois, il a pris p(3) − p(1) = 9 − 2 = 7 kg.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Lis p(3) = 9 : « à 3 mois, il pèse 9 kg ».</li><li>Dans les parenthèses : ce qu’on choisit (l’âge). Après le signe = : le résultat (le poids).</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire que p(3) veut dire p × 3.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — Une fonction donnée par une formule</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Parfois, la fonction est donnée par une formule, par exemple f(x) = 12x + 50.</p>
+    
+
+<p>Pour trouver f(x), on remplace x par le nombre et on calcule.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>F(x) = 12x + 50 : 12x veut dire 12 × x. On fait la multiplication avant l’addition.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Recopie la formule.</li><li>Remplace x par le nombre (entre parenthèses si besoin).</li><li>Fais la multiplication, puis l’addition.</li><li>Écris f(…) = résultat.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Ce que dit la formule</p>
+    
+
+<ul><li>Le coût de pension d’un poney : 50 € de frais fixes, plus 12 € par jour.</li><li>Pour x jours : 12 × x + 50. C’est f(x).</li></ul>
+    
+
+<p>2. Pourquoi × avant +</p>
+    
+
+<ul><li>On paie d’abord 12 € par jour (12 × 5 = 60 € pour 5 jours), puis on ajoute les 50 €.</li><li>Faire 12 × (5 + 50) donnerait 660 € : absurde.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Pour g(x) = 15x + 40, calcule g(6) et g(0).</p><ul><li>g(6) = 15 × 6 + 40 = 90 + 40 = 130.</li><li>g(0) = 15 × 0 + 40 = 40.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Réécris la formule en remplaçant x par le nombre, sans rien calculer d’abord.</li><li>Multiplication avant l’addition.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Écrire 156 pour 15x quand x = 6 : 15x veut dire 15 × x.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — La courbe</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>La courbe d’une fonction est formée de tous les points de coordonnées (x ; f(x)).</p>
+    
+
+<p>On lit x sur l’axe horizontal et f(x) sur l’axe vertical.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Point de la courbe : (x ; f(x)). Lire f(x) : partir de x en bas, monter jusqu’à la courbe, lire à gauche.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Comment faire ce graphique : pour chaque colonne du tableau, place le point (x ; f(x)), puis relie les points.</li><li>Comment le lire : pars de x sur l’axe horizontal, monte verticalement jusqu’à la courbe, puis va horizontalement jusqu’à l’axe vertical.</li><li>Comment le comprendre : si la courbe monte, f(x) augmente quand x augmente.</li><li>Entre deux points, la courbe donne une valeur approchée.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi des points (x ; f(x))</p>
+    
+
+<ul><li>Chaque colonne du tableau donne un couple : l’âge et le poids.</li><li>Le point est placé à l’abscisse x (horizontal) et à l’ordonnée f(x) (vertical).</li></ul>
+    
+
+<p>2. Pourquoi relier les points</p>
+    
+
+<ul><li>Le poulain grossit aussi entre deux pesées.</li><li>La courbe permet d’estimer son poids à 2 mois et demi, par exemple.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-temperature-image.svg" alt="Courbe de la température d’une jument pendant 6 heures : elle monte de 37,5 à 39,5 °C en 3 heures, puis redescend à 38 °C. Traits rouges : x = 2 donne 39." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Lis cette courbe : quelle est la température à 2 heures ?</p><ul><li>On part de 2 sur l’axe horizontal et on monte jusqu’à la courbe.</li><li>On va à gauche : on lit 39.</li><li>Le point (2 ; 39) est sur la courbe : à 2 heures, la température est de 39 °C.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Un point s’écrit toujours (horizontal ; vertical).</li><li>Entre deux points, la lecture est une estimation : on dit « environ ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Inverser les deux nombres : (39 ; 2) n’est pas sur la courbe.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a04">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a04" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Tracer la courbe d’une fonction</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>On passe du tableau de valeurs au graphique : chaque colonne donne un point.</p>
+    
+
+<p>On relie ensuite les points par une courbe régulière, sans règle.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Colonne (x ; f(x)) = point d’abscisse x et d’ordonnée f(x).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Lis les graduations des deux axes avant de commencer.</li><li>Place chaque point avec une petite croix.</li><li>Relie les croix par une courbe souple, de gauche à droite.</li><li>Contrôle : la courbe passe par tous les points.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi pas de règle</p>
+    
+
+<ul><li>Une taille ou une température change doucement : il n’y a pas de coude au niveau des points.</li></ul>
+    
+
+<p>2. Pourquoi plusieurs points</p>
+    
+
+<ul><li>Avec deux points seulement, on ne voit pas si la courbe monte vite ou lentement.</li></ul>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-2de-cours-matinee.svg" alt="Courbe de la température de 0 h à 12 h : elle descend jusqu’à 4 °C à 4 h, puis monte jusqu’à 17 °C à 12 h." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Températures d’une matinée : 0 h → 8 °C, 2 h → 5, 4 h → 4, 6 h → 6, 8 h → 11, 10 h → 15, 12 h → 17. Trace la courbe.</p><ul><li>On place les 7 points, le premier est (0 ; 8).</li><li>On relie les points par une courbe souple.</li><li>On lit ensuite une valeur entre deux points : à 7 h, environ 8 °C.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Tourne la feuille si ta main te gêne : on trace mieux vers l’extérieur.</li><li>Un point isolé loin des autres ? Vérifie d’abord s’il est bien placé.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Inverser les deux nombres d’un point : d’abord l’horizontal, ensuite le vertical.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Fonction : à chaque x, on associe un seul nombre f(x), son image.</li><li>Tableau de valeurs : 1re ligne x, 2e ligne f(x).</li><li>Formule : on remplace x par le nombre et on calcule (× avant +).</li><li>Courbe : les points (x ; f(x)) ; pour lire f(x), on part de x sur l’axe horizontal.</li><li>Colonne (x ; f(x)) = point d’abscisse x et d’ordonnée f(x).</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/2nde-pro/2nde-pro-da-EG4.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Seconde professionnelle, document d’accompagnement du module EG4</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a04">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>

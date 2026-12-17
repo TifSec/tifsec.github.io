@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="https://evbfflwfyiitrkgzjhwt.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable__aRCAzLQv4TmSL0Z1yvcZQ_Nbwd2Ah6">
+    <meta name="tifsec-bonus-defi" content="5">
+
+    <meta name="description" content="Cours de Technologie, TIM et Mathématiques">
+
+    
+    <link rel="preconnect" href="https://evbfflwfyiitrkgzjhwt.supabase.co" crossorigin>
+    <link rel="preload" as="script" href="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp">
+    <link rel="modulepreload" href="/tifsec-test-eleves/assets/js/auth/auth-session.js">
+    
+
+    <title>
+        
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+        
+    </title>
+
+    <link rel="icon" href="/tifsec-test-eleves/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/variables.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/base.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/body.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/header.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/main.css">
+
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/footer.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-message.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/auth/auth-session.css">
+
+    
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-header.css?v=20261022-shop-effects-2">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-activites.css?v=20261217-cours">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-layout.css?v=20261029-mission-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-paper-version.css?v=20261217-traces">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/cours-sauvegarde.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/collaboration.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/student-evaluation.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-shell.css">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-learning-sequence.css">
+    
+    
+
+    
+
+
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme.css?v=20261022-avatar-shop-1">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/student-theme-worlds.css?v=20261022-avatar-shop-1">
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/cours/course-quest-ui.css?v=20261029-pix-1">
+    
+    
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/eleve/theme-harmonization.css?v=20261022-theme-palette-4">
+    <link rel="stylesheet" href="/tifsec-test-eleves/assets/css/theme-contrast.css?v=20261104-contrast-4">
+    
+</head>
+
+<body class="student-shell student-course-shell">
+    <a class="student-skip" href="#course-intro">Aller au cours</a>
+    <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <header class="student-header" id="course-header">
+    <div class="student-header-inner">
+        <div class="student-topbar">
+            <a class="student-brand" href="/tifsec-test-eleves/eleve/"><img src="/tifsec-test-eleves/images/logo.png" width="44" height="44" alt=""><span>Mon espace<span data-profile-field="matieres"></span></span></a>
+            <div class="student-header-actions"><a class="student-home-link" href="/tifsec-test-eleves/eleve/">Mes séances</a><a class="student-home-link" href="/tifsec-test-eleves/libre/">Tous les cours</a><a id="course-login" href="/tifsec-test-eleves/connexion/">Se connecter</a><details class="student-theme-picker" id="student-theme-picker" hidden>
+    <summary>Apparence</summary>
+    <div class="student-theme-options"><label for="student-theme-select">Les couleurs de mon espace</label><select id="student-theme-select" disabled><option value="ocean">Océan · bleu</option><option value="forest">Forêt · vert</option><option value="plum">Prune · violet</option><option value="terracotta">Terre cuite · orangé</option><option value="ruby">Rubis · rouge</option><option value="slate">Ardoise · gris</option><option value="midnight">Minuit · noir</option><option value="rose">Rosée · rose</option><option value="neon">Néon · RGB sombre</option><option value="cyberpunk">Cyberpunk · cité futuriste</option><option value="minecraft">Minecraft · blocs et pixels</option><option value="farming">Farming · campagne et cultures</option></select><p id="student-theme-xp" class="student-theme-xp" hidden></p><div class="student-theme-actions"><button id="student-theme-unlock" type="button" hidden>Débloquer</button><button id="student-theme-cancel" type="button" hidden>Revenir à mon thème</button></div><label class="student-theme-motion"><input type="checkbox" id="student-theme-motion"> Mettre les animations en pause</label><p id="student-theme-status" role="status" aria-live="polite">Ce choix te suivra sur les autres ordinateurs.</p><button id="student-theme-retry" type="button" hidden>Réessayer</button></div>
+</details>
+<button type="button" id="course-logout" hidden>Se déconnecter</button></div>
+        </div>
+        <div class="student-welcome-row" id="course-welcome" hidden>
+            <div><p class="student-eyebrow">Une séance à la fois, à ton rythme.</p><p class="student-course-greeting">Bonjour <span id="course-header-identity"></span></p></div>
+            <dl class="student-profile"><div><dt>Établissement</dt><dd data-profile-field="etablissement"></dd></div><div><dt>Classe</dt><dd data-profile-field="classe"></dd></div><div><dt>Inscription</dt><dd data-profile-field="validation"></dd></div></dl>
+        </div>
+    </div>
+</header>
+
+    <main class="student-course-main" id="student-course-main">
+
+
+
+
+
+<div id="course-work" data-etablissement="mfr" data-matiere="maths" data-classe="1re" data-seance="S13" data-saving-enabled="false" data-acces-libre="true" data-collaboration-enabled="false">
+    <div class="course-save-panel course-toolbar">
+        <p id="course-identity" hidden></p>
+        <p id="course-save-status" role="status" aria-live="polite">Le cours se lit ici. Les exercices sont sur ta fiche papier.</p>
+        <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span><button type="button" id="course-paper-toggle">Version papier</button><button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
+    </div>
+    <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="false">
+        <div class="course-group-heading"><h2 id="course-group-heading" tabindex="-1">Travailler ensemble</h2><button type="button" id="course-group-close">Revenir au cours</button></div>
+        <p id="group-status" role="status">Les groupes sont propres à chaque séance. Connecte-toi avec ton compte élève pour choisir ta copie.</p>
+        <div id="group-controls" hidden>
+            <label for="group-copy">Copie de cette séance</label><select id="group-copy"></select>
+            <button type="button" id="group-refresh">Actualiser les groupes</button>
+            <div id="group-create-panel" hidden>
+                <p>Choisis un ou deux camarades. Chacun doit accepter pour partager les réponses. Le groupe reprend ton travail actuel ; ta copie individuelle reste dans l’historique.</p>
+                <div id="group-classmates" class="collaboration-roster"></div>
+                <button type="button" id="group-create">Envoyer les invitations</button>
+            </div>
+        </div>
+    </section>
+    <section id="course-feedback" class="collaboration-feedback" aria-live="polite"></section>
+    <section id="course-evaluation" class="student-evaluation" data-enabled="true" aria-live="polite" hidden></section>
+
+<div class="course-columns">
+    <aside class="course-navigation" aria-label="Étapes de la séance">
+        <h2>Sommaire du cours</h2>
+        <details class="course-step-list" id="course-step-list" open><summary>Parties du cours</summary><nav><ol><li><a href="#course-intro">Comprendre l’objectif</a></li><li><a href="#a01">Partie 1 — L’axe qui ne commence pas à 0</a></li><li><a href="#a02">Partie 2 — La période choisie</a></li><li><a href="#a03">Partie 3 — La grille critique</a></li><li><a href="#a05">Partie 4 — Tracer un graphique honnête</a></li><li><a href="#a06">Partie 5 — Géométrie : agrandir un cube</a></li><li><a href="#course-summary">À retenir</a></li></ol></nav></details>
+    </aside>
+
+<div class="course-reading">
+<!-- ========== INTRODUCTION DU COURS ========== -->
+
+<header class="cours-intro" id="course-intro" data-course-step>
+    
+    
+    
+    
+    <div class="course-title-strip"><span class="course-title-kicker">Le cours</span><span class="course-title-context">Mathématiques · Bac Pro 1 · S13</span></div>
+    <h1>Séance 13 : Lire un graphique avec un œil critique</h1>
+    
+
+    
+    
+    <section class="course-info-card cours-theme">
+        <h2>Thème du programme</h2>
+        <p>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-problematique">
+        <h2>La question du cours</h2>
+        <p>Comment repérer qu’un graphique exagère ou cache quelque chose ?</p>
+    </section>
+    
+
+    
+    <section class="course-info-card cours-competences-bo">
+        <h2>Compétence travaillée</h2>
+        <ul><li>MG1, C1.2 — Étudier un phénomène social ou professionnel à l’aide de données, notamment en nombre</li></ul>
+    </section>
+    
+
+    
+    
+    <section class="course-info-card cours-objectifs">
+        
+        <h2>Ce que tu vas apprendre</h2>
+        <ul>
+            
+            <li>Pièges : axe qui ne part pas de 0, période choisie, aires, 3D, source absente.</li>
+            
+            <li>On revient toujours aux nombres.</li>
+            
+        </ul>
+        
+        
+        <h2>Ce que tu vas apprendre à faire</h2>
+        <ul>
+            
+            <li>Calculer le vrai écart et la vraie évolution derrière un graphique.</li>
+            
+            <li>Repérer un choix de période trompeur.</li>
+            
+            <li>Appliquer une grille critique.</li>
+            
+        </ul>
+        
+    </section>
+    
+
+    <section class="course-info-card course-info-why"><h2>Pourquoi cette séance ?</h2><div class="course-info-why-text"><p>Aujourd’hui, trois notions : l’axe tronqué, la période choisie, la grille critique.</p><p>En plus : tracer un graphique honnête ; géométrie, agrandir un cube.</p><p>Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.</p><p>Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.</p></div></section>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="course-mission-controls course-intro-controls" aria-label="Commencer la séance"><a class="course-mission-next" href="#a01">Commencer le cours <span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="course-paper-version" class="course-paper-version" hidden aria-labelledby="course-paper-title">
+    <article class="course-paper-sheet">
+        <header><p class="course-paper-class">Mathématiques — Bac Pro 1</p><p class="course-paper-kicker">Cours et exercices — version papier</p><h2 id="course-paper-title"><span class="course-paper-number">Séance 13</span> — Lire un graphique avec un œil critique</h2><p>Trois notions : l’axe tronqué, la période choisie, la grille critique. Pour chacune : la notion, la méthode, l’exemple au tableau, puis les exercices.</p></header>
+        
+        <section class="course-paper-section">
+            <h3>I. L’axe qui ne commence pas à 0</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Sur un diagramme en barres, si l’axe vertical ne commence pas à 0, une petite différence paraît énorme.</p>
+    
+
+<p>Il faut lire les nombres, pas la hauteur apparente des barres.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Lis la valeur de départ de l’axe, puis calcule l’écart réel (et l’écart en %).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde le plus petit nombre de l’axe vertical.</li><li>Lis les deux valeurs.</li><li>Calcule l’écart réel : grande − petite.</li><li>Calcule l’écart en % : écart ÷ petite valeur × 100.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi l’œil se trompe</p>
+    
+
+<ul><li>Exemple : un axe qui part de 40, avec les valeurs 45 et 50. Les barres dépassent de 5 et de 10.</li><li>La deuxième paraît 2 fois plus haute, alors que 50 n’est pas le double de 45.</li></ul>
+    
+
+<p>2. Pourquoi calculer en %</p>
+    
+
+<ul><li>5 de plus sur 45, c’est environ 11 % de plus, pas le double.</li><li>Le pourcentage donne la vraie taille de la différence.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Licenciés de deux clubs :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s13-classique-tronque.svg" alt="Diagramme en barres des licenciés des clubs A et B (données fictives)." loading="lazy" decoding="async"><figcaption>Diagramme en barres des licenciés des clubs A et B (données fictives).</figcaption></figure>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — À quelle valeur commence l’axe vertical ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Combien de licenciés dans le club A ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart réel entre les deux clubs ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart en % par rapport au club A (au dixième) ? (en %)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>À l’œil, la barre B paraît environ combien de fois plus haute que A (au-dessus de 94) ? Choix : 1 fois / 2 fois / 3 fois.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Que faut-il faire pour un graphique honnête ? Choix : Faire partir l’axe de 0 / Mettre des barres en 3D.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Le titre dit « Le club B écrase le club A ». Est-ce juste ? Choix : Oui / Non, l’écart réel est petit.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>II. La période choisie</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>En choisissant le début et la fin d’une courbe, on peut faire croire à une hausse ou à une baisse.</p>
+    
+
+<p>Il faut regarder toute la période disponible.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Compare l’évolution sur plusieurs périodes ; méfie-toi d’un début ou d’une fin sur un creux ou un pic.</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère les années de début et de fin.</li><li>Calcule l’évolution sur cette période.</li><li>Calcule l’évolution sur toute la période.</li><li>Compare et conclus.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le début compte</p>
+    
+
+<ul><li>Partir d’un creux fait croire à une forte hausse.</li><li>Partir d’un pic fait croire à une baisse.</li></ul>
+    
+
+<p>2. Pourquoi toute la période</p>
+    
+
+<ul><li>On ne choisit ni le creux ni le pic : on compare le premier et le dernier point.</li><li>C’est l’image la plus juste.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Naissances de poulains dans une région (données fictives) :</p>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s13-classique-periode.svg" alt="Courbe des naissances de 2016 à 2024." loading="lazy" decoding="async"><figcaption>Courbe des naissances de 2016 à 2024.</figcaption></figure>
+    
+
+<p>Comment le lire : l’année est en bas, le nombre de naissances à gauche (graduations de 10 en 10, l’axe commence à 260).</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Naissances en 2019 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Naissances en 2021 ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Évolution de 2021 à 2024, en % (au dixième) ? (en %)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Évolution de 2019 à 2024, en % (au dixième) ? (en %)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Évolution de 2016 à 2024, en % (au dixième) ? (en %)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Un article titre « Les naissances explosent : +14 % ! ». Quelle période a-t-il choisie ? Choix : 2016-2024 / 2021-2024 / 2019-2024.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Quelle phrase est la plus honnête ? Choix : Les naissances explosent. / Les naissances baissent. / Sur 2016-2024, les naissances augmentent un peu, avec des hauts et des bas..</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>III. La grille critique</h3>
+            
+<h4>La notion</h4>
+    
+
+<p>Pour juger un graphique, on se pose toujours les mêmes questions.</p>
+    
+
+<p>Un graphique sans source, sans date ou sans unité ne permet pas de conclure.</p>
+    
+
+<h4>À retenir</h4>
+    
+
+<p>Grille : source, date, unité, axe (départ à 0 ?), période, effets visuels (3D, dessins d’aires différentes).</p>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Source et date : qui a produit les chiffres, et quand ?</li><li>Unité : de quoi parle-t-on (nombres, %, € ) ?</li><li>Axe et période : départ à 0 ? dates choisies ?</li><li>Effets : 3D, images de tailles différentes ?</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les dessins trompent</p>
+    
+
+<ul><li>Si on multiplie par 5 la hauteur ET la largeur d’un dessin de cheval, son aire est multipliée par 25.</li><li>L’œil voit 25 fois plus, alors que la valeur n’est que 5 fois plus grande.</li></ul>
+    
+
+<p>2. Pourquoi la source</p>
+    
+
+<ul><li>Sans source, on ne peut pas vérifier les chiffres.</li><li>Une source officielle (IFCE, Agreste) est plus fiable qu’une publicité.</li></ul>
+    
+
+<h4>Exemple fait ensemble en classe</h4>
+    
+
+<div class="cours-zone" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    
+
+<h4>Exercices (calculatrice autorisée)</h4>
+    
+
+<p>Réponds en appliquant la grille.</p>
+    
+
+
+            <ol class="course-paper-questions"><li><span>Série A — Un dessin est agrandi 3 fois en hauteur et 3 fois en largeur. Son aire est multipliée par…</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Pour représenter une valeur 3 fois plus grande, ce dessin… Choix : exagère / est juste.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un graphique n’a ni source ni date. Peut-on s’y fier ? Choix : Oui / Non, on ne peut pas vérifier.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Un camembert en 3D penché… Choix : peut faire paraître plus grande la part au premier plan / est plus précis.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Série B — Lequel est le plus fiable ? Choix : Un graphique publicitaire sans source / Un graphique sur un réseau social / Un graphique de l’IFCE avec date et unité.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Dans la grille, que vérifie-t-on en premier sur l’axe vertical ? Choix : S’il commence à 0 / Sa couleur.</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>IV. Tracer un graphique honnête</h3>
+            
+<p>Reprendre les licenciés des clubs A et B (partie 1).</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-trace"><span>Refaire le diagramme en barres avec un axe vertical qui part de 0. Une barre par club, de même largeur. 1 petit carreau = 2 licenciés.</span><img class="course-paper-figure" src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-s13-tracer-barres.svg" alt="Repère vierge : axe vertical de 0 à 110 licenciés, emplacements club A et club B."></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>V. Géométrie : agrandir un cube</h3>
+            
+<p>Volume d’un cube = côté × côté × côté. 1 m³ = 1 000 L.</p>
+    
+
+<p>Un coffre à granulés a la forme d’un cube de 0,5 m de côté. Un deuxième coffre est un cube de 1 m de côté.</p>
+    
+
+
+            <ol class="course-paper-questions"><li class="course-paper-calcul"><span>Quel est le volume du petit coffre, en litres ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> L</span></li><li class="course-paper-calcul"><span>Quel est le volume du grand coffre, en litres ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span> L</span></li><li class="course-paper-calcul"><span>Par combien le volume est-il multiplié quand on double le côté ?</span><span class="course-paper-zone-label">Calcul :</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span><span class="course-paper-resultat">Résultat : <span class="course-paper-resultat-case" aria-hidden="true"></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>Encore des exercices (si tu as fini)</h3>
+            
+
+            <ol class="course-paper-questions"><li><span>Axe de 48 à 52 ; valeurs 49 et 51. Écart réel ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Écart en % par rapport à 49 (au dixième) ? (en %)</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li><li><span>Dessin agrandi 2 fois en hauteur et 2 fois en largeur : aire × ?</span><span class="course-paper-answer-lines" aria-hidden="true"><span></span><span></span></span></li></ol>
+        </section>
+        
+        <section class="course-paper-section">
+            <h3>À retenir</h3>
+            
+<ul><li>Vérifie où commence l’axe vertical : s’il ne part pas de 0, les écarts paraissent plus grands.</li><li>Vérifie la période : un choix de dates peut faire croire à une hausse ou à une baisse.</li><li>Grille : source ? date ? axe ? unité ? période ? 3D ou dessins ?</li><li>On revient toujours aux nombres : écart réel, évolution en %.</li></ul>
+    
+
+
+            
+        </section>
+        
+    </article>
+</section>
+
+    <div id="course-answers" class="course-lesson-only">
+        <!-- ========== ACTIVITÉS ET QUESTIONS ========== -->
+
+<section class="cours-activites">
+    
+    <article class="cours-activite" id="a01" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 1</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 1 — L’axe qui ne commence pas à 0</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Sur un diagramme en barres, si l’axe vertical ne commence pas à 0, une petite différence paraît énorme.</p>
+    
+
+<p>Il faut lire les nombres, pas la hauteur apparente des barres.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Lis la valeur de départ de l’axe, puis calcule l’écart réel (et l’écart en %).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Regarde le plus petit nombre de l’axe vertical.</li><li>Lis les deux valeurs.</li><li>Calcule l’écart réel : grande − petite.</li><li>Calcule l’écart en % : écart ÷ petite valeur × 100.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi l’œil se trompe</p>
+    
+
+<ul><li>Exemple : un axe qui part de 40, avec les valeurs 45 et 50. Les barres dépassent de 5 et de 10.</li><li>La deuxième paraît 2 fois plus haute, alors que 50 n’est pas le double de 45.</li></ul>
+    
+
+<p>2. Pourquoi calculer en %</p>
+    
+
+<ul><li>5 de plus sur 45, c’est environ 11 % de plus, pas le double.</li><li>Le pourcentage donne la vraie taille de la différence.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un axe commence à 180. Deux barres valent 190 et 230.</p><ul><li>À l’œil : la première dépasse de 10, la seconde de 50. Elle paraît 5 fois plus haute.</li><li>En réalité : écart de 40, soit 40 ÷ 190 ≈ 21,1 % de plus.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Premier réflexe devant des barres : lire le nombre tout en bas de l’axe vertical.</li><li>Donne toujours l’écart de deux façons : en nombre et en pourcentage.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Comparer les hauteurs des barres au lieu de lire les valeurs.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#course-intro">← Revoir l’objectif</a>
+            <a class="course-mission-next" href="#a02">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a02" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 2</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 2 — La période choisie</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>En choisissant le début et la fin d’une courbe, on peut faire croire à une hausse ou à une baisse.</p>
+    
+
+<p>Il faut regarder toute la période disponible.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Compare l’évolution sur plusieurs périodes ; méfie-toi d’un début ou d’une fin sur un creux ou un pic.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère les années de début et de fin.</li><li>Calcule l’évolution sur cette période.</li><li>Calcule l’évolution sur toute la période.</li><li>Compare et conclus.</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi le début compte</p>
+    
+
+<ul><li>Partir d’un creux fait croire à une forte hausse.</li><li>Partir d’un pic fait croire à une baisse.</li></ul>
+    
+
+<p>2. Pourquoi toute la période</p>
+    
+
+<ul><li>On ne choisit ni le creux ni le pic : on compare le premier et le dernier point.</li><li>C’est l’image la plus juste.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Prix d’une tonne de foin (fictif) : 120 € en 2018, 150 € en 2020, 100 € en 2022, 126 € en 2024.</p><ul><li>De 2022 à 2024 : 126 ÷ 100 = 1,26, soit + 26 %.</li><li>De 2020 à 2024 : 126 ÷ 150 = 0,84, soit − 16 %.</li><li>De 2018 à 2024 : 126 ÷ 120 = 1,05, soit + 5 %.</li><li>Les trois calculs sont justes, mais seul le dernier montre toute la période.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Cherche le point le plus haut et le plus bas : si la période commence là, méfie-toi.</li><li>Demande-toi qui a intérêt à montrer une hausse, ou une baisse.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire qu’un chiffre exact est forcément honnête. Le choix des dates peut tromper.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a01">← Étape précédente</a>
+            <a class="course-mission-next" href="#a03">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a03" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 3</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 3 — La grille critique</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Pour juger un graphique, on se pose toujours les mêmes questions.</p>
+    
+
+<p>Un graphique sans source, sans date ou sans unité ne permet pas de conclure.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Grille : source, date, unité, axe (départ à 0 ?), période, effets visuels (3D, dessins d’aires différentes).</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Source et date : qui a produit les chiffres, et quand ?</li><li>Unité : de quoi parle-t-on (nombres, %, € ) ?</li><li>Axe et période : départ à 0 ? dates choisies ?</li><li>Effets : 3D, images de tailles différentes ?</li></ol>
+    
+
+<h4>Pourquoi ça marche</h4>
+    
+
+<p>1. Pourquoi les dessins trompent</p>
+    
+
+<ul><li>Si on multiplie par 5 la hauteur ET la largeur d’un dessin de cheval, son aire est multipliée par 25.</li><li>L’œil voit 25 fois plus, alors que la valeur n’est que 5 fois plus grande.</li></ul>
+    
+
+<p>2. Pourquoi la source</p>
+    
+
+<ul><li>Sans source, on ne peut pas vérifier les chiffres.</li><li>Une source officielle (IFCE, Agreste) est plus fiable qu’une publicité.</li></ul>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un dessin est agrandi 1,5 fois en hauteur et en largeur.</p><ul><li>Aire : 1,5 × 1,5 = 2,25 fois plus grande.</li><li>L’œil voit plus du double, alors que la valeur n’a augmenté que de moitié.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Passe la grille dans l’ordre : source, date, unité, axe, période, effets visuels.</li><li>S’il manque la source ou la date, dis « on ne peut pas vérifier », pas « c’est faux ».</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Se fier à la beauté du graphique. Un graphique simple et sourcé vaut mieux qu’un joli dessin.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a02">← Étape précédente</a>
+            <a class="course-mission-next" href="#a05">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a05" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 4</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 4 — Tracer un graphique honnête</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Un graphique honnête donne la bonne impression au premier coup d’œil.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Axe vertical à partir de 0, barres de même largeur, titre, unités et source.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Repère la plus grande valeur et choisis la graduation.</li><li>Trace l’axe vertical à partir de 0.</li><li>Dessine des barres de même largeur, séparées par un espace.</li><li>Ajoute un titre, l’unité et la source.</li></ol>
+    
+
+<h4>Observe</h4>
+    
+
+<figure class="cours-document"><img src="/tifsec-test-eleves/assets/images/graphiques/maths-1re-cours-barres.svg" alt="Diagramme en barres honnête : écurie X 45 chevaux, écurie Y 60 chevaux, axe qui part de 0." loading="lazy" decoding="async"></figure>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Écurie X : 45 chevaux. Écurie Y : 60 chevaux.</p><ul><li>Axe vertical de 0 à 70, gradué de 10 en 10.</li><li>Barre X jusqu’à 45, barre Y jusqu’à 60, de même largeur.</li><li>Y est plus haute d’un tiers, comme dans la réalité : 60 ÷ 45 ≈ 1,33.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Choisis un pas simple : 2, 5, 10, 20, 50…</li><li>Écris sous le graphique la source et la date des données.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Commencer l’axe juste sous la plus petite valeur : les écarts sont exagérés.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a03">← Étape précédente</a>
+            <a class="course-mission-next" href="#a06">Passer à l’étape suivante <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+    <article class="cours-activite" id="a06" data-course-step>
+        <div class="course-mission-heading"><span class="course-mission-number">Partie 5</span><span class="course-step-counter" data-course-step-counter></span></div>
+        <h2>Partie 5 — Géométrie : agrandir un cube</h2>
+        
+        
+        
+        
+        
+
+        
+<h4>La notion</h4>
+    
+
+<p>Quand on agrandit un solide, son volume augmente beaucoup plus vite que ses côtés.</p>
+    
+
+<aside class="cours-encadre cours-encadre-retenir"><h3>À retenir</h3><p>Volume d’un cube = côté × côté × côté. Si le côté est multiplié par k, le volume est multiplié par k × k × k.</p></aside>
+    
+
+<h4>Comment ça fonctionne</h4>
+    
+
+<ol><li>Calcule les deux volumes dans la même unité.</li><li>Divise le grand par le petit.</li></ol>
+    
+
+<aside class="cours-encadre cours-encadre-exemple"><h3>Exemple corrigé</h3><p>Un cube de 2 dm de côté devient un cube de 6 dm de côté (3 fois plus).</p><ul><li>Petit cube : 2 × 2 × 2 = 8 dm³, soit 8 L.</li><li>Grand cube : 6 × 6 × 6 = 216 dm³, soit 216 L.</li><li>216 ÷ 8 = 27 : le volume est multiplié par 3 × 3 × 3.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-astuce"><h3>Astuces</h3><ul><li>Retiens : longueur × k, aire × k × k, volume × k × k × k.</li><li>1 dm³ = 1 L : travaille en décimètres pour avoir directement des litres.</li></ul></aside>
+    
+
+<aside class="cours-encadre cours-encadre-attention"><h3>L’erreur à éviter</h3><p>Croire que si le côté est 3 fois plus grand, le volume aussi est 3 fois plus grand.</p></aside>
+    
+
+
+        
+        
+        
+        <nav class="course-mission-controls" aria-label="Continuer dans la séance">
+            <a class="course-mission-back" href="#a05">← Étape précédente</a>
+            <a class="course-mission-next" href="#course-summary">Faire le point <span aria-hidden="true">→</span></a>
+        </nav>
+    </article>
+    
+</section>
+
+    </div>
+    
+    <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
+    <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
+    
+<section class="cours-synthese" id="course-summary" aria-labelledby="course-summary-title">
+    <h2 id="course-summary-title">À retenir</h2><ul><li>Vérifie où commence l’axe vertical : s’il ne part pas de 0, les écarts paraissent plus grands.</li><li>Vérifie la période : un choix de dates peut faire croire à une hausse ou à une baisse.</li><li>Grille : source ? date ? axe ? unité ? période ? 3D ou dessins ?</li><li>On revient toujours aux nombres : écart réel, évolution en %.</li></ul>
+    
+</section>
+
+<section class="cours-sources course-info-card" aria-labelledby="course-sources-title"><h2 id="course-sources-title">Sources et ressources officielles</h2>
+<p><a href="https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf" target="_blank" rel="noopener noreferrer">ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1</a></p>
+
+
+</section>
+
+    <p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="/tifsec-test-eleves/eleve/">Retour à mon espace</a></p>
+    
+    <nav class="course-mission-controls course-final-controls" aria-label="Revenir dans la séance"><a class="course-mission-back" href="#a06">← Étape précédente</a></nav>
+    </section>
+</div></div>
+</div>
+
+
+<script id="classes-data" type="application/json">
+{"college":{"nom":"Collège","classes":[{"id":"5e","nom":"5e","matieres":["techno"]},{"id":"4e","nom":"4e","matieres":["techno"]},{"id":"3e","nom":"3e","matieres":["techno"]}]},"mfr":{"nom":"MFR","classes":[{"id":"4e","nom":"4e MFR","matieres":["tim"]},{"id":"3e","nom":"3e MFR","matieres":["tim"]},{"id":"cap1","nom":"CAPa 1","matieres":["tim"]},{"id":"cap2","nom":"CAPa 2","matieres":["tim"]},{"id":"2de","nom":"2de Pro","matieres":["tim","maths"]},{"id":"1re","nom":"Bac Pro 1","matieres":["tim","maths"]},{"id":"term","nom":"Bac Pro 2","matieres":["tim","maths"]},{"id":"bts1","nom":"BTSA ACS'AGRI 1","matieres":["tim"]},{"id":"bts2","nom":"BTSA ACS'AGRI 2","matieres":["tim"]}]}}
+</script>
+<script src="/tifsec-test-eleves/assets/vendor/supabase/supabase-2.118.0.js" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-shell.js"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-steps.js?v=20261029-steps-1"></script>
+
+<script type="module" src="/tifsec-test-eleves/assets/js/cours/course-paper-version.js?v=20261022-paper-tab-1"></script>
+
+
+<script type="module" src="/tifsec-test-eleves/assets/js/eleve/student-theme.js"></script>
+
+
+
+    </main>
+    <footer class="site-footer">
+    <p>
+        &copy; 2026
+        BAC À SABLE — Portail pédagogique (comptes fictifs)
+    </p>
+</footer>
+</body>
+</html>
