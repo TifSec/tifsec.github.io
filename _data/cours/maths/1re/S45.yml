@@ -1,0 +1,341 @@
+titre: 'Séance 45 : Les arbres de probabilités'
+cours_seul: true
+themes:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+problematique: Comment calculer une probabilité quand une situation a deux étapes ?
+competences_bo:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+objectifs:
+    connaissances:
+    - Un arbre pondéré montre les étapes et leurs probabilités.
+    - Le long d’un chemin, on multiplie ; entre plusieurs chemins, on additionne.
+    competences:
+    - Construire et compléter un arbre.
+    - Calculer la probabilité d’un chemin.
+    - Utiliser les probabilités totales.
+pourquoi:
+- 'Aujourd’hui, trois notions : construire un arbre, multiplier le long d’un chemin, additionner les chemins.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Construire un arbre
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Quand une situation se passe en deux étapes, un arbre est plus clair qu’un tableau.
+    -   type: paragraphe
+        texte: Chaque branche porte une probabilité.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - La somme des probabilités des branches issues d’un même point est 1.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - 'Écris la première étape : une branche par cas.'
+        - Au bout de chaque branche, écris la seconde étape.
+        - Place les probabilités de l’énoncé.
+        - 'Complète : 1 − la probabilité déjà écrite.'
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi la somme vaut 1
+    -   type: liste
+        elements:
+        - À chaque étape, il arrive forcément un des cas proposés.
+    -   type: paragraphe
+        texte: 2. La seconde étape dépend de la première
+    -   type: liste
+        elements:
+        - 'Les probabilités de droite sont des « sachant » : sachant qu’on est passé par cette branche.'
+    -   type: titre
+        texte: Observe
+    -   type: image
+        url: /assets/images/graphiques/maths-1re-s45-cours-arbre.svg
+        alternative: 'Arbre à deux étapes : J (0,25) et A (0,75), puis R et non R.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 25 % des clients sont jeunes (J), les autres sont adultes (A). 80 % des jeunes reviennent (R), et 40 % des adultes.
+        elements:
+        - 'Première étape : J 0,25 et A 1 − 0,25 = 0,75.'
+        - 'Après J : R 0,8 et non R 0,2. Après A : R 0,4 et non R 0,6.'
+        - Chaque paire de branches a pour somme 1.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Mots clés de la seconde étape : « parmi eux », « dont », « s’il est… ».'
+        - 'Fais un grand arbre, bien écarté : les probabilités doivent rester lisibles.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Mettre sur la seconde branche une probabilité qui porte sur tout le monde.
+-   id: a02
+    titre: Partie 2 — Multiplier le long d’un chemin
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Un chemin est une suite de branches : il représente « A et B ».'
+    -   type: paragraphe
+        texte: Sa probabilité se calcule par une multiplication.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - P(A et B) = P(A) × P(B sachant A).
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Suis le chemin avec ton doigt.
+        - Multiplie les probabilités rencontrées.
+        - 'Vérifie : les quatre chemins ont une somme égale à 1.'
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi multiplier
+    -   type: liste
+        elements:
+        - 'C’est une proportion d’une proportion (séance 2) : 3 % de 60 %.'
+    -   type: paragraphe
+        texte: 2. Avec 1 000 ballots
+    -   type: liste
+        elements:
+        - '700 viennent de A ; 10 % de 700 font 70 ballots abîmés : 70 sur 1 000, soit 0,07 = 0,7 × 0,1.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 'Clients : calculons les quatre chemins.'
+        elements:
+        - 'J et R : 0,25 × 0,8 = 0,2. J et non R : 0,25 × 0,2 = 0,05.'
+        - 'A et R : 0,75 × 0,4 = 0,3. A et non R : 0,75 × 0,6 = 0,45.'
+        - 'Contrôle : 0,2 + 0,05 + 0,3 + 0,45 = 1.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Écris le résultat au bout de chaque chemin.
+        - Un chemin est toujours moins probable que chacune de ses branches.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Additionner les branches d’un même chemin.
+-   id: a03
+    titre: Partie 3 — Additionner les chemins
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Plusieurs chemins peuvent mener au même résultat.
+    -   type: paragraphe
+        texte: 'Pour avoir la probabilité totale, on les additionne : c’est la formule des probabilités totales.'
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - P(B) = somme des probabilités de tous les chemins qui finissent par B.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Repère tous les chemins qui finissent par B.
+        - Calcule chaque chemin (multiplication).
+        - Additionne.
+        - 'Pour « sachant B » : chemin voulu ÷ P(B).'
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi additionner
+    -   type: liste
+        elements:
+        - 'Les chemins ne peuvent pas arriver en même temps : leurs probabilités s’ajoutent.'
+    -   type: paragraphe
+        texte: 2. Remonter l’arbre
+    -   type: liste
+        elements:
+        - 'Un ballot est abîmé : d’où vient-il sans doute ? On compare son chemin au total.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Quelle est la probabilité qu’un client revienne ?
+        elements:
+        - 'Deux chemins finissent par R : 0,2 et 0,3.'
+        - P(R) = 0,2 + 0,3 = 0,5.
+        - 'Sachant que le client est revenu, probabilité qu’il soit jeune : 0,2 ÷ 0,5 = 0,4.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Entoure les bouts de chemin qui t’intéressent avant de calculer.
+        - 'Résume : le long, on multiplie ; en colonne, on additionne.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Additionner 0,8 + 0,4 : ce sont des probabilités « sachant », elles ne s’ajoutent pas.'
+retenir:
+- Les branches qui partent d’un même point ont une somme égale à 1.
+- 'Premières branches : P(A). Secondes branches : P(B sachant A), sachant ce qui précède.'
+- 'Chemin : P(A et B) = P(A) × P(B sachant A).'
+- 'Probabilités totales : on additionne tous les chemins qui mènent à B.'
+sources:
+-   type: lien
+    titre: ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Les arbres de probabilités
+    introduction: 'Trois notions : construire un arbre, multiplier le long d’un chemin, additionner les chemins. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Construire un arbre
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Quand une situation se passe en deux étapes, un arbre est plus clair qu’un tableau.
+        -   type: paragraphe
+            texte: Chaque branche porte une probabilité.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: La somme des probabilités des branches issues d’un même point est 1.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - 'Écris la première étape : une branche par cas.'
+            - Au bout de chaque branche, écris la seconde étape.
+            - Place les probabilités de l’énoncé.
+            - 'Complète : 1 − la probabilité déjà écrite.'
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi la somme vaut 1
+        -   type: liste
+            elements:
+            - À chaque étape, il arrive forcément un des cas proposés.
+        -   type: paragraphe
+            texte: 2. La seconde étape dépend de la première
+        -   type: liste
+            elements:
+            - 'Les probabilités de droite sont des « sachant » : sachant qu’on est passé par cette branche.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        -   enonce: Une écurie achète 60 % de son foin au fournisseur F1 et le reste à F2. 3 % du foin de F1 est moisi (M), et 8 % du foin de F2. Complète l’arbre.
+            figure: /assets/images/graphiques/maths-1re-s45-arbre-1.svg
+            alternative: 'Arbre à deux étapes à compléter : F1 et F2, puis M et non M.'
+        - Que veut dire 0,08 dans cet arbre ? Écris une phrase.
+        -   enonce: 70 % des sorties ont lieu par temps sec (S), les autres par temps humide (H). Il y a une chute (C) dans 10 % des sorties par temps sec et dans 50 % des sorties par temps humide (données fictives). Complète l’arbre.
+            figure: /assets/images/graphiques/maths-1re-s45-arbre-2.svg
+            alternative: 'Arbre à deux étapes à compléter : S et H, puis C et non C.'
+    -   titre: II. Multiplier le long d’un chemin
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Un chemin est une suite de branches : il représente « A et B ».'
+        -   type: paragraphe
+            texte: Sa probabilité se calcule par une multiplication.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: P(A et B) = P(A) × P(B sachant A).
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Suis le chemin avec ton doigt.
+            - Multiplie les probabilités rencontrées.
+            - 'Vérifie : les quatre chemins ont une somme égale à 1.'
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi multiplier
+        -   type: liste
+            elements:
+            - 'C’est une proportion d’une proportion (séance 2) : 3 % de 60 %.'
+        -   type: paragraphe
+            texte: 2. Avec 1 000 ballots
+        -   type: liste
+            elements:
+            - '700 viennent de A ; 10 % de 700 font 70 ballots abîmés : 70 sur 1 000, soit 0,07 = 0,7 × 0,1.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - 'Fourrage : calcule P(F1 et moisi).'
+        - Calcule P(F2 et moisi).
+        - Calcule P(F1 et non moisi).
+        - 'Sorties : calcule P(humide et chute).'
+    -   titre: III. Additionner les chemins
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Plusieurs chemins peuvent mener au même résultat.
+        -   type: paragraphe
+            texte: 'Pour avoir la probabilité totale, on les additionne : c’est la formule des probabilités totales.'
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: P(B) = somme des probabilités de tous les chemins qui finissent par B.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Repère tous les chemins qui finissent par B.
+            - Calcule chaque chemin (multiplication).
+            - Additionne.
+            - 'Pour « sachant B » : chemin voulu ÷ P(B).'
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi additionner
+        -   type: liste
+            elements:
+            - 'Les chemins ne peuvent pas arriver en même temps : leurs probabilités s’ajoutent.'
+        -   type: paragraphe
+            texte: 2. Remonter l’arbre
+        -   type: liste
+            elements:
+            - 'Un ballot est abîmé : d’où vient-il sans doute ? On compare son chemin au total.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - 'Fourrage : calcule P(moisi).'
+        - Un ballot est moisi. Quelle est la probabilité qu’il vienne de F2 ?
+        - F2 fournit moins de foin que F1. Pourquoi un ballot moisi vient-il plus souvent de F2 ?
+        - 'Sorties : calcule P(chute).'
+        - Il y a eu une chute. Quelle est la probabilité que le temps ait été humide ? Arrondis au centième.
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - P(A) = 0,9 ; P(B sachant A) = 0,5 ; P(B sachant non A) = 0,2. Calcule P(B).
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - Les branches qui partent d’un même point ont une somme égale à 1.
+            - 'Premières branches : P(A). Secondes branches : P(B sachant A), sachant ce qui précède.'
+            - 'Chemin : P(A et B) = P(A) × P(B sachant A).'
+            - 'Probabilités totales : on additionne tous les chemins qui mènent à B.'

@@ -1,0 +1,367 @@
+titre: 'Séance 44 : Un test positif : le cheval est-il malade ?'
+cours_seul: true
+themes:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+problematique: Un test sanitaire est positif. Quelle est la vraie probabilité que le cheval soit malade ?
+competences_bo:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+objectifs:
+    connaissances:
+    - 'Un test peut se tromper dans les deux sens : faux positif, faux négatif.'
+    - 'Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).'
+    competences:
+    - Remplir le tableau d’un test.
+    - Calculer la probabilité d’être malade quand le test est positif.
+    - Expliquer un résultat surprenant.
+pourquoi:
+- 'Aujourd’hui, trois notions : le tableau d’un test, la qualité d’un test, que penser d’un test positif.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Le tableau d’un test
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Le test donne « positif » ou « négatif ». La réalité est « malade » ou « sain ».
+    -   type: paragraphe
+        texte: En croisant les deux, on obtient quatre cas.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Vrai positif, faux positif, vrai négatif, faux négatif : le mot « faux » veut dire « le test s’est trompé ».'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Choisis un total, par exemple 1 000 chevaux.
+        - Calcule le nombre de malades, puis de sains.
+        - Répartis les malades avec la sensibilité, les sains avec la spécificité.
+        - Complète les totaux.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi deux erreurs
+    -   type: liste
+        elements:
+        - 'Faux négatif : un cheval malade passe inaperçu et peut contaminer les autres.'
+        - 'Faux positif : un cheval sain est isolé pour rien.'
+    -   type: titre
+        texte: Observe
+    -   type: tableau
+        colonnes:
+        - ''
+        - Test positif
+        - Test négatif
+        - Total
+        lignes:
+        -   - Malade
+            - '38'
+            - '2'
+            - '40'
+        -   - Sain
+            - '98'
+            - 1 862
+            - 1 960
+        -   - Total
+            - '136'
+            - 1 864
+            - 2 000
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 2 000 chevaux, 2 % malades, sensibilité 95 %, spécificité 95 % (données fictives).
+        elements:
+        - 'Malades : 2 000 × 0,02 = 40. Positifs : 40 × 0,95 = 38. Faux négatifs : 2.'
+        - 'Sains : 1 960. Négatifs : 1 960 × 0,95 = 1 862. Faux positifs : 98.'
+        - 'Total des positifs : 38 + 98 = 136.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Commence toujours par la colonne « Total ».
+        - Faux négatif = malade, mais test négatif. Lis les deux mots.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Calculer 95 % de 2 000 : chaque pourcentage porte sur son groupe.'
+-   id: a02
+    titre: Partie 2 — La qualité d’un test
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Deux nombres décrivent un test : la sensibilité et la spécificité.'
+    -   type: paragraphe
+        texte: Ce sont des probabilités conditionnelles.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - 'Sensibilité : garde la ligne « malade », divise les positifs par le total des malades.'
+        - 'Spécificité : garde la ligne « sain », divise les négatifs par le total des sains.'
+        - Plus ces nombres sont proches de 100 %, meilleur est le test.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi deux nombres
+    -   type: liste
+        elements:
+        - Un test qui dit toujours « positif » détecte tous les malades, mais il se trompe pour tous les sains. Un seul nombre ne suffit pas.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: 80 malades dont 76 positifs ; 400 sains dont 340 négatifs.
+        elements:
+        - 'Sensibilité : 76 ÷ 80 = 0,95, soit 95 %.'
+        - 'Spécificité : 340 ÷ 400 = 0,85, soit 85 %.'
+        - Ce test rate peu de malades, mais il alerte souvent pour rien.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'SENsibilité : il SENT les malades.'
+        - 'Spécificité : il reconnaît les sains.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Diviser les positifs malades par tous les positifs : ce n’est pas la sensibilité.'
+-   id: a03
+    titre: Partie 3 — Que penser d’un test positif ?
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Le propriétaire voit « positif ». Il veut savoir : mon cheval est-il malade ?'
+    -   type: paragraphe
+        texte: C’est la probabilité d’être malade, sachant que le test est positif.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - P(malade sachant positif) = vrais positifs ÷ tous les positifs.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Garde la colonne « positif ».
+        - Lis les vrais positifs.
+        - Divise par le total des positifs.
+        - Interprète avec une phrase.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi le résultat surprend
+    -   type: liste
+        elements:
+        - Si la maladie est rare, il y a énormément de chevaux sains. Même une petite erreur sur eux donne beaucoup de faux positifs.
+    -   type: paragraphe
+        texte: 2. Que faire
+    -   type: liste
+        elements:
+        - On refait un second test, souvent d’un autre type, avant de conclure.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: '2 000 chevaux : 38 vrais positifs, 98 faux positifs.'
+        elements:
+        - 'P(malade sachant positif) = 38 ÷ 136 ≈ 0,28 : 28 %.'
+        - 'P(sain sachant négatif) = 1 862 ÷ 1 864 ≈ 0,999 : un test négatif est très rassurant.'
+        - On refait un test aux 136 chevaux positifs.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Dessine 100 petits chevaux et colorie-les : on voit bien la foule des chevaux sains.'
+        - Plus la maladie est fréquente, plus un test positif est fiable.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Répondre 95 % : c’est la sensibilité, une autre question.'
+retenir:
+- 'Vrai positif : malade et test positif. Faux positif : sain et test positif.'
+- Sensibilité = malades détectés ÷ tous les malades.
+- Spécificité = sains avec test négatif ÷ tous les sains.
+- Probabilité d’être malade sachant positif = vrais positifs ÷ tous les positifs.
+- 'Maladie rare : beaucoup de positifs sont de faux positifs. On refait un test.'
+sources:
+-   type: lien
+    titre: ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Un test positif : le cheval est-il malade ?'
+    introduction: 'Trois notions : le tableau d’un test, la qualité d’un test, que penser d’un test positif. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Le tableau d’un test
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Le test donne « positif » ou « négatif ». La réalité est « malade » ou « sain ».
+        -   type: paragraphe
+            texte: En croisant les deux, on obtient quatre cas.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Vrai positif, faux positif, vrai négatif, faux négatif : le mot « faux » veut dire « le test s’est trompé ».'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Choisis un total, par exemple 1 000 chevaux.
+            - Calcule le nombre de malades, puis de sains.
+            - Répartis les malades avec la sensibilité, les sains avec la spécificité.
+            - Complète les totaux.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi deux erreurs
+        -   type: liste
+            elements:
+            - 'Faux négatif : un cheval malade passe inaperçu et peut contaminer les autres.'
+            - 'Faux positif : un cheval sain est isolé pour rien.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: Dans une région, 5 % des chevaux ont une maladie contagieuse. Un test a une sensibilité de 90 % et une spécificité de 92 % (données fictives).
+        questions:
+        -   enonce: Complète le tableau pour 1 000 chevaux.
+            colonnes:
+            - ''
+            - Test positif
+            - Test négatif
+            - Total
+            lignes:
+            -   - Malade
+                - ''
+                - ''
+                - ''
+            -   - Sain
+                - ''
+                - ''
+                - ''
+            -   - Total
+                - ''
+                - ''
+                - 1 000
+        - Combien y a-t-il de faux positifs ? (en chevaux)
+        - Combien y a-t-il de faux négatifs ? (en chevaux)
+        - Quelle est l’erreur la plus grave pour l’écurie ? Explique.
+    -   titre: II. La qualité d’un test
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Deux nombres décrivent un test : la sensibilité et la spécificité.'
+        -   type: paragraphe
+            texte: Ce sont des probabilités conditionnelles.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Sensibilité : P(positif sachant malade). Spécificité : P(négatif sachant sain).'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - 'Sensibilité : garde la ligne « malade », divise les positifs par le total des malades.'
+            - 'Spécificité : garde la ligne « sain », divise les négatifs par le total des sains.'
+            - Plus ces nombres sont proches de 100 %, meilleur est le test.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi deux nombres
+        -   type: liste
+            elements:
+            - Un test qui dit toujours « positif » détecte tous les malades, mais il se trompe pour tous les sains. Un seul nombre ne suffit pas.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - 'Un test : 120 malades dont 102 positifs. Quelle est la sensibilité ?'
+        - 300 sains dont 291 négatifs. Quelle est la spécificité ?
+        - Un test a une sensibilité de 100 % et une spécificité de 50 %. Que veulent dire ces nombres ?
+    -   titre: III. Que penser d’un test positif ?
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Le propriétaire voit « positif ». Il veut savoir : mon cheval est-il malade ?'
+        -   type: paragraphe
+            texte: C’est la probabilité d’être malade, sachant que le test est positif.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: P(malade sachant positif) = vrais positifs ÷ tous les positifs.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Garde la colonne « positif ».
+            - Lis les vrais positifs.
+            - Divise par le total des positifs.
+            - Interprète avec une phrase.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi le résultat surprend
+        -   type: liste
+            elements:
+            - Si la maladie est rare, il y a énormément de chevaux sains. Même une petite erreur sur eux donne beaucoup de faux positifs.
+        -   type: paragraphe
+            texte: 2. Que faire
+        -   type: liste
+            elements:
+            - On refait un second test, souvent d’un autre type, avant de conclure.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Un cheval de la région a un test positif. Quelle est la probabilité qu’il soit malade ? Arrondis au centième.
+        - Un cheval a un test négatif. Quelle est la probabilité qu’il soit sain ? Arrondis au millième.
+        -   enonce: Lors d’une épidémie, 40 % des chevaux sont malades. Même test, 1 000 chevaux. Complète.
+            colonnes:
+            - ''
+            - Test positif
+            - Test négatif
+            - Total
+            lignes:
+            -   - Malade
+                - ''
+                - ''
+                - ''
+            -   - Sain
+                - ''
+                - ''
+                - ''
+        - Dans ce cas, quelle est la probabilité d’être malade quand le test est positif ? Arrondis au centième.
+        - Le test est le même. Pourquoi le résultat a-t-il changé ?
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Vrai positif : malade et test positif. Faux positif : sain et test positif.'
+            - Sensibilité = malades détectés ÷ tous les malades.
+            - Spécificité = sains avec test négatif ÷ tous les sains.
+            - Probabilité d’être malade sachant positif = vrais positifs ÷ tous les positifs.
+            - 'Maladie rare : beaucoup de positifs sont de faux positifs. On refait un test.'
