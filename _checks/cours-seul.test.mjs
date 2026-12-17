@@ -4,10 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse as load } from 'yaml';
 const racine = new URL('../', import.meta.url);
 const lire = chemin => readFileSync(new URL(chemin, racine), 'utf8');
-const ids = readdirSync(new URL('_data/cours/maths/1re/', racine)).filter(nom => nom.endsWith('.yml')).map(nom => nom.slice(0, -4));
-test('maths Bac Pro 1 : le site porte le cours sans question, la fiche papier garde les exercices', () => {
+const ids = ['2de', '1re'].flatMap(classe => readdirSync(new URL('_data/cours/maths/' + classe + '/', racine)).filter(nom => nom.endsWith('.yml')).map(nom => classe + '/' + nom.slice(0, -4)));
+test('maths 2de et Bac Pro 1 : le site porte le cours sans question, la fiche papier garde les exercices', () => {
     for (const id of ids) {
-        const cours = load(lire('_data/cours/maths/1re/' + id + '.yml'));
+        const cours = load(lire('_data/cours/maths/' + id + '.yml'));
         assert.equal(cours.cours_seul, true, id);
         assert.ok(cours.activites.every(activite => !activite.questions && !activite.consigne), id);
         assert.ok(cours.activites.every(activite => ['exemple', 'astuce', 'attention'].every(style => activite.contenu.some(bloc => bloc.style === style))), id);
@@ -15,11 +15,11 @@ test('maths Bac Pro 1 : le site porte le cours sans question, la fiche papier ga
         assert.equal(Boolean(cours.sujet_reserve), /Évaluation/.test(cours.titre), id);
     }
 });
-test('maths Bac Pro 1 : page rendue sans zone de réponse ni copie à remettre', () => {
+test('maths 2de et Bac Pro 1 : page rendue sans zone de réponse ni copie à remettre', () => {
     for (const id of ids) {
-        const html = lire('_site/cours/maths/1re/' + id.toLowerCase() + '/index.html');
+        const html = lire('_site/cours/maths/' + id.toLowerCase() + '/index.html');
         assert.doesNotMatch(html, /data-answer-id|course-work\.js|course-progress\.js|id="course-submit"/, id);
-        assert.match(html, /Sommaire du cours/, id); if (load(lire('_data/cours/maths/1re/' + id + '.yml')).sujet_reserve) assert.doesNotMatch(html, /course-paper-toggle|course-paper-sheet|Calculatrice interdite/, id); else assert.match(html, /id="course-paper-toggle"/, id); assert.match(html, /cours-encadre-exemple/, id);
+        assert.match(html, /Sommaire du cours/, id); if (load(lire('_data/cours/maths/' + id + '.yml')).sujet_reserve) assert.doesNotMatch(html, /course-paper-toggle|course-paper-sheet|Calculatrice interdite/, id); else assert.match(html, /id="course-paper-toggle"/, id); assert.match(html, /cours-encadre-exemple/, id);
     }
 });
 test('vue professeur : le sujet privé est ajouté avant son corrigé, et jamais en version élève', () => {
