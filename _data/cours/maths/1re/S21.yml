@@ -1,0 +1,376 @@
+titre: 'Séance 21 : Trouver un seuil : à partir de quand ?'
+cours_seul: true
+themes:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+problematique: À partir de quel rang une suite dépasse-t-elle une valeur, ou passe-t-elle en dessous ?
+competences_bo:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+objectifs:
+    connaissances:
+    - Un seuil est une valeur à atteindre ou à ne pas dépasser.
+    - Une inéquation se résout comme une équation, sauf quand on divise par un nombre négatif.
+    competences:
+    - Encadrer un seuil par essais à la calculatrice.
+    - Résoudre une inéquation du type ax + b > c.
+    - Lire un programme Python qui cherche un seuil.
+pourquoi:
+- 'Aujourd’hui, trois notions : chercher un seuil par essais, résoudre une inéquation, lire un programme Python.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Chercher un seuil par essais
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Un seuil est une valeur limite : un stock minimum, un prix maximum, un nombre d’adhérents à atteindre.'
+    -   type: paragraphe
+        texte: Avec une suite géométrique, on calcule des termes à la calculatrice jusqu’à passer le seuil.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Le rang cherché est le premier pour lequel le seuil est passé. On l’encadre : un terme avant, un terme après.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Écris la formule uₙ = u₀ × qⁿ.
+        - Essaie un rang, par exemple n = 5.
+        - Le seuil n’est pas passé ? Essaie un rang plus grand. Il est passé ? Essaie le rang juste avant.
+        - Arrête-toi quand deux rangs qui se suivent encadrent le seuil.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi deux termes
+    -   type: liste
+        elements:
+        - 'Un seul terme au-dessus du seuil ne prouve rien : le terme d’avant l’était peut-être déjà.'
+        - Avec le terme d’avant en dessous et le suivant au-dessus, on est sûr du premier rang.
+    -   type: paragraphe
+        texte: 2. Pourquoi des essais
+    -   type: liste
+        elements:
+        - 'Le rang est en exposant : on ne sait pas encore l’isoler par un calcul simple.'
+        - La calculatrice rend les essais très rapides.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Un club a 250 adhérents et en perd 10 % par an. Quand passe-t-il sous 100 adhérents ?
+        elements:
+        - uₙ = 250 × 0,9ⁿ.
+        - 'u₈ = 250 × 0,9⁸ ≈ 107,62 : encore au-dessus de 100.'
+        - 'u₉ = 250 × 0,9⁹ ≈ 96,86 : en dessous.'
+        - C’est au bout de 9 ans.
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Sur la calculatrice, change seulement l’exposant : touche « remonter », puis corrige le nombre.'
+        - Avance de 5 en 5, puis affine de 1 en 1.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Répondre avec le rang d’avant. Au rang 8, le seuil n’est pas encore passé.
+-   id: a02
+    titre: Partie 2 — Résoudre une inéquation
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Une inéquation ressemble à une équation, avec <, >, ≤ ou ≥ à la place du signe =.
+    -   type: paragraphe
+        texte: Elle répond à la question « à partir de quand ? » pour une suite arithmétique.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - On fait la même opération des deux côtés. Si on divise par un nombre négatif, on change le sens du signe.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Écris l’inéquation, par exemple u₀ + n × r > seuil.
+        - Enlève le nombre seul des deux côtés.
+        - Divise par le nombre placé devant n. S’il est négatif, retourne le signe.
+        - Prends le premier nombre entier qui convient.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi retourner le signe
+    -   type: liste
+        elements:
+        - 2 est plus petit que 5. Si on multiplie par −1, −2 est plus grand que −5.
+        - Multiplier ou diviser par un négatif inverse l’ordre des nombres.
+    -   type: paragraphe
+        texte: 2. Pourquoi un entier
+    -   type: liste
+        elements:
+        - 'n compte des jours, des mois ou des années : on ne s’arrête pas au milieu.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Une cuve contient 640 L et perd 18 L par jour. Quand passe-t-elle sous 100 L ?
+        elements:
+        - 640 − 18n < 100, donc −18n < −540.
+        - 'On divise par −18 et on retourne le signe : n > 540 ÷ 18 = 30.'
+        - 'n doit être plus grand que 30 : c’est au jour 31.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Contrôle avec les deux rangs : au jour 30 il reste exactement 640 − 18 × 30 = 100 L, pas moins.'
+        - 'Tu peux aussi garder n du côté où il est positif : 640 − 100 < 18n.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Oublier de retourner le signe après une division par un nombre négatif.
+-   id: a03
+    titre: Partie 3 — Lire un programme Python
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Un programme peut faire les essais à notre place.
+    -   type: paragraphe
+        texte: La boucle « while » (tant que) répète des lignes tant que la condition est vraie.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'while condition : les lignes décalées sont répétées tant que la condition est vraie. La boucle s’arrête au premier rang où elle devient fausse.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Lis les valeurs de départ, avant la boucle.
+        - 'Fais un tableau : une colonne par tour, une ligne par variable.'
+        - À chaque tour, vérifie d’abord la condition, puis fais les calculs.
+        - Quand la condition est fausse, lis ce que le programme affiche.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi « tant que »
+    -   type: liste
+        elements:
+        - On ne sait pas à l’avance combien de tours il faut.
+        - '« Tant que le seuil n’est pas passé, je continue » : c’est exactement notre méthode par essais.'
+    -   type: paragraphe
+        texte: 2. Pourquoi n = n + 1
+    -   type: liste
+        elements:
+        - n compte les tours. À la fin, n est le rang cherché.
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "u = 50\nn = 0\nwhile u > 20:\n    u = u - 12\n    n = n + 1\nprint(n)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Que fait ce programme ?
+        elements:
+        - 'Départ : u = 50 et n = 0. La condition 50 > 20 est vraie.'
+        - 'Tour 1 : u = 50 − 12 = 38, n = 1. Tour 2 : u = 38 − 12 = 26, n = 2. Tour 3 : u = 26 − 12 = 14, n = 3.'
+        - '14 > 20 est faux : la boucle s’arrête et le programme affiche 3.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Python écrit les décimales avec un point : 1.05 pour 1,05.'
+        - « * » veut dire multiplier, « ** » veut dire puissance.
+        - Les lignes décalées vers la droite sont celles qui se répètent.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Oublier la ligne n = n + 1 : le programme ne compterait pas les rangs.'
+retenir:
+- 'Suite géométrique : on essaie des rangs jusqu’à encadrer le seuil entre deux rangs qui se suivent.'
+- 'Suite arithmétique : on résout une inéquation, puis on prend le nombre entier qui convient.'
+- Diviser une inéquation par un nombre négatif change le sens du signe.
+- En Python, « while » répète un calcul tant que la condition est vraie.
+sources:
+-   type: lien
+    titre: ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: 'Trouver un seuil : à partir de quand ?'
+    introduction: 'Trois notions : chercher un seuil par essais, résoudre une inéquation, lire un programme Python. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Chercher un seuil par essais
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Un seuil est une valeur limite : un stock minimum, un prix maximum, un nombre d’adhérents à atteindre.'
+        -   type: paragraphe
+            texte: Avec une suite géométrique, on calcule des termes à la calculatrice jusqu’à passer le seuil.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Le rang cherché est le premier pour lequel le seuil est passé. On l’encadre : un terme avant, un terme après.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Écris la formule uₙ = u₀ × qⁿ.
+            - Essaie un rang, par exemple n = 5.
+            - Le seuil n’est pas passé ? Essaie un rang plus grand. Il est passé ? Essaie le rang juste avant.
+            - Arrête-toi quand deux rangs qui se suivent encadrent le seuil.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi deux termes
+        -   type: liste
+            elements:
+            - 'Un seul terme au-dessus du seuil ne prouve rien : le terme d’avant l’était peut-être déjà.'
+            - Avec le terme d’avant en dessous et le suivant au-dessus, on est sûr du premier rang.
+        -   type: paragraphe
+            texte: 2. Pourquoi des essais
+        -   type: liste
+            elements:
+            - 'Le rang est en exposant : on ne sait pas encore l’isoler par un calcul simple.'
+            - La calculatrice rend les essais très rapides.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - u₀ = 200 et q = 1,1. Calcule u₅. Arrondis au centième.
+        - 'Même suite : calcule u₆. Arrondis au centième.'
+        - 'Même suite : quel est le premier rang où uₙ dépasse 350 ?'
+        -   enonce: u₀ = 1 000 et q = 0,8. Complète le tableau.
+            colonnes:
+            - n
+            - '0'
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            lignes:
+            -   - uₙ
+                - 1 000
+                - ''
+                - ''
+                - ''
+                - ''
+        - 'Même suite : quel est le premier rang où uₙ passe sous 500 ?'
+        - Un club de 80 licenciés grandit de 12 % par an. Au bout de combien d’années dépasse-t-il 150 licenciés ? (en ans)
+        - Un van de 18 000 € perd 15 % de sa valeur par an. Au bout de combien d’années vaut-il moins de 8 000 € ? (en ans)
+    -   titre: II. Résoudre une inéquation
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Une inéquation ressemble à une équation, avec <, >, ≤ ou ≥ à la place du signe =.
+        -   type: paragraphe
+            texte: Elle répond à la question « à partir de quand ? » pour une suite arithmétique.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: On fait la même opération des deux côtés. Si on divise par un nombre négatif, on change le sens du signe.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Écris l’inéquation, par exemple u₀ + n × r > seuil.
+            - Enlève le nombre seul des deux côtés.
+            - Divise par le nombre placé devant n. S’il est négatif, retourne le signe.
+            - Prends le premier nombre entier qui convient.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi retourner le signe
+        -   type: liste
+            elements:
+            - 2 est plus petit que 5. Si on multiplie par −1, −2 est plus grand que −5.
+            - Multiplier ou diviser par un négatif inverse l’ordre des nombres.
+        -   type: paragraphe
+            texte: 2. Pourquoi un entier
+        -   type: liste
+            elements:
+            - 'n compte des jours, des mois ou des années : on ne s’arrête pas au milieu.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Résous 5n + 20 > 95.
+        - Résous 12n − 30 ≥ 90.
+        - Résous −4n < −60.
+        - Résous 200 − 8n < 40.
+        - Quel est le premier entier n pour lequel 7n + 15 > 100 ?
+        - Une écurie a 2 600 kg de foin et en utilise 35 kg par jour. À partir de quel jour reste-t-il moins de 400 kg ? (en jours)
+        - Tu as 150 € et tu mets 45 € de côté par mois. Au bout de combien de mois as-tu plus de 1 000 € ? (en mois)
+    -   titre: III. Lire un programme Python
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Un programme peut faire les essais à notre place.
+        -   type: paragraphe
+            texte: La boucle « while » (tant que) répète des lignes tant que la condition est vraie.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'while condition : les lignes décalées sont répétées tant que la condition est vraie. La boucle s’arrête au premier rang où elle devient fausse.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Lis les valeurs de départ, avant la boucle.
+            - 'Fais un tableau : une colonne par tour, une ligne par variable.'
+            - À chaque tour, vérifie d’abord la condition, puis fais les calculs.
+            - Quand la condition est fausse, lis ce que le programme affiche.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi « tant que »
+        -   type: liste
+            elements:
+            - On ne sait pas à l’avance combien de tours il faut.
+            - '« Tant que le seuil n’est pas passé, je continue » : c’est exactement notre méthode par essais.'
+        -   type: paragraphe
+            texte: 2. Pourquoi n = n + 1
+        -   type: liste
+            elements:
+            - n compte les tours. À la fin, n est le rang cherché.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: Le programme ci-dessous sert pour les exercices 1 à 5.
+        -   type: code
+            texte: "u = 600\nn = 0\nwhile u > 400:\n    u = u * 0.95\n    n = n + 1\nprint(n)"
+        questions:
+        - Quelle est la valeur de u avant la boucle ?
+        - Que fait la ligne u = u * 0.95 ? Traduis avec un pourcentage.
+        - Que vaut u après le premier tour ?
+        - Que vaut u après le deuxième tour ?
+        - Le programme affiche un nombre. Trouve-le avec ta calculatrice.
+        - 'Un stock de 3 000 kg baisse de 45 kg par jour. Complète les deux lignes pour savoir quand il passe sous 500 kg : while u ≥ …… : puis u = u − ……'
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - u₀ = 50 et q = 1,2. Quel est le premier rang où uₙ dépasse 100 ?
+        - Résous 3x + 7 ≤ 40.
+        - Quel est le premier entier n pour lequel 500 − 6n < 320 ?
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Suite géométrique : on essaie des rangs jusqu’à encadrer le seuil entre deux rangs qui se suivent.'
+            - 'Suite arithmétique : on résout une inéquation, puis on prend le nombre entier qui convient.'
+            - Diviser une inéquation par un nombre négatif change le sens du signe.
+            - En Python, « while » répète un calcul tant que la condition est vraie.

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { parse as load } from 'yaml';
 const racine = new URL('../', import.meta.url);
 const lire = chemin => readFileSync(new URL(chemin, racine), 'utf8');
-const ids = [...Array.from({ length: 20 }, (_, i) => 'S' + String(i + 1).padStart(2, '0')), 'S61'];
+const ids = readdirSync(new URL('_data/cours/maths/1re/', racine)).filter(nom => nom.endsWith('.yml')).map(nom => nom.slice(0, -4));
 test('maths Bac Pro 1 : le site porte le cours sans question, la fiche papier garde les exercices', () => {
     for (const id of ids) {
         const cours = load(lire('_data/cours/maths/1re/' + id + '.yml'));
