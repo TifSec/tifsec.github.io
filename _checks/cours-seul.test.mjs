@@ -11,13 +11,14 @@ test('maths Bac Pro 1 : le site porte le cours sans question, la fiche papier ga
         assert.equal(cours.cours_seul, true, id);
         assert.ok(cours.activites.every(activite => !activite.questions && !activite.consigne), id);
         assert.ok(cours.activites.every(activite => ['exemple', 'astuce', 'attention'].every(style => activite.contenu.some(bloc => bloc.style === style))), id);
-        assert.ok(cours.version_papier, id);
+        if (cours.sujet_reserve) assert.equal(cours.version_papier, undefined, id + ' : sujet d’évaluation publié'); else assert.ok(cours.version_papier, id);
+        assert.equal(Boolean(cours.sujet_reserve), /Évaluation/.test(cours.titre), id);
     }
 });
 test('maths Bac Pro 1 : page rendue sans zone de réponse ni copie à remettre', () => {
     for (const id of ids) {
         const html = lire('_site/cours/maths/1re/' + id.toLowerCase() + '/index.html');
         assert.doesNotMatch(html, /data-answer-id|course-work\.js|course-progress\.js|id="course-submit"/, id);
-        assert.match(html, /Sommaire du cours/, id); assert.match(html, /id="course-paper-toggle"/, id); assert.match(html, /cours-encadre-exemple/, id);
+        assert.match(html, /Sommaire du cours/, id); if (load(lire('_data/cours/maths/1re/' + id + '.yml')).sujet_reserve) assert.doesNotMatch(html, /course-paper-toggle|course-paper-sheet|Calculatrice interdite/, id); else assert.match(html, /id="course-paper-toggle"/, id); assert.match(html, /cours-encadre-exemple/, id);
     }
 });

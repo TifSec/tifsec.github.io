@@ -26,7 +26,7 @@
 <div id="course-work" data-etablissement="{{ page.etablissement }}" data-matiere="{{ page.matiere }}" data-classe="{{ page.classe }}" data-seance="{{ page.seance }}" data-saving-enabled="{% if page.saving_enabled == false or cours.cours_seul %}false{% else %}{{ site.data.features.individual_work }}{% endif %}" data-acces-libre="{{ site.acces_libre | default: false }}" data-collaboration-enabled="{% if page.saving_enabled == false or cours.cours_seul %}false{% else %}{{ site.data.features.collaborative_work }}{% endif %}">
     <div class="course-save-panel course-toolbar">
         <p id="course-identity" hidden></p>
-        <p id="course-save-status" role="status" aria-live="polite">{% if cours.cours_seul %}Le cours se lit ici. Les exercices sont sur ta fiche papier.{% else %}Préparation de la séance…{% endif %}</p>
+        <p id="course-save-status" role="status" aria-live="polite">{% if cours.sujet_reserve %}Cette page est ta fiche de révision. Ton professeur te donnera le sujet en classe.{% elsif cours.cours_seul %}Le cours se lit ici. Les exercices sont sur ta fiche papier.{% else %}Préparation de la séance…{% endif %}</p>
         <div class="course-toolbar-actions"><span id="course-copy-kind" hidden></span>{% if cours.version_papier %}<button type="button" id="course-paper-toggle">Version papier</button>{% endif %}<button type="button" id="course-group-toggle" aria-expanded="false" aria-controls="course-collaboration" hidden>Travailler ensemble</button><button type="button" id="course-retry" hidden>Réessayer</button><button type="button" id="course-reload" hidden>Recharger la copie enregistrée</button></div>
     </div>
     <section id="course-collaboration" class="collaboration-panel" hidden aria-labelledby="course-group-heading" data-enabled="{% if cours.cours_seul %}false{% else %}{{ site.data.features.collaborative_work }}{% endif %}">
@@ -59,7 +59,7 @@
     <section class="course-final-step" id="course-final" data-course-step aria-label="Fin de la séance">
     <div class="course-mission-heading course-final-heading"><span class="course-mission-number">Fin de la séance</span><span class="course-step-counter" data-course-step-counter></span></div>
     {% include cours/cours-synthese.html cours=cours %}
-    {% if cours.cours_seul %}<p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="{{ '/eleve/' | relative_url }}">Retour à mon espace</a></p>{% else %}<div class="course-submit-panel"{% unless site.data.features.student_submission %} hidden{% endunless %}>
+    {% if cours.sujet_reserve %}<p class="course-lesson-only-end">Tu as tout relu ? Refais les exemples sans regarder, puis retourne voir les séances où tu bloques. <a href="{{ '/eleve/' | relative_url }}">Retour à mon espace</a></p>{% elsif cours.cours_seul %}<p class="course-lesson-only-end">Le cours est terminé. Fais maintenant les exercices de ta fiche papier, et reviens ici si tu bloques. <a href="{{ '/eleve/' | relative_url }}">Retour à mon espace</a></p>{% else %}<div class="course-submit-panel"{% unless site.data.features.student_submission %} hidden{% endunless %}>
         <button type="button" id="course-submit" data-enabled="{{ site.data.features.student_submission }}" hidden disabled>J’ai terminé — remettre ma copie</button>
         <p id="course-submit-status" role="status" aria-live="polite"></p>
         <p><a href="{{ '/eleve/' | relative_url }}">Retour à mon espace et à la séance suivante</a></p>

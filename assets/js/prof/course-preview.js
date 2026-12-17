@@ -73,6 +73,88 @@ export async function loadCoursePreview(root, lesson, signal, isCurrent) {
     return true;
 }
 
+// Sujet d'évaluation réservé au professeur : absent de la page publique, il arrive avec les notes privées (sujet_papier).
+// Même présentation que _includes/cours/cours-version-papier.html. Texte inséré comme du texte, figures en images inertes.
+// Tout porte data-teacher-private : effacé avec les autres notes privées.
+export function addPrivatePaper(preview, content) {
+    const paper = content?.sujet_papier;
+    if (!paper || !Array.isArray(paper.sections) || preview.querySelector('[data-paper-source]')) return false;
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = String(text);
+        return node;
+    };
+    const list = value => (Array.isArray(value) ? value : []);
+    const image = (className, svg, alt) => {
+        const node = el('img', className);
+        if (typeof svg === 'string' && svg.startsWith('<svg ')) node.setAttribute('src', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+        node.setAttribute('alt', String(alt ?? ''));
+        return node;
+    };
+    const table = (columns, rows) => {
+        const wrapper = el('div', 'cours-table-wrapper'), node = el('table', 'cours-table'), head = el('thead'), top = el('tr'), body = el('tbody');
+        for (const column of list(columns)) { const cell = el('th', '', column); cell.setAttribute('scope', 'col'); top.append(cell); }
+        for (const row of list(rows)) { const line = el('tr'); for (const value of list(row)) line.append(el('td', '', value)); body.append(line); }
+        head.append(top); node.append(head, body); wrapper.append(node); return wrapper;
+    };
+    const answerLines = (count, height, label) => {
+        const box = el('span', 'course-paper-answer-lines'); box.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < count; i += 1) {
+            const line = el('span');
+            if (height) line.setAttribute('style', 'height: ' + height);
+            if (label && i === 0) line.append(el('small', '', label));
+            box.append(line);
+        }
+        return box;
+    };
+    const block = item => {
+        if (item?.type === 'titre') return el('h4', '', item.texte);
+        if (item?.type === 'paragraphe') return el('p', '', item.texte);
+        if (item?.type === 'tableau') return table(item.colonnes, item.lignes);
+        if (item?.type === 'code') { const pre = el('pre', 'cours-code'); pre.append(el('code', '', item.texte)); return pre; }
+        if (item?.type === 'image') { const figure = el('figure', 'cours-document'); figure.append(image('', item.svg, item.alternative)); return figure; }
+        if (item?.type === 'liste' || item?.type === 'etapes') { const node = el(item.type === 'liste' ? 'ul' : 'ol'); for (const text of list(item.elements)) node.append(el('li', '', text)); return node; }
+        throw new Error('paper_block_unknown');
+    };
+    const question = item => {
+        if (typeof item === 'string') { const li = el('li'); li.append(el('span', '', item), answerLines(2)); return li; }
+        if (item.texte) {
+            const li = el('li', 'course-paper-calcul'); li.append(el('span', '', item.texte));
+            if (item.lignes === 4) li.append(answerLines(4, '8mm', 'Calcul :'));
+            else li.append(el('span', 'course-paper-zone-label', 'Calcul :'), answerLines(2));
+            const result = el('span', 'course-paper-resultat', 'Résultat : '); result.append(el('span', 'course-paper-resultat-case'));
+            if (item.unite) result.append(document.createTextNode(' ' + item.unite));
+            li.append(result); return li;
+        }
+        if (item.svg) { const li = el('li', 'course-paper-trace'); li.append(el('span', '', item.enonce), image('course-paper-figure', item.svg, item.alternative)); return li; }
+        const li = el('li', item.compact ? '' : 'course-paper-tableau'); li.append(el('span', '', item.enonce), table(item.colonnes, item.lignes)); return li;
+    };
+    const source = el('section', 'course-paper-version'); source.id = 'course-paper-version'; source.hidden = true; source.setAttribute('data-paper-source', '');
+    const sheet = el('article', 'course-paper-sheet'), header = el('header'), title = el('h2');
+    title.append(el('span', 'course-paper-number', paper.numero), document.createTextNode(' — ' + String(paper.titre ?? '')));
+    header.append(el('p', 'course-paper-class', String(paper.matiere ?? '') + ' — ' + String(paper.classe ?? '')), el('p', 'course-paper-kicker', paper.surtitre), title, el('p', '', paper.introduction));
+    sheet.append(header);
+    for (const part of paper.sections) {
+        const section = el('section', 'course-paper-section');
+        if (part.nouvelle_feuille) section.setAttribute('style', 'break-before: page');
+        section.append(el('h3', '', part.titre), ...list(part.blocs).map(block));
+        if (list(part.questions).length) { const questions = el('ol', 'course-paper-questions'); questions.append(...part.questions.map(question)); section.append(questions); }
+        sheet.append(section);
+    }
+    source.append(sheet);
+    const actions = el('div', 'teacher-course-paper-actions'), button = el('button', '', 'Sujet à imprimer');
+    actions.setAttribute('data-teacher-private', ''); button.type = 'button';
+    button.addEventListener('click', () => {
+        if (!openCoursePaperTab(source)) {
+            const status = preview.parentElement?.querySelector('[role="status"]');
+            if (status) status.textContent = 'Le nouvel onglet a été bloqué. Autorise les fenêtres surgissantes pour ouvrir le sujet.';
+        }
+    });
+    actions.append(button, source); preview.prepend(actions);
+    return true;
+}
+
 // Corrigé de la version papier (maths) : même fiche que celle des élèves, réponses à la place des lignes.
 // Réponses reprises dans l'ordre des questions ; si le nombre ne correspond pas, aucun bouton.
 // Le bouton porte data-teacher-private : il disparaît avec les autres notes privées.
