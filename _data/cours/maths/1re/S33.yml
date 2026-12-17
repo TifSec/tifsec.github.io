@@ -1,0 +1,372 @@
+titre: 'Séance 33 : Un problème d’optimisation complet'
+cours_seul: true
+themes:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+problematique: Comment trouver la meilleure solution d’un problème, et la justifier ?
+competences_bo:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+objectifs:
+    connaissances:
+    - 'Optimiser : chercher la plus grande ou la plus petite valeur possible.'
+    - 'Trois étapes : modéliser, résoudre, conclure.'
+    competences:
+    - Transformer un énoncé en fonction.
+    - Trouver le maximum par le sommet.
+    - Répondre au problème par une phrase, avec les bonnes unités.
+pourquoi:
+- 'Aujourd’hui, trois notions : modéliser, résoudre, conclure.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — Modéliser
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: Modéliser, c’est traduire une situation en calculs.
+    -   type: paragraphe
+        texte: On choisit une inconnue x, puis on écrit tout le reste avec x.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - Une inconnue, une phrase qui dit ce que x représente, puis la fonction à optimiser.
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Fais un schéma et place x.
+        - 'Écris : « x est … (unité) ».'
+        - Écris les autres grandeurs avec x.
+        - Écris la fonction, et dis entre quelles valeurs x peut aller.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi limiter x
+    -   type: liste
+        elements:
+        - Une longueur ne peut pas être négative. Ces limites évitent les réponses impossibles.
+    -   type: paragraphe
+        texte: 2. Pourquoi un schéma
+    -   type: liste
+        elements:
+        - On voit tout de suite quels côtés demandent de la clôture.
+    -   type: titre
+        texte: Observe
+    -   type: image
+        url: /assets/images/graphiques/maths-1re-s33-cours-mur.svg
+        alternative: 'Enclos rectangulaire contre un mur : deux côtés x et un côté 80 − 2x.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Enclos contre un mur, avec 80 m de clôture pour trois côtés.
+        elements:
+        - x est la largeur, en mètres. Les deux largeurs prennent 2x.
+        - Il reste 80 − 2x pour la longueur.
+        - 'Aire : A(x) = x(80 − 2x), pour x entre 0 et 40.'
+        - 'Contrôle avec x = 10 : 10 × (80 − 20) = 10 × 60 = 600 m².'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Teste ta formule avec un nombre simple, et refais le calcul sur le schéma.
+        - Souligne dans l’énoncé ce qui est fixé (la clôture) et ce qu’on cherche (l’aire).
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Compter quatre côtés alors que le mur en remplace un.
+-   id: a02
+    titre: Partie 2 — Résoudre
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'La fonction est du second degré avec a négatif : elle a un maximum, au sommet.'
+    -   type: paragraphe
+        texte: On le trouve par le calcul, et on vérifie sur la courbe.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Racines, puis milieu des racines : c’est le meilleur x. Puis on calcule la valeur maximale.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Résous f(x) = 0 pour trouver les deux racines.
+        - 'Calcule le milieu : c’est le x du sommet.'
+        - 'Calcule f de ce nombre : c’est le maximum.'
+        - Vérifie avec un x juste avant et un x juste après.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi un maximum
+    -   type: liste
+        elements:
+        - 'En développant, le nombre devant x² est négatif : la parabole est ouverte vers le bas.'
+    -   type: paragraphe
+        texte: 2. Pourquoi vérifier avant et après
+    -   type: liste
+        elements:
+        - Si les deux résultats voisins sont plus petits, on est bien au sommet.
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: A(x) = x(80 − 2x).
+        elements:
+        - 'Racines : x = 0, et 80 − 2x = 0 donc x = 40.'
+        - 'Milieu : (0 + 40) ÷ 2 = 20.'
+        - A(20) = 20 × (80 − 40) = 20 × 40 = 800 m².
+        - 'Vérification : A(19) = 19 × 42 = 798 et A(21) = 21 × 38 = 798.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Pas besoin de développer : la forme factorisée donne les racines tout de suite.'
+        - 'Les deux résultats voisins sont égaux : c’est le signe que le sommet est juste.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Prendre le milieu de la clôture (40) au lieu du milieu des racines.
+-   id: a03
+    titre: Partie 3 — Conclure
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'Un calcul juste ne suffit pas : il faut répondre à la question posée.'
+    -   type: paragraphe
+        texte: On revient au problème, on donne les mesures et on vérifie que c’est possible.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Conclusion : la meilleure valeur de x, le résultat maximal, les autres mesures, les unités.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Relis la question.
+        - Donne toutes les mesures demandées.
+        - Vérifie que la contrainte est respectée (longueur de clôture, budget…).
+        - Écris une phrase complète.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. Pourquoi vérifier la contrainte
+    -   type: liste
+        elements:
+        - Si la clôture totale n’est pas la bonne, il y a une erreur quelque part.
+    -   type: paragraphe
+        texte: 2. Le même raisonnement ailleurs
+    -   type: liste
+        elements:
+        - 'Prix d’un stage : si on baisse le prix, on a plus de clients. La recette a un maximum, comme l’aire.'
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Un club vend 40 places de spectacle à 30 €. À chaque baisse de 1 €, il vend 2 places de plus. Quel prix choisir ?
+        elements:
+        - 'x est la baisse en euros. Prix : 30 − x. Places : 40 + 2x. Recette : R(x) = (30 − x)(40 + 2x).'
+        - 'Racines : 30 et −20. Milieu : (30 − 20) ÷ 2 = 5.'
+        - R(5) = 25 × 50 = 1 250 €, contre 30 × 40 = 1 200 € au départ.
+        - 'Conclusion : le club doit vendre la place 25 €. Il en vendra 50, pour une recette de 1 250 €.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Compare toujours avec la situation de départ : gagne-t-on vraiment quelque chose ?'
+        - 'Réponds avec les mots du problème : « 25 € la place », pas « x = 5 ».'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - Donner x = 5 comme prix. x est la baisse, pas le prix.
+retenir:
+- 'Modéliser : choisir x, écrire les autres grandeurs avec x, écrire la fonction.'
+- 'Résoudre : racines, milieu des racines, valeur au sommet.'
+- 'Conclure : revenir au problème, avec les unités, et vérifier que c’est possible.'
+- 'Le meilleur x n’est pas la meilleure valeur : on donne les deux.'
+sources:
+-   type: lien
+    titre: ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Un problème d’optimisation complet
+    introduction: 'Trois notions : modéliser, résoudre, conclure. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. Modéliser
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: Modéliser, c’est traduire une situation en calculs.
+        -   type: paragraphe
+            texte: On choisit une inconnue x, puis on écrit tout le reste avec x.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: Une inconnue, une phrase qui dit ce que x représente, puis la fonction à optimiser.
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Fais un schéma et place x.
+            - 'Écris : « x est … (unité) ».'
+            - Écris les autres grandeurs avec x.
+            - Écris la fonction, et dis entre quelles valeurs x peut aller.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi limiter x
+        -   type: liste
+            elements:
+            - Une longueur ne peut pas être négative. Ces limites évitent les réponses impossibles.
+        -   type: paragraphe
+            texte: 2. Pourquoi un schéma
+        -   type: liste
+            elements:
+            - On voit tout de suite quels côtés demandent de la clôture.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: Problème 1. Un éleveur veut un paddock rectangulaire contre le mur de la grange. Il a 120 m de clôture pour les trois autres côtés. Il cherche la plus grande aire.
+        -   type: image
+            url: /assets/images/graphiques/maths-1re-s33-mur.svg
+            alternative: 'Paddock rectangulaire contre un mur : deux côtés de longueur x et un grand côté inconnu.'
+        questions:
+        - On a 120 m de clôture pour trois côtés. Si x = 10 m, quelle est la longueur du grand côté ? (en m)
+        - Quelle est alors l’aire ? (en m²)
+        - Écris la longueur du grand côté avec x.
+        - Écris l’aire A(x).
+        - Entre quelles valeurs x peut-il aller ?
+    -   titre: II. Résoudre
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'La fonction est du second degré avec a négatif : elle a un maximum, au sommet.'
+        -   type: paragraphe
+            texte: On le trouve par le calcul, et on vérifie sur la courbe.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Racines, puis milieu des racines : c’est le meilleur x. Puis on calcule la valeur maximale.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Résous f(x) = 0 pour trouver les deux racines.
+            - 'Calcule le milieu : c’est le x du sommet.'
+            - 'Calcule f de ce nombre : c’est le maximum.'
+            - Vérifie avec un x juste avant et un x juste après.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi un maximum
+        -   type: liste
+            elements:
+            - 'En développant, le nombre devant x² est négatif : la parabole est ouverte vers le bas.'
+        -   type: paragraphe
+            texte: 2. Pourquoi vérifier avant et après
+        -   type: liste
+            elements:
+            - Si les deux résultats voisins sont plus petits, on est bien au sommet.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        questions:
+        - Trouve les racines de A(x) = x(120 − 2x).
+        - Pour quelle largeur l’aire est-elle la plus grande ? (en m)
+        - Quelle est l’aire maximale ? (en m²)
+        -   enonce: Complète le tableau de valeurs.
+            colonnes:
+            - x (m)
+            - '0'
+            - '10'
+            - '20'
+            - '30'
+            - '40'
+            - '50'
+            - '60'
+            lignes:
+            -   - A(x) (m²)
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        -   enonce: Trace la courbe et marque le sommet. 1 petit carreau = 2 m en bas et 100 m² à gauche.
+            figure: /assets/images/graphiques/maths-1re-s33-tracer-aire.svg
+            alternative: 'Repère vierge : largeur de 0 à 60 m, aire de 0 à 2 000 m².'
+    -   titre: III. Conclure
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'Un calcul juste ne suffit pas : il faut répondre à la question posée.'
+        -   type: paragraphe
+            texte: On revient au problème, on donne les mesures et on vérifie que c’est possible.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Conclusion : la meilleure valeur de x, le résultat maximal, les autres mesures, les unités.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Relis la question.
+            - Donne toutes les mesures demandées.
+            - Vérifie que la contrainte est respectée (longueur de clôture, budget…).
+            - Écris une phrase complète.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. Pourquoi vérifier la contrainte
+        -   type: liste
+            elements:
+            - Si la clôture totale n’est pas la bonne, il y a une erreur quelque part.
+        -   type: paragraphe
+            texte: 2. Le même raisonnement ailleurs
+        -   type: liste
+            elements:
+            - 'Prix d’un stage : si on baisse le prix, on a plus de clients. La recette a un maximum, comme l’aire.'
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: paragraphe
+            texte: 'Problème 2. Un club vend une sortie à 20 € : 30 cavaliers viennent. À chaque baisse de 1 €, 3 cavaliers de plus viennent.'
+        questions:
+        - 'Problème 1 : écris la conclusion. Donne les dimensions du paddock et vérifie la longueur de clôture.'
+        - 'Problème 2 : x est la baisse du prix en euros. Écris le prix, le nombre de cavaliers, puis la recette R(x).'
+        - Trouve les racines de R(x).
+        - Quelle baisse donne la plus grande recette ? (en €)
+        - 'Conclus : quel prix choisir, combien de cavaliers, quelle recette ?'
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - Trouve deux nombres dont la somme est 26 et dont le produit est le plus grand possible.
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'Modéliser : choisir x, écrire les autres grandeurs avec x, écrire la fonction.'
+            - 'Résoudre : racines, milieu des racines, valeur au sommet.'
+            - 'Conclure : revenir au problème, avec les unités, et vérifier que c’est possible.'
+            - 'Le meilleur x n’est pas la meilleure valeur : on donne les deux.'
