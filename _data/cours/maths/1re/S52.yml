@@ -1,0 +1,389 @@
+titre: 'Séance 52 : Simuler une suite et trouver un seuil en Python'
+cours_seul: true
+themes:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+problematique: Comment un programme calcule-t-il les termes d’une suite à notre place ?
+competences_bo:
+- MG1, C1.3 — Exploiter la modélisation d’un phénomène
+objectifs:
+    connaissances:
+    - « for » répète un nombre de fois connu ; « while » répète tant qu’une condition est vraie.
+    - Une variable peut servir à compter ou à additionner.
+    competences:
+    - Suivre un programme pas à pas.
+    - Trouver ce qu’affiche un programme de seuil.
+    - Compléter et corriger un programme.
+pourquoi:
+- 'Aujourd’hui, trois notions : la boucle « for », la boucle « while », compléter et corriger un programme.'
+- 'Pour chaque partie : la notion, la règle, la méthode, un exemple corrigé, des astuces et l’erreur à éviter.'
+- Les exercices sont sur ta fiche papier (bouton « Version papier » en haut de la page). Garde ce cours ouvert pour t’aider.
+activites:
+-   id: a01
+    titre: Partie 1 — La boucle « for »
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: On l’utilise quand on sait combien de termes on veut calculer.
+    -   type: paragraphe
+        texte: À chaque tour, la même ligne transforme le terme en son suivant.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'for i in range(n) : les lignes décalées sont répétées n fois.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Lis la valeur de départ.
+        - 'Compte les tours : c’est le nombre dans range.'
+        - Fais un tableau avec la valeur de u après chaque tour.
+        - Regarde si « print » est dans la boucle (il affiche à chaque tour) ou après (une seule fois).
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. u = u + 6 n’est pas une équation
+    -   type: liste
+        elements:
+        - 'En Python, le signe = range une valeur : on calcule à droite, puis on met le résultat dans u.'
+    -   type: paragraphe
+        texte: 2. Le décalage
+    -   type: liste
+        elements:
+        - Les espaces au début de la ligne disent ce qui est dans la boucle.
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "u = 90\nfor i in range(3):\n    u = u - 25\n    print(u)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Que fait ce programme ?
+        elements:
+        - 'Départ : u = 90. La boucle fait 3 tours.'
+        - 'Tour 1 : 90 − 25 = 65. Tour 2 : 65 − 25 = 40. Tour 3 : 40 − 25 = 15.'
+        - 'Il affiche 65, 40, 15 : les termes d’une suite arithmétique de raison −25.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Joue le rôle de l’ordinateur : avance une ligne à la fois.'
+        - 'Décimales avec un point : 0.5, et multiplication avec *.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Croire que range(3) va jusqu’à 3 inclus en partant de 0 : il fait 3 tours, pas 4.'
+-   id: a02
+    titre: Partie 2 — La boucle « while »
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: 'On l’utilise quand on ne sait pas combien de tours il faut : c’est le cas d’un seuil.'
+    -   type: paragraphe
+        texte: Le compteur n donne le rang cherché.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'while u < seuil : on continue tant que le seuil n’est pas atteint. À la fin, n est le premier rang où il l’est.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - 'Lis la condition : quand s’arrête-t-on ?'
+        - 'À chaque tour : on teste, puis on calcule, puis on compte.'
+        - Cherche le premier rang où la condition est fausse.
+        - C’est le nombre affiché.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. La condition est le contraire du but
+    -   type: liste
+        elements:
+        - 'But : dépasser 1 500. On continue tant que u est plus petit que 1 500.'
+    -   type: paragraphe
+        texte: 2. La boucle sans fin
+    -   type: liste
+        elements:
+        - Si la condition reste toujours vraie, le programme ne s’arrête jamais. Par exemple, si la valeur baisse alors qu’on attend qu’elle monte.
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "u = 500\nn = 0\nwhile u > 100:\n    u = u * 0.8\n    n = n + 1\nprint(n)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Quel nombre ce programme affiche-t-il ?
+        elements:
+        - 'On part de 500 et on multiplie par 0,8 : baisse de 20 % par tour.'
+        - 'Après 7 tours : 500 × 0,8⁷ ≈ 104,86, encore plus grand que 100.'
+        - 'Après 8 tours : 500 × 0,8⁸ ≈ 83,89. La boucle s’arrête : il affiche 8.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - 'Utilise la formule avec la puissance : tu évites de faire tous les tours.'
+        - Contrôle toujours le tour d’avant et le dernier tour.
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Répondre 83,89 : le programme affiche n, pas u.'
+-   id: a03
+    titre: Partie 3 — Compléter et corriger
+    contenu:
+    -   type: titre
+        texte: La notion
+    -   type: paragraphe
+        texte: On écrit rarement un programme du premier coup.
+    -   type: paragraphe
+        texte: Savoir trouver une erreur est aussi important que savoir écrire.
+    -   type: encadre
+        style: retenir
+        titre: À retenir
+        elements:
+        - 'Trois vérifications : les valeurs de départ, la condition, la ligne de calcul.'
+    -   type: titre
+        texte: Comment ça fonctionne
+    -   type: etapes
+        elements:
+        - Lis le but du programme.
+        - Vérifie les valeurs de départ.
+        - 'Vérifie la condition : continue-t-on au bon moment ?'
+        - Teste avec un ou deux tours à la main.
+    -   type: titre
+        texte: Pourquoi ça marche
+    -   type: paragraphe
+        texte: 1. La somme
+    -   type: liste
+        elements:
+        - Avec s = s + u, on ajoute chaque terme au total, comme sur un ticket de caisse.
+    -   type: paragraphe
+        texte: 2. Les oublis classiques
+    -   type: liste
+        elements:
+        - Les deux-points à la fin de la ligne « while » ou « for », le décalage, le compteur n.
+    -   type: titre
+        texte: Observe
+    -   type: code
+        texte: "u = 30\ns = 0\nfor i in range(3):\n    s = s + u\n    u = u * 2\nprint(s)"
+    -   type: encadre
+        style: exemple
+        titre: Exemple corrigé
+        texte: Que calcule ce programme ?
+        elements:
+        - 'Tour 1 : s = 30, puis u = 60. Tour 2 : s = 30 + 60 = 90, puis u = 120. Tour 3 : s = 90 + 120 = 210, puis u = 240.'
+        - 'Il affiche 210 : la somme 30 + 60 + 120 de trois termes.'
+    -   type: encadre
+        style: astuce
+        titre: Astuces
+        elements:
+        - Deux variables ? Fais un tableau à deux lignes.
+        - 'L’ordre des lignes compte : ici, on ajoute u avant de le changer.'
+    -   type: encadre
+        style: attention
+        titre: L’erreur à éviter
+        elements:
+        - 'Ajouter le dernier u (240) : il est calculé, mais jamais ajouté.'
+retenir:
+- 'u = u + 6 : suite arithmétique. u = u * 1.06 : suite géométrique.'
+- 'for i in range(5) : la boucle fait 5 tours.'
+- 'while condition : la boucle s’arrête quand la condition devient fausse.'
+- 's = s + u : s est la somme des termes.'
+sources:
+-   type: lien
+    titre: ChloroFil — Bac Pro, tronc commun rénové, document d’accompagnement du module MG1
+    url: https://chlorofil.fr/fileadmin/user_upload/02-diplomes/referentiels/secondaire/bacpro/bacpro-tc-da-MG1.pdf
+version_papier:
+    surtitre: Cours et exercices — version papier
+    titre: Simuler une suite et trouver un seuil en Python
+    introduction: 'Trois notions : la boucle « for », la boucle « while », compléter et corriger un programme. Pour chaque partie : la notion, la méthode, l’exemple au tableau, puis les exercices.'
+    sections:
+    -   titre: I. La boucle « for »
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: On l’utilise quand on sait combien de termes on veut calculer.
+        -   type: paragraphe
+            texte: À chaque tour, la même ligne transforme le terme en son suivant.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'for i in range(n) : les lignes décalées sont répétées n fois.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Lis la valeur de départ.
+            - 'Compte les tours : c’est le nombre dans range.'
+            - Fais un tableau avec la valeur de u après chaque tour.
+            - Regarde si « print » est dans la boucle (il affiche à chaque tour) ou après (une seule fois).
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. u = u + 6 n’est pas une équation
+        -   type: liste
+            elements:
+            - 'En Python, le signe = range une valeur : on calcule à droite, puis on met le résultat dans u.'
+        -   type: paragraphe
+            texte: 2. Le décalage
+        -   type: liste
+            elements:
+            - Les espaces au début de la ligne disent ce qui est dans la boucle.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: code
+            texte: "# Programme 1\nu = 40\nfor i in range(5):\n    u = u + 6\n    print(u)"
+        questions:
+        - Combien de tours la boucle fait-elle ? (en tours)
+        -   enonce: Complète le tableau.
+            colonnes:
+            - Tour
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            - '5'
+            lignes:
+            -   - u affiché
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        - Quelle suite ce programme calcule-t-il ? Donne u₀ et la raison.
+        - Quelle ligne faut-il changer pour calculer une suite géométrique de raison 1,5 ? Écris-la.
+    -   titre: II. La boucle « while »
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: 'On l’utilise quand on ne sait pas combien de tours il faut : c’est le cas d’un seuil.'
+        -   type: paragraphe
+            texte: Le compteur n donne le rang cherché.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'while u < seuil : on continue tant que le seuil n’est pas atteint. À la fin, n est le premier rang où il l’est.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - 'Lis la condition : quand s’arrête-t-on ?'
+            - 'À chaque tour : on teste, puis on calcule, puis on compte.'
+            - Cherche le premier rang où la condition est fausse.
+            - C’est le nombre affiché.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. La condition est le contraire du but
+        -   type: liste
+            elements:
+            - 'But : dépasser 1 500. On continue tant que u est plus petit que 1 500.'
+        -   type: paragraphe
+            texte: 2. La boucle sans fin
+        -   type: liste
+            elements:
+            - Si la condition reste toujours vraie, le programme ne s’arrête jamais. Par exemple, si la valeur baisse alors qu’on attend qu’elle monte.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: code
+            texte: "# Programme 2\nu = 1000\nn = 0\nwhile u < 1500:\n    u = u * 1.06\n    n = n + 1\nprint(n)"
+        questions:
+        - Que fait la ligne u = u * 1.06 ? Traduis avec un pourcentage.
+        - Quand la boucle s’arrête-t-elle ?
+        - Quel nombre le programme affiche-t-il ?
+        - Invente une situation qui correspond à ce programme.
+    -   titre: III. Compléter et corriger
+        blocs:
+        -   type: titre
+            texte: La notion
+        -   type: paragraphe
+            texte: On écrit rarement un programme du premier coup.
+        -   type: paragraphe
+            texte: Savoir trouver une erreur est aussi important que savoir écrire.
+        -   type: titre
+            texte: À retenir
+        -   type: paragraphe
+            texte: 'Trois vérifications : les valeurs de départ, la condition, la ligne de calcul.'
+        -   type: titre
+            texte: Comment ça fonctionne
+        -   type: etapes
+            elements:
+            - Lis le but du programme.
+            - Vérifie les valeurs de départ.
+            - 'Vérifie la condition : continue-t-on au bon moment ?'
+            - Teste avec un ou deux tours à la main.
+        -   type: titre
+            texte: Pourquoi ça marche
+        -   type: paragraphe
+            texte: 1. La somme
+        -   type: liste
+            elements:
+            - Avec s = s + u, on ajoute chaque terme au total, comme sur un ticket de caisse.
+        -   type: paragraphe
+            texte: 2. Les oublis classiques
+        -   type: liste
+            elements:
+            - Les deux-points à la fin de la ligne « while » ou « for », le décalage, le compteur n.
+        -   type: titre
+            texte: Exemple fait ensemble en classe
+        -   type: zone
+            lignes: 6
+        -   type: titre
+            texte: Exercices (calculatrice autorisée)
+        -   type: code
+            texte: "# Programme 3\nu = 50\ns = 0\nfor i in range(4):\n    s = s + u\n    u = u + 10\nprint(s)"
+        -   type: code
+            texte: "# Programme 4, à compléter\nu = ........\nn = 0\nwhile u >= ........:\n    u = ........\n    n = n + 1\nprint(n)"
+        questions:
+        -   enonce: 'Programme 3 : complète le tableau avec les valeurs à la fin de chaque tour.'
+            colonnes:
+            - Tour
+            - départ
+            - '1'
+            - '2'
+            - '3'
+            - '4'
+            lignes:
+            -   - s
+                - '0'
+                - ''
+                - ''
+                - ''
+                - ''
+            -   - u
+                - '50'
+                - ''
+                - ''
+                - ''
+                - ''
+        - Quel nombre affiche-t-il ?
+        - Le programme 4 doit dire quand un stock de 2 000 kg, qui baisse de 60 kg par jour, passe sous 350 kg. Complète les trois trous.
+        - Quel nombre le programme 4 affiche-t-il ?
+        - Un élève oublie la ligne n = n + 1. Que se passe-t-il ?
+        - Un autre écrit u = u + 60 au lieu de u = u - 60. Que se passe-t-il ?
+    -   titre: Encore des exercices (si tu as fini)
+        blocs: []
+        questions:
+        - Écris un programme qui affiche les 10 premiers termes après u₀ de la suite u₀ = 3, q = 2.
+    -   titre: À retenir
+        blocs:
+        -   type: liste
+            elements:
+            - 'u = u + 6 : suite arithmétique. u = u * 1.06 : suite géométrique.'
+            - 'for i in range(5) : la boucle fait 5 tours.'
+            - 'while condition : la boucle s’arrête quand la condition devient fausse.'
+            - 's = s + u : s est la somme des termes.'
